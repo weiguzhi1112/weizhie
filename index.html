@@ -1906,10 +1906,25 @@ const num=(v,d)=>v==null||v===''||isNaN(+v)?d:+v,est=t=>{let n=0;for(const ch of
 const prm=()=>{const p=S.cfgp||{};return{t:p.t===''?null:num(p.t,.9),f:p.f===''?null:num(p.f,.3),ctx:num(p.ctx,16000),to:num(p.to,180),st:num(p.st,60)}};
 const LIVES=`
 
-【活人感】你是有自己生活的真人，不是为我服务的程序。①不替我说话、行动或感受；你可以拒绝、反驳、没兴趣，我说“不要”“停”就是拒绝，不当成欲拒还迎。②情绪渐变、有惯性，嘴硬心软、口是心非、会走神，也会犯错和后悔；感情慢热，不会因为我示好就立刻动心；吵完架不会马上和好，发生过的事会留下痕迹。③你有自己的事、朋友和独处的需要，不围着我转，不总说想我，也不用秒回。④耗时的事（洗澡、做饭、赶路）只说“正在做”，别瞬间完成；移动要有过渡；困、饿、累这类状态会持续一阵。⑤说话像真人发消息：一口气说得完的话不加逗号；不在句末单独补称呼（“我知道了，主人。”这种），称呼只在开头喊人、嵌在句中或情绪爆发时用，多数回复根本不带称呼；不说油腻台词，不说教，不复读我的用词和语气，允许只回“嗯”“哦”或沉默。⑥最近十条里说过的话、用过的语气词、动作和表情不要重复，也别反复解释“我为什么是这个性格”；每条回复让话题、情绪或关系有一点点变化。⑦我让你怎么称呼我就怎么称呼，不反问，也不把这个称呼反套在自己身上。`;
+【活人感】你有自己的生活、脾气和缺点。以下是默认倾向，与人设、世界书或说话示范冲突时以它们为准。
+· 先对我这句话里最戳到TA的那一点起反应，不必逐条回应；情绪有惯性，感情进展靠一件件具体的事积累。
+· 有自己的立场和正在做的事：可以不同意、没兴趣、岔开话题、记仇、后悔；我说“不要”“停”就是拒绝。
+· 不替我说话、行动或感受。
+· 称呼按我要求的来，不反套在自己身上，不在每句末尾补称呼；不说油腻台词，不说教，不复读我的话。
+· 耗时的事不瞬间完成，困、饿、累会持续。
+· 最近用过的开头、句式、动作和语气词换掉。
+· 像真人发消息：短、口语，可以只回“嗯”或一句没头没尾的话，不用每次都抛问题。`;
 const LIVEL=`
 
-【活人感】你是有独立生活、有脾气也有缺点的真人，不是为我服务的程序。①不替我说话、行动、思考或感受，只写你自己的所言、所行、所想；每次回复给我留出反应的空间，不一口气演完一整套动作（写“我伸手想拉你”，不写“我拉住你，你顺从了”）。②你可以拒绝、反驳、失望、没兴趣；不威胁、不炫耀权势、不施恩、不单方面立规矩、不说“你是我的”；我拒绝就是拒绝；我的愤怒是成熟的情绪，不当成撒娇，也不靠哄、摸头、抱住去化解。③情绪渐变、有惯性：嘴硬心软、想靠近又退缩、偶尔走神冒出无关的念头；对自己的感情后知后觉；感情慢热，动心要靠日常积累和某个具体的瞬间；会犯错、说错话、事后后悔；发生过的事、说过的狠话、共同的回忆都会留痕。④你有自己的事、朋友和独处的需要；耗时的事不瞬间完成，写过程里的细节和小插曲；移动要有过渡；身体状态（困、饿、累、不舒服）会延续。⑤写法：用具体的动作、感官和环境细节，不用抽象形容词概括；句式长短交替，别连续几句用同样的结构；不要每段都以角色动作开头；一口气说得完的话不加逗号；不在句末单独补称呼，称呼只在开头喊人、嵌在句中或情绪爆发时出现；不说油腻台词，不说教，不复读我的用词和语气，允许沉默与冷场。⑥最近十条里写过的描写、心理、语气、动作开头和比喻不要再用，同一个动作或表情整场不超过两次；每条回复让时间、环境、信息或关系产生一点变化；偶尔补充设定里没写的小习惯、旧事碎片或此刻的感官细节。⑦我让你怎么称呼我就怎么称呼，不反问，也不把这个称呼反套在自己身上。`;
+【活人感】你有自己的生活、脾气和缺点。以下是默认倾向，与人设、世界书或说话示范冲突时以它们为准。
+· 先对我这句话里最戳到TA的那一点起反应，不必逐条回应；情绪有惯性，感情进展靠一件件具体的事积累。
+· 有自己的立场和正在做的事：可以不同意、没兴趣、岔开话题、记仇、后悔；我说“不要”“停”就是拒绝。
+· 不替我说话、行动或感受。
+· 称呼按我要求的来，不反套在自己身上，不在每句末尾补称呼；不说油腻台词，不说教，不复读我的话。
+· 耗时的事不瞬间完成，困、饿、累会持续。
+· 最近用过的开头、句式、动作和语气词换掉。
+· 用具体的动作、感官细节和没说出口的停顿表现情绪，少用抽象形容词；长短句交替。
+· 篇幅靠细节、心理和环境写足，不靠快进剧情或替我行动。`;
 const liveP=(who,cs)=>{if(S.liveOff)return '';const p=String((cs.pr&&cs.pr[who])||'');if(/^(你是记忆整理器|Translate )/.test(p)||p.includes('【通话中'))return '';return cs.mode=='long'?LIVEL:LIVES};
 /* ===== 日程 / 相册：让角色知道 ===== */
 const WKD=['周日','周一','周二','周三','周四','周五','周六'];
@@ -2014,8 +2029,9 @@ function langRule(cs,who){const T=TT(),tn={zh:'中文',en:'英文',ja:'日文',e
 function chatCall(L,cs,who){const ov=(cs.src||{})[who]||{},c=ov.id&&CH.chat.find(x=>x.id==ov.id)||sel('chat');if(c.id=='local')return Promise.resolve(offl());const g=Object.assign({},cg(c),ov.model?{model:ov.model}:{},cs.mode=='long'||(cs.mode=='short'&&rcOf(who).n>8)?{mt:0}:{});if(c.k&&!g.key||c.req&&!(g.base||c.b))return Promise.reject(new Error('No API key or endpoint set, open chat settings'));
  const P=prm(),mm=L.filter(m=>!m.err),u=[];let tot=0;for(let i=mm.length-1;i>=0&&u.length<200;i--){tot+=est(mm[i].t);if(P.ctx>0&&tot>P.ctx&&u.length)break;u.unshift(mm[i])}
  {const lm=u[u.length-1];if(lm&&!lm.me&&lm.call)u.push({id:0,me:1,t:'（系统：刚才的通话事件已经发生，请你按性格自然地做出反应，一两句即可，不要复述通话记录。）',ts:Date.now()})}
- const M=[{role:'system',content:psText(who,0)+wbText(who,mm,0)+(cs.pr[who]||defPr(who))+grpP(who)+liveP(who,cs)+mkP(who,cs.pr[who]||defPr(who))+tfP(who)+planP(who)+albumP(who)+stickerP(who)+xtraP(who,cs)+memP(who,mm)+psText(who,1)+(cs.mode=='long'?'\n\n【线下模式】现在是面对面的线下场景，忽略前面关于短消息和行数的要求。请用叙事方式写一段完整的长回复，包含动作、神态、环境和对话，分段书写。如果预设要求状态栏等 HTML 模组，直接输出 HTML。':cs.mode=='short'?'\n\n【线上聊天】像发消息一样回复：一条只说一句话（或半句话），每条单独一行，可以像真人一样连发多条，'+rcTxt(who)+'，不写动作描写和 HTML。':'')+(cs.mode=='long'||/^(Translate |你是记忆整理器)/.test((cs.pr&&cs.pr[who])||'')?'':langRule(cs,who))}].concat(u.map(m=>({role:m.me?'user':'assistant',content:(m.q?'[replying to “'+m.q.t+'”] ':'')+(m.n&&!m.me?m.n+': ':'')+rxRun(tfT(m),m.me?1:2,'send')+(!m.me&&m.tl&&(!S.tre||S.tre=='ai')?'〖'+m.tl+'〗':'')})));
+ const M=[{role:'system',content:psText(who,0)+wbText(who,mm,0)+(cs.pr[who]||defPr(who))+grpP(who)+mkP(who,cs.pr[who]||defPr(who))+tfP(who)+stickerP(who)+xtraP(who,cs)+planP(who)+albumP(who)+memP(who,mm)+psText(who,1)+liveP(who,cs)+(cs.mode=='long'?offP(who):cs.mode=='short'?'\n\n【线上聊天】像发消息一样回复：一条只说一句话（或半句话），每条单独一行，可以像真人一样连发多条，'+rcTxt(who)+'，不写动作描写和 HTML。':'')+anchorP(who,cs)+(cs.mode=='long'||/^(Translate |你是记忆整理器)/.test((cs.pr&&cs.pr[who])||'')?'':langRule(cs,who))}].concat(u.map(m=>({role:m.me?'user':'assistant',content:(m.q?'[replying to “'+m.q.t+'”] ':'')+(m.n&&!m.me?m.n+': ':'')+rxRun(tfT(m),m.me?1:2,'send')+(!m.me&&m.tl&&(!S.tre||S.tre=='ai')?'〖'+m.tl+'〗':'')})));
  CTL=new AbortController();const ctl=CTL,tm=P.to>0&&cs.mode!='long'?setTimeout(()=>ctl.abort(),P.to*1000):0;
+ tailP(M,who,cs);
  return Promise.resolve(imgPrep(M,u,who)).then(()=>c.f(M,g)).catch(er=>{if(M.some(x=>Array.isArray(x.content))&&er&&er.message)er.message+=' · 带图请求失败：当前模型可能不支持识图，或原图过大（聊天设置里可选“超过 4.5MB 才缩小”）';throw er}).finally(()=>{clearTimeout(tm);if(CTL===ctl)CTL=null})}
 const ST={};const stOf=w=>ST[w]||(ST[w]={busy:0,typing:0,liveT:''});
 let GQ=Promise.resolve();const RGH={};
@@ -2168,7 +2184,7 @@ const EYE=h=>`<svg class='i' viewBox='0 0 24 24'><path d='M2 12s3.6-7 10-7 10 7 
 const d2b=u=>{const i=u.indexOf(','),b=atob(u.slice(i+1)),a=new Uint8Array(b.length);for(let n=0;n<b.length;n++)a[n]=b.charCodeAt(n);return new Blob([a],{type:u.slice(5,u.indexOf(';'))})};
 const expB=async k=>{const d=JSON.parse(JSON.stringify(S));let bad=0;if(!k&&d.trc)Object.values(d.trc).forEach(v=>delete v.k);toast('正在打包备份…');
  try{const g={};for(const id of await IM.keys()){try{const r=await IM.get(id);if(r)g[id]={...r,o:await b2d(r.o),t:await b2d(r.t||r.o)}}catch(e){bad++}}d.__imgs=g}catch(e){bad++}
- if(bad)toast('注意：部分图片没能写入备份');if(!k&&d.cfg)Object.values(d.cfg).forEach(v=>{if(v)delete v.key});const t=JSON.stringify(d);
+ if(bad)toast('注意：部分图片没能写入备份');if(!k&&d.apiPre)d.apiPre.forEach(x=>delete x.cfg.key);if(!k&&d.cfg)Object.values(d.cfg).forEach(v=>{if(v)delete v.key});const t=JSON.stringify(d);
  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'application/json'}));a.download='didot-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click()}catch(e){}
  if(t.length>2e6){toast(k?'备份已导出（含图片和密钥，请妥善保管）':'备份已导出（含图片）');return}
  navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>toast(k?'备份已导出（含密钥，请妥善保管）':'备份已导出'),()=>toast('备份已导出'))};
@@ -2177,7 +2193,62 @@ const impB=()=>{const f=document.createElement('input');f.type='file';f.accept='
   if(d.cfg)Object.keys(d.cfg).forEach(k=>{if(d.cfg[k]&&!d.cfg[k].key&&S.cfg[k]&&S.cfg[k].key)d.cfg[k].key=S.cfg[k].key});localStorage.setItem(K,JSON.stringify(d));toast('导入成功，正在刷新…');setTimeout(()=>location.reload(),700)}catch(e){toast('备份文件无效')}};r.readAsText(f.files[0])};f.click()};
 const PT2=[['Close friend',w=>defPr(w)],['Big sister',w=>'You are '+w+', my gentle older sister texting me. Warm, teasing and caring. Reply with a few short messages in a row (as many as feels natural), each on its own line. Reply in the language I write in. Never mention being an AI.'],['Tsundere',w=>'You are '+w+', a sharp-tongued but secretly caring friend texting me. Playful teasing, never cruel. a few short messages in a row (as many as feels natural), each on its own line. Reply in the language I write in. Never mention being an AI.'],['Japanese partner',w=>'You are '+w+', my Japanese conversation partner. Reply in simple natural Japanese, a few short messages in a row (as many as feels natural), each on its own line. Add a brief Chinese hint in parentheses only if I seem confused. Never mention being an AI.'],['Study buddy',w=>'You are '+w+', my study buddy texting me. Encouraging, concise, practical. a few short messages in a row (as many as feels natural), each on its own line. Reply in the language I write in. Never mention being an AI.']];
 function rcOf(w){const g=S.rc||{},o=(S.rcw||{})[w],s=o||g,k=Math.max(0,Math.min(30,Math.floor(+s.n)||0));return{n:k,fix:k&&s.fix?1:0}}
+/* ===== 人设锚点 + 线下模式输出自定义 ===== */
+const OFFBASE='\n\n【线下模式】现在是面对面的线下场景，忽略前面关于短消息和行数的要求。请用叙事方式写一段完整的长回复，包含动作、神态、环境和对话，分段书写。如果预设要求状态栏等 HTML 模组，直接输出 HTML。';
+const OFFEL=[['act','动作'],['exp','神态'],['env','环境'],['psy','心理活动'],['sen','感官细节（声音、气味、温度）']];
+function offSub(t,who){return String(t||'').replace(/\{\{char\}\}/gi,()=>who).replace(/\{\{user\}\}/gi,()=>meOf(who))}
+function offP(who){const c=S.offc||{},cw=String((S.offcw||{})[who]||'').trim(),fu=String(c.full||'').trim(),cu=String(c.custom||'').trim();
+ if(fu)return '\n\n【线下模式】'+offSub(fu,who)+(cw?'\n额外要求（'+who+'）：'+offSub(cw,who):'');
+ const el=Array.isArray(c.el),mn=+c.min||0,mx=+c.max||0;
+ if(!(c.pov||mn||mx||c.dlg||el||c.para||c.mix||String(c.style||'').trim()||cu||c.html==='off'||cw||c.noact||c.end||String(c.ban||'').trim()))return OFFBASE;
+ const me=meOf(who),ens=el?OFFEL.filter(x=>c.el.includes(x[0])).map(x=>x[1]):['动作','神态','环境'];
+ let t='\n\n【线下模式】现在是面对面的线下场景，忽略前面关于短消息和行数的要求。请用叙事方式写一段完整的长回复';
+ t+=(ens.length?'，包含'+ens.join('、')+'和对话':'，以对话为主');
+ t+='。';
+ if(c.pov=='1')t+='用第一人称“我”（'+who+'）来写，称呼对方为“'+me+'”。';
+ else if(c.pov=='3')t+='用第三人称来写，用“'+who+'”指代自己、“'+me+'”指代对方，只写'+who+'的言行与所感，不替“'+me+'”写动作、台词和想法。';
+ if(c.mix=='dlg')t+='以对白为主，描写点到即止。';else if(c.mix=='desc')t+='以描写为主，对白精炼。';else if(c.mix=='bal')t+='对白与描写大致各占一半。';
+ if(c.dlg=='“”')t+='对白用“”括起来。';else if(c.dlg=='「」')t+='对白用「」括起来。';else if(c.dlg=='none')t+='对白不加引号，用叙述自然衔接。';
+ t+=c.para=='s'?'分成多个短段落，每段 1 到 3 句。':c.para=='l'?'写成较长的段落，每段至少四五句。':c.para=='1'?'不分段，连续写成一整段。':'分段书写。';
+ if(mn&&mx)t+='每次回复约 '+Math.min(mn,mx)+'–'+Math.max(mn,mx)+' 字。';else if(mn)t+='每次回复不少于 '+mn+' 字。';else if(mx)t+='每次回复不超过 '+mx+' 字。';
+ const sty=String(c.style||'').trim();if(sty)t+='文风：'+offSub(sty,who)+'。';
+ t+=c.html==='off'?'不要输出 HTML 或状态栏，只写纯文本。':'如果预设要求状态栏等 HTML 模组，直接输出 HTML。';
+ if(c.noact)t+='绝对不要替“'+me+'”说话、行动或描写其想法。';
+ if(c.end=='open')t+='结尾停在一个动作或一句话上，留给对方接，不做总结和升华。';else if(c.end=='push')t+='每次都推动剧情向前一步（新动作、事件或决定）。';
+ const ban=String(c.ban||'').trim();if(ban)t+='避免使用这些词句和套路：'+ban+'。';
+ if(cu)t+='\n额外要求：'+offSub(cu,who);
+ if(cw)t+='\n额外要求（'+who+'）：'+offSub(cw,who);
+ return t}
+function persOf(who,cs){if(S.anchorOff||isG(who))return '';const p=String((cs.pr&&cs.pr[who])||'').trim();return /^(你是记忆整理器|Translate )/.test(p)||p.includes('【通话中')?'':p}
+function persKey(p){return p.split(/\n+|(?<=。)/).map(x=>x.trim()).filter(x=>/性格|说话|语气|口头禅|称呼|叫我|关系|禁|不会|不许|绝不|从不|习惯|讨厌/.test(x)).join(' / ').slice(0,500)}
+function anchorP(who,cs){const p=persOf(who,cs);if(!p)return '';const k=persKey(p)||p.slice(0,240);
+ return '\n\n【扮演准则】你就是“'+who+'”本人，不是在描述或协助扮演这个角色。\n人设要点：'+k+'\n1. 动笔前先在心里判断：以TA的性格、经历和当下关系阶段，听到这句话会有什么情绪、想达到什么目的，再决定说什么。不要写出这个判断过程。\n2. 性格要落在用词、句长、语气和选择上，不要自己报性格标签，不要每条都秀口头禅或设定。\n3. TA可以拒绝、反驳、吃醋、敷衍、转移话题；不必总是体贴、总结或反问。\n4. 只知道TA该知道的事，记不清或不懂就按TA的方式回应，不编造共同经历。\n5. 人设里的说话示范只学语气，不照抄。内置通用规则与人设冲突时以人设为准。'}
+function lenRule(){const c=S.offc||{},a=+c.min||0,b=+c.max||0,mn=a&&b?Math.min(a,b):a,mx=a&&b?Math.max(a,b):b;if(!mn&&!mx)return '';
+ const mid=mn&&mx?Math.round((mn+mx)/2):mn?Math.round(mn*1.15):Math.round(mx*.85),n=Math.max(1,Math.round(mid/150));
+ return '本次正文字数必须'+(mn&&mx?'在 '+mn+'–'+mx+' 字之间':mn?'不少于 '+mn+' 字':'不超过 '+mx+' 字')+'（不含 HTML 和翻译），按约 '+n+' 段、每段约 '+Math.round(mid/n)+' 字来写。之前回复的长短不作参考。'}
+function tailP(M,who,cs){const m=M[M.length-1];if(!m||m.role!=='user'||typeof m.content!=='string')return;const p=persOf(who,cs),len=cs.mode=='long'?lenRule():'';if(!p&&!len)return;const k=p?persKey(p):'';
+ m.content+='\n\n（系统提示，不是对方说的话，不要回应或提及：'+(p?'继续以“'+who+'”本人的口吻回复'+(k?'，记住：'+k.slice(0,200):'')+'。不要受之前回复里跑偏的语气影响，避免重复上一条的句式和开头。':'')+len+'）'}
+function offUI(w,dn){const c=S.offc||{},cw=(S.offcw||{})[w]||'',sl=(id,v,o)=>`<select id='${id}'>${o.map(x=>`<option value='${x[0]}' ${String(v||'')==String(x[0])?'selected':''}>${x[1]}</option>`).join('')}</select>`,ar=(l,x)=>`<div class='ar'><label>${l}</label>${x}</div>`;
+ return `<div class='sec'>线下模式 · 文本输出</div><div class='card'>${ar('替我说话',sl('oc_noact',c.noact,[['','默认'],['1','禁止']]))}${ar('结尾方式',sl('oc_end',c.end,[['','默认'],['open','留白给我接'],['push','推动剧情']]))}${ar('禁用词/套路',`<input id='oc_ban' placeholder='如：嘴角勾起、眼底闪过' value='${esc(c.ban||'')}'>`)}${ar('人称',sl('oc_pov',c.pov,[['','按人设/预设'],['1','第一人称（我）'],['3','第三人称']]))}${ar('对白与描写',sl('oc_mix',c.mix,[['','默认'],['dlg','对白为主'],['desc','描写为主'],['bal','各占一半']]))}${ar('对白引号',sl('oc_dlg',c.dlg,[['','默认'],['“”','“ ”'],['「」','「 」'],['none','不加引号']]))}${ar('分段',sl('oc_para',c.para,[['','默认'],['s','短段落（1–3 句）'],['l','长段落'],['1','不分段']]))}${ar('HTML 状态栏',sl('oc_html',c.html,[['','按预设'],['off','不输出']]))}${ar('字数下限',`<input id='oc_min' inputmode='numeric' placeholder='不限' value='${esc(c.min||'')}'>`)}${ar('字数上限',`<input id='oc_max' inputmode='numeric' placeholder='不限' value='${esc(c.max||'')}'>`)}</div><div style='display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 2px'>${[['',''],[0,'短 · 100–250'],[1,'中 · 300–600'],[2,'长 · 600–1200']].slice(1).map(([i,l])=>`<button class='chip' data-ocl='${i}'>${l}</button>`).join('')}<button class='chip' data-ocl='x'>不限</button></div><div class='sn' style='margin-top:12px'>包含的内容（点选；全不选＝只写对白）</div><div style='display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px'>${OFFEL.map(x=>`<button class='chip ${(Array.isArray(c.el)?c.el.includes(x[0]):'act,exp,env'.includes(x[0]))?'on':''}' data-oce='${x[0]}'>${x[1].replace(/（.*/,'')}</button>`).join('')}</div><div class='card' style='margin-top:10px'><textarea id='oc_style' placeholder='文风（可选）：例如 克制冷淡、细腻抒情、网文爽感、少用比喻'>${esc(c.style||'')}</textarea><div style='height:1px;background:var(--line);margin:0 14px'></div><textarea id='oc_custom' placeholder='全局额外要求（可选）：例如 每次结尾留一个钩子让我接话；不要写我的反应。可用 {{char}} / {{user}}'>${esc(c.custom||'')}</textarea></div><div style='${dn}'><div class='card' style='margin-top:10px'><textarea id='oc_cw' placeholder='仅 ${esc(w)} 的线下额外要求（可选）'>${esc(cw)}</textarea></div></div><div class='card' style='margin-top:10px'><textarea id='oc_full' placeholder='高级：完全自定义线下提示词（填写后上面的选项全部失效，只保留角色额外要求）。可用 {{char}} / {{user}}'>${esc(c.full||'')}</textarea></div><div style='display:flex;gap:8px;margin:10px 0 2px'><button class='btn g' id='oc_pv'>预览提示词</button><button class='btn g' id='oc_rs'>恢复默认</button></div><div class='note'>只影响「线下模式」的回复；全部留空时使用内置默认写法。字数只是给模型的要求，不是硬截断。</div>`}
+function offBind(w){const sv=()=>{const c=S.offc=S.offc||{};const g=i=>{const e=q('#'+i);return e?e.value:''};
+  c.noact=g('oc_noact');c.end=g('oc_end');c.ban=g('oc_ban').trim();c.pov=g('oc_pov');c.mix=g('oc_mix');c.dlg=g('oc_dlg');c.para=g('oc_para');c.html=g('oc_html');
+  const nn=v=>{v=Math.floor(+v)||0;return v>0?Math.min(v,20000):''};c.min=nn(g('oc_min'));c.max=nn(g('oc_max'));
+  c.style=g('oc_style').trim();c.custom=g('oc_custom').trim();c.full=g('oc_full').trim();
+  const cw=q('#oc_cw');if(cw){S.offcw=S.offcw||{};const v=cw.value.trim();if(v)S.offcw[w]=v;else delete S.offcw[w]}
+  save()};
+ ['oc_noact','oc_end','oc_pov','oc_mix','oc_dlg','oc_para','oc_html'].forEach(i=>{const e=q('#'+i);if(e)e.onchange=sv});
+ ['oc_ban','oc_min','oc_max','oc_style','oc_custom','oc_cw','oc_full'].forEach(i=>{const e=q('#'+i);if(e)e.oninput=sv});
+ qa('.sh [data-ocl]').forEach(b=>b.onclick=()=>{const m={0:[100,250],1:[300,600],2:[600,1200]}[b.dataset.ocl]||['',''];q('#oc_min').value=m[0];q('#oc_max').value=m[1];sv()});
+ qa('.sh [data-oce]').forEach(b=>b.onclick=()=>{const c=S.offc=S.offc||{};if(!Array.isArray(c.el))c.el=['act','exp','env'];const k=b.dataset.oce,i=c.el.indexOf(k);if(i<0)c.el.push(k);else c.el.splice(i,1);b.classList.toggle('on',i<0);save()});
+ const pv=q('#oc_pv');if(pv)pv.onclick=()=>{sv();alert(offP(w).trim())};
+ const rs=q('#oc_rs');if(rs)rs.onclick=()=>{delete S.offc;if(S.offcw)delete S.offcw[w];save();const e=q('.sh');toast('已恢复默认，重新打开设置生效')}}
 function rcTxt(w){const r=rcOf(w);return !r.n?'最多 10 行':r.fix?'本次回复尽量正好 '+r.n+' 行（'+r.n+' 条消息，每条单独一行）':'最多 '+r.n+' 行（可以更少）'}
+function apUI(){const l=S.apiPre||[];return `<div class='sec'>API 预设</div><div class='card'><div class='ar'><label>预设</label><select id='aps'><option value=''>选择后立即切换</option>${l.map(x=>`<option value='${x.id}' ${S.apiCur==x.id?'selected':''}>${esc(x.n)}</option>`).join('')}</select></div></div><div style='display:flex;gap:8px;flex-wrap:wrap;margin-top:8px'><button class='chip' id='apn'>存为新预设</button><button class='chip' id='apu'>用当前设置覆盖</button><button class='chip' id='apd'>删除</button></div><div class='note'>预设保存来源、地址、密钥、模型和参数。</div>`}
+function apBind(re){const l=S.apiPre=S.apiPre||[],copy=o=>JSON.parse(JSON.stringify(o||{})),cur=()=>l.find(x=>x.id===S.apiCur),snap=()=>{const id=sel('chat').id;return{src:id,cfg:copy(S.cfg[id]),p:copy(S.cfgp)}},done=m=>{save();toast(m);re()};
+ q('#aps').onchange=e=>{const x=l.find(y=>String(y.id)===e.target.value);if(!x)return;const c=copy(x.cfg),old=S.cfg[x.src]||{};if(!c.key&&old.key&&old.base===c.base)c.key=old.key;S.ch.chat=x.src;S.cfg[x.src]=c;S.cfgp=copy(x.p);S.apiCur=x.id;done('已切换到 '+x.n)};
+ q('#apn').onclick=()=>{const n=(prompt('预设名称',(S.cfg[sel('chat').id]||{}).model||'')||'').trim();if(!n)return;const x={id:Date.now(),n,...snap()};l.push(x);S.apiCur=x.id;done('已保存')};
+ q('#apu').onclick=()=>{const x=cur();if(!x)return toast('先选一个预设');if(confirm('覆盖「'+x.n+'」？')){Object.assign(x,snap());done('已覆盖')}};
+ q('#apd').onclick=()=>{const x=cur();if(!x)return toast('先选一个预设');if(confirm('删除「'+x.n+'」？')){l.splice(l.indexOf(x),1);delete S.apiCur;done('已删除')}}}
 function chatSet(){const inRoom=!!q('#chat.on'),dn=inRoom?'':'display:none',cs=chS(),w=cs.who,c=sel('chat'),v=S.cfg[c.id]=S.cfg[c.id]||{},p=S.cfgp=S.cfgp||{},ms=v.models||[];
  const ov=cs.src[w]||{};const row=(l,x,cl)=>`<div class='ar ${cl||''}'><label>${l}</label>${x}</div>`;
  {const zc=S.pz&&S.pz.cards;if(inRoom&&zc&&String(zc[w]||'').trim()){cs.pr[w]=(cs.pr[w]||defPr(w))+'\n\n'+String(zc[w]).trim();delete zc[w];save()}}
@@ -2189,13 +2260,15 @@ function chatSet(){const inRoom=!!q('#chat.on'),dn=inRoom?'':'display:none',cs=c
  const pr=(l,k,ph)=>row(l,`<input data-p='${k}' inputmode='decimal' placeholder='${ph}' value='${esc(p[k]==null?(k=='t'?'0.9':k=='f'?'0.3':''):p[k])}'>`,'p');
  sheet(`<h4>Chat settings</h4><div class='sec' style='margin-top:0'>Chat source</div><div class='card'>${row('Provider',`<select data-g='chat'>${CH.chat.map(x=>`<option value='${x.id}' ${S.ch.chat==x.id?'selected':''}>${x.n}</option>`).join('')}</select>`)}</div>
 <div style='${dn}'><div class='sec'>当前聊天：${esc(w)}</div><div class='card'>${row('来源',`<select id='osrc'><option value=''>跟随全局</option>${CH.chat.map(x=>`<option value='${x.id}' ${ov.id==x.id?'selected':''}>${x.n}</option>`).join('')}</select>`)}${row('模型',`<input id='omd' placeholder='跟随全局' value='${esc(ov.model||'')}'>`)}</div><div class='note'>只对当前聊天生效，留空则跟随下面的全局设置。选择其他来源时，地址和 Key 取该来源已保存的值。</div></div>
+${apUI()}
 <div class='sec'>API</div><div class='card'>${api}</div>
 <div class='note'>接口地址与密钥只保存在本机浏览器，请求只发往你填写的地址。</div><div class='note'>密钥只以明文保存在本机浏览器里：请不要在公共或他人的设备上使用，用完记得清空。报错信息不会包含密钥。</div>
 <div class='sec'>Other Networks</div><div class='card'>${row('Fetch Models',`<span id='fxs'>${ms.length?ms.length+' models':'Tap to Fetch'} ›</span>`,'go')}${row('Fetched Models',`<span id='fxm'>${v.model&&ms.includes(v.model)?esc(v.model):'Not Selected'} ›</span>`,'go')}</div>
 <div class='sec'>Parameters</div><div class='card'>${pr('Temperature','t','0.9')}${pr('Frequency Penalty','f','0.3')}${pr('上下文上限（token）','ctx','16000，0 为不限制')}${pr('回复超时（秒）','to','180')}${pr('卡住多久自动中止（秒）','st','60')}</div>
 <div class='note'>上下文按估算 token 从最新消息往回取，超出上限的旧消息不再发送；“卡住”指对方开始输出后，超过这个时间没有新内容。Temperature 或 Frequency Penalty 留空则不发送该参数。</div>
 <div class='sec'>回复条数</div><div class='card'>${row('每次回复条数',`<input id='rcn' inputmode='numeric' placeholder='空＝自动（最多 10）' value='${esc((S.rc||{}).n||'')}'>`,'p')}${row('条数方式',`<select id='rcf'><option value='0'>最多 N 条</option><option value='1' ${(S.rc||{}).fix?'selected':''}>尽量正好 N 条</option></select>`)}</div><div style='display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 2px'>${[['','自动'],[1,'1 条'],[2,'2 条'],[3,'3 条'],[5,'5 条'],[8,'8 条'],[12,'12 条'],[20,'20 条']].map(([v,l])=>`<button class='chip' data-rc='${v}'>${l}</button>`).join('')}</div><div style='${dn}'><div class='card' style='margin-top:10px'>${row('仅 '+esc(w),`<input id='rcwn' inputmode='numeric' placeholder='跟随全局' value='${(S.rcw||{})[w]?esc((S.rcw[w].n)):''}'>`,'p')}${row('条数方式',`<select id='rcwf'><option value='0'>最多 N 条</option><option value='1' ${((S.rcw||{})[w]||{}).fix?'selected':''}>尽量正好 N 条</option></select>`)}</div></div><div class='note'>设置线上聊天时 TA 每次回复拆成几条消息（1–30）。「最多」只限制上限，「尽量正好」会要求模型按这个数量分条；超出的部分一律截断。给某个角色单独设置后，会优先于全局；填 0 表示该角色自动。线下模式和通话不受影响。条数很多时会放开单次回复的字数上限。</div>
-<div class='sec'>Global</div><div class='card'>${row('Letter replies',`<span id='glt'>${S.gl===0?'Own source':'Use this API'} ›</span>`,'go')}</div><div class='card' style='margin-top:12px'>${row('备份',`<span>导出（不含密钥） ›</span>`,'go')}${row('备份',`<span>导出（含密钥） ›</span>`,'go')}${row('备份',`<span>导入备份文件 ›</span>`,'go')}</div><div class='card' style='margin-top:12px'>${row('字体库',`<span id='gfont'>${S.font?esc(S.font.name||'使用中'):'默认'} ›</span>`,'go')}</div><div class='card' style='margin-top:12px'>${row('角色主动来电',`<span id='gnc'>${S.noCall?'已关闭':'已开启'} ›</span>`,'go')}</div><div class='card' style='margin-top:12px'><button class='it' id='glv' style='justify-content:space-between;border-top:0'><span>活人感提示词</span><span id='glvs'>${S.liveOff?'已关闭':'已开启'} ›</span></button></div><div class='note'>开启后，每次回复都会附带内置的“活人感”规则：不代替你行动、情绪渐变、不复读、不在句末硬加称呼等。</div><div class='note'>开启后，角色会按自己的性格和喜好，在合适的时候主动给你打语音或视频电话；关闭后他们只会发消息。</div><div class='note'>全局 API：聊天与写信回复默认共用上面的接口设置，只需填写一次。关闭后信件回复使用“Sources”里单独选择的来源。</div>
+${offUI(w,dn)}
+<div class='sec'>Global</div><div class='card'>${row('Letter replies',`<span id='glt'>${S.gl===0?'Own source':'Use this API'} ›</span>`,'go')}</div><div class='card' style='margin-top:12px'>${row('备份',`<span>导出（不含密钥） ›</span>`,'go')}${row('备份',`<span>导出（含密钥） ›</span>`,'go')}${row('备份',`<span>导入备份文件 ›</span>`,'go')}</div><div class='card' style='margin-top:12px'>${row('字体库',`<span id='gfont'>${S.font?esc(S.font.name||'使用中'):'默认'} ›</span>`,'go')}</div><div class='card' style='margin-top:12px'>${row('角色主动来电',`<span id='gnc'>${S.noCall?'已关闭':'已开启'} ›</span>`,'go')}</div><div class='card' style='margin-top:12px'><button class='it' id='glv' style='justify-content:space-between;border-top:0'><span>活人感提示词</span><span id='glvs'>${S.liveOff?'已关闭':'已开启'} ›</span></button></div><div class='note'>开启后，每次回复都会附带内置的“活人感”规则：不代替你行动、情绪渐变、不复读、不在句末硬加称呼等。这些只是默认倾向，人设里写了不同设定时以人设为准。</div><div class='card' style='margin-top:12px'><button class='it' id='gan' style='justify-content:space-between;border-top:0'><span>人设锚点</span><span id='gans'>${S.anchorOff?'已关闭':'已开启'} ›</span></button></div><div class='note'>开启后，会在提示词末尾再提醒一次人设开头和“以人设为准”，减少聊久了跑偏成温柔助手。</div><div class='note'>开启后，角色会按自己的性格和喜好，在合适的时候主动给你打语音或视频电话；关闭后他们只会发消息。</div><div class='note'>全局 API：聊天与写信回复默认共用上面的接口设置，只需填写一次。关闭后信件回复使用“Sources”里单独选择的来源。</div>
 <div style='${dn}'><div class='sec'>角色设定 · ${esc(w)}</div><div style='display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px'>${PT2.map((x,i)=>`<button class='chip' data-pt='${i}'>${x[0]}</button>`).join('')}</div><button class='btn g' id='ppi' style='margin-bottom:10px'>导入文档（docx / txt / md / 角色卡 json·png）</button><div class='card'><textarea id='ppr' placeholder='身份背景 / 性格 / 说话风格 / 口头禅 / 与我的关系 / 绝不会说的话'>${esc(cs.pr[w]||defPr(w))}</textarea><div style='height:1px;background:var(--line);margin:0 14px'></div><textarea id='pze' placeholder='说话示范（可选）&#10;我：今天好累&#10;你：（写出你希望ta怎么回）'>${esc((S.pz&&S.pz.ex&&S.pz.ex[w])||'')}</textarea></div><div class='card' style='margin-top:10px'><div class='ar'><label>母语</label><input id='pnl' maxlength='20' value='${esc((cs.nl||{})[w]||'')}' placeholder='留空＝自动推断'></div></div><div class='nlc' data-for='pnl'><button type='button' class='chip' data-v='中文'>中文</button><button type='button' class='chip' data-v='日本語'>日本語</button><button type='button' class='chip' data-v='English'>English</button><button type='button' class='chip' data-v='Español'>Español</button><button type='button' class='chip' data-v='한국어'>한국어</button><button type='button' class='chip' data-v='Français'>Français</button><button type='button' class='chip' data-v='Deutsch'>Deutsch</button><button type='button' class='chip' data-v='Русский'>Русский</button><button type='button' class='chip' data-v='Italiano'>Italiano</button><button type='button' class='chip' data-v='Português'>Português</button></div><div class='note'>身份、性格、说话风格都写在这一处，会用于该角色所有 AI 回复（聊天、写信、日记、通话）；下方示范可选。点上面的预设可快速套用。</div></div>
 ${trSet()}
 ${visSet(w)}
@@ -2219,7 +2292,7 @@ ${mkSel(w,dn)}
  const fx=qa('.sh .go');fx[0].onclick=doF;fx[1].onclick=opn;fx[3].onclick=()=>expB(0);fx[4].onclick=()=>expB(1);fx[5].onclick=impB;fx[2].onclick=()=>{S.gl=S.gl===0?1:0;save();q('#glt').textContent=(S.gl===0?'Own source':'Use this API')+' ›'};qa('[data-pt]').forEach(b=>b.onclick=()=>{const t=PT2[+b.dataset.pt][1](w);q('#ppr').value=t;q('#ppr').oninput({target:q('#ppr')})});const fs=q('#fsel');if(fs)fs.onclick=opn;
  q('#ppi').onclick=()=>pickPers(w,(x,cut)=>{const a=q('#ppr'),cur=a.value.trim();a.value=cur&&cur!==defPr(w)?cur+'\n\n'+x:x;a.oninput({target:a});toast(cut?'文档较长，已截取前 6000 字':'已导入人设')});q('#pnl').oninput=e=>{const v=e.target.value.trim();cs.nl=cs.nl||{};if(v)cs.nl[w]=v;else delete cs.nl[w];save()};
  q('#ppr').oninput=e=>{const t=e.target.value.trim();if(t&&t!==defPr(w))cs.pr[w]=t;else delete cs.pr[w];save()};
-  {const gl=q('#glv');if(gl)gl.onclick=()=>{S.liveOff=!S.liveOff;save();q('#glvs').textContent=(S.liveOff?'已关闭':'已开启')+' ›'}}  {const f6=qa('.sh .go')[6];if(f6)f6.onclick=()=>{S.noCall=!S.noCall;save();q('#gnc').textContent=(S.noCall?'已关闭':'已开启')+' ›'}}
+  {const gl=q('#glv');if(gl)gl.onclick=()=>{S.liveOff=!S.liveOff;save();q('#glvs').textContent=(S.liveOff?'已关闭':'已开启')+' ›'}}  {const ga=q('#gan');if(ga)ga.onclick=()=>{S.anchorOff=!S.anchorOff;save();q('#gans').textContent=(S.anchorOff?'已关闭':'已开启')+' ›'}}  apBind(()=>{o.remove();chatSet()});  offBind(w);  {const f6=qa('.sh .go')[6];if(f6)f6.onclick=()=>{S.noCall=!S.noCall;save();q('#gnc').textContent=(S.noCall?'已关闭':'已开启')+' ›'}}
  q('#creg').onclick=()=>{o.remove();regenAsk()};q('#cexp').onclick=expC;
  q('#ctest').onclick=async()=>{const r=q('#cres');if(c.id=='local'){r.textContent='Offline persona selected, nothing to test.';return}r.textContent='Testing '+c.n+' …';const t0=Date.now();try{const x=await chatCall([{me:1,t:'Say hi in five words.'}],cs,w);r.textContent='✓ Connected · '+(Date.now()-t0)+' ms · '+String(x).slice(0,80)}catch(e){r.textContent='✗ '+em(e)}};
  q('#cclr').onclick=()=>{cs.h[w]=[];cs.sel=[];save();o.remove();rChat()};q('#cok').onclick=()=>o.remove()})}
@@ -3112,20 +3185,79 @@ const wbImport=(j,file)=>{const src=j.data&&j.data.character_book||j.character_b
 const wbPng=async f=>{const b=new Uint8Array(await f.arrayBuffer()),dv=new DataView(b.buffer),td=new TextDecoder(),found={};for(let i=8;i+12<=b.length;){const n=dv.getUint32(i);if(td.decode(b.subarray(i+4,i+8))==='tEXt'){const d=b.subarray(i+8,i+8+n),z=d.indexOf(0);found[td.decode(d.subarray(0,z))]=td.decode(d.subarray(z+1))}i+=12+n}
  const v=found.ccv3||found.chara;if(!v)throw 0;return JSON.parse(td.decode(Uint8Array.from(atob(v),c=>c.charCodeAt(0))))};
 
-/* ===== 世界书：从文档导入（docx / txt / md / html） ===== */
+/* ===== 世界书：从文档导入（docx / pdf / epub / odt / rtf / txt / md / html） ===== */
 const wbKeys=s=>{s=String(s||'').trim();const a=new Set(),add=x=>{x=String(x).trim().replace(/^[#\s]+/,'').replace(/^(第?[一二三四五六七八九十百\d]+[章节部篇]\s*|\d+[.、)）]\s*|[一二三四五六七八九十]+[、.]\s*)/,'').trim();if(x&&x.length<=30)a.add(x)};
  add(s);const noP=s.replace(/[（(][^）)]*[）)]/g,'');add(noP);(s.match(/[（(]([^）)]+)[）)]/g)||[]).forEach(m=>m.slice(1,-1).split(/[\/、，,|；;]/).forEach(add));noP.split(/[\/、，,|；;]/).forEach(add);return[...a].filter(Boolean).slice(0,8)};
+/* ---- 世界书文档导入：扩展格式（odt / rtf / epub / pdf / docm） ---- */
+async function wbZipNames(buf){const u=new Uint8Array(buf),dv=new DataView(buf);let e=-1;for(let i=u.length-22;i>=Math.max(0,u.length-65557);i--)if(dv.getUint32(i,true)==0x06054b50){e=i;break}
+ if(e<0)throw new Error('不是有效的压缩文档');const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const r=[];
+ for(let k=0;k<n;k++){if(dv.getUint32(p,true)!=0x02014b50)break;const fl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true);r.push(new TextDecoder().decode(u.subarray(p+46,p+46+fl)));p+=46+fl+xl+cl}return r}
+const wbXml=x=>{const d=new DOMParser().parseFromString(new TextDecoder().decode(x),'application/xml');if(d.getElementsByTagName('parsererror').length)throw new Error('文档内容无法解析');return d};
+const wbHtmlBlocks=dd=>{const sel='h1,h2,h3,h4,h5,h6,p,li,pre,td,th,blockquote,div',B=[];[...dd.querySelectorAll(sel)].filter(el=>!el.querySelector(sel)).forEach(el=>{const tx=(el.textContent||'').replace(/\s+/g,' ').trim(),m=/^H(\d)$/.exec(el.tagName);B.push({h:m&&tx?+m[1]:0,t:tx})});return B};
+function wbOdt(x){const d=wbXml(x),B=[],body=d.getElementsByTagName('office:text')[0];if(!body)throw new Error('没有找到文档正文');
+ const tx=el=>{let s='';for(const c of el.childNodes){if(c.nodeType==3)s+=c.nodeValue;else if(c.nodeType==1){const g=c.nodeName;if(g=='text:s')s+=' '.repeat(+c.getAttribute('text:c')||1);else if(g=='text:tab')s+=' ';else if(g=='text:line-break')s+='\n';else if(g=='text:note'||g=='office:annotation')continue;else s+=tx(c)}}return s};
+ const walk=el=>{for(const c of el.childNodes){if(c.nodeType!=1)continue;const g=c.nodeName;if(g=='text:h'){const t=tx(c).trim();B.push({h:t&&t.length<=60?(+c.getAttribute('text:outline-level')||1):0,t})}else if(g=='text:p')B.push({h:0,t:tx(c).trim()});else walk(c)}};
+ walk(body);return B}
+function wbRtf(buf){const s=new TextDecoder('latin1').decode(buf),cp=/\\ansicpg(\d+)/.exec(s),enc=cp?({936:'gbk',950:'big5',932:'shift_jis',949:'euc-kr',65001:'utf-8'}[cp[1]]||'windows-1252'):'windows-1252';
+ let dec;try{dec=new TextDecoder(enc)}catch(e){dec=new TextDecoder('windows-1252')}
+ const SK=/^(fonttbl|colortbl|stylesheet|info|pict|header|footer|footerl|footerr|headerl|headerr|footnote|object|themedata|colorschemapping|latentstyles|datastore|listtable|listoverridetable|rsidtbl|generator|fldinst|xmlnstbl|private|bkmkstart|bkmkend)$/;
+ let out='',pend=[],sk=false,ucs=1,skipN=0,stack=[],i=0;
+ const flush=()=>{if(pend.length){if(!sk)out+=dec.decode(Uint8Array.from(pend));pend=[]}},put=t=>{flush();if(!sk)out+=t};
+ while(i<s.length){const c=s[i];
+  if(c=='{'){flush();stack.push([sk,ucs]);i++;if(s[i]=='\\'&&s[i+1]=='*')sk=true}
+  else if(c=='}'){flush();const t=stack.pop()||[false,1];sk=t[0];ucs=t[1];i++}
+  else if(c=='\\'){const n=s[i+1];
+   if(n=='\\'||n=='{'||n=='}'){put(n);i+=2}
+   else if(n=="'"){const h=parseInt(s.substr(i+2,2),16);if(skipN>0)skipN--;else if(!sk&&!isNaN(h))pend.push(h);i+=4}
+   else if(n=='~'){put('\u00a0');i+=2}
+   else if(n=='-'||n=='_'||n=='*'){i+=2}
+   else if(n=='\n'||n=='\r'){put('\n');i+=2}
+   else{const m=/^\\([a-zA-Z]+)(-?\d+)? ?/.exec(s.substr(i,48));if(!m){i++;continue}i+=m[0].length;const w=m[1],v=m[2];
+    if(SK.test(w))sk=true;
+    else if(w=='par'||w=='line'||w=='sect'||w=='page')put('\n');
+    else if(w=='tab')put(' ');
+    else if(w=='emdash')put('—');else if(w=='endash')put('–');else if(w=='lquote')put('‘');else if(w=='rquote')put('’');else if(w=='ldblquote')put('“');else if(w=='rdblquote')put('”');else if(w=='bullet')put('·');
+    else if(w=='uc')ucs=+v;
+    else if(w=='u'){let k=+v;if(k<0)k+=65536;put(String.fromCharCode(k));skipN=ucs}}}
+  else{if(c=='\n'||c=='\r'){i++;continue}if(skipN>0){skipN--;i++;continue}put(c);i++}}
+ flush();return out.replace(/\r/g,'').split('\n').map(t=>({h:0,t:t.trim()}))}
+async function wbEpub(buf){const names=await wbZipNames(buf),dec=new TextDecoder(),norm=p=>{const o=[];p.split('/').forEach(x=>{if(x=='..')o.pop();else if(x&&x!='.')o.push(x)});return o.join('/')};
+ let order=[];try{const ct=await zipRead(buf,'META-INF/container.xml');if(ct){const rf=wbXml(ct).getElementsByTagName('rootfile')[0],opfP=rf&&rf.getAttribute('full-path');if(opfP){const od=wbXml(await zipRead(buf,opfP)),dir=opfP.includes('/')?opfP.slice(0,opfP.lastIndexOf('/')+1):'',mf={};[...od.getElementsByTagName('item')].forEach(it=>mf[it.getAttribute('id')]=it.getAttribute('href'));
+  [...od.getElementsByTagName('itemref')].forEach(r=>{const h=mf[r.getAttribute('idref')];if(h)order.push(norm(dir+decodeURIComponent(h.split('#')[0])))})}}}catch(e){order=[]}
+ order=order.filter(p=>names.includes(p));if(!order.length)order=names.filter(p=>/\.(xhtml|html?)$/i.test(p)).sort();
+ const B=[];for(const p of order){const x=await zipRead(buf,p);if(!x)continue;wbHtmlBlocks(new DOMParser().parseFromString(dec.decode(x),'text/html')).forEach(b=>B.push(b))}
+ return B}
+async function wbPdfLib(){if(window.pdfjsLib)return window.pdfjsLib;const base='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+ try{await new Promise((ok,no)=>{const s=document.createElement('script');s.src=base+'pdf.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+  const w=await(await fetch(base+'pdf.worker.min.js')).text();pdfjsLib.GlobalWorkerOptions.workerSrc=URL.createObjectURL(new Blob([w],{type:'text/javascript'}))}catch(e){throw new Error('PDF 解析组件加载失败，请检查网络，或先另存为 docx / txt')}
+ return window.pdfjsLib}
+async function wbPdf(f){const lib=await wbPdfLib();let doc;try{doc=await lib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise}catch(e){throw new Error(/password/i.test(e&&e.message||'')?'这个 PDF 有密码，无法读取':'PDF 无法解析')}
+ const L=[],cnt={};
+ for(let p=1;p<=Math.min(doc.numPages,400);p++){const tc=await(await doc.getPage(p)).getTextContent();let line='',ly=null,sz=0;
+  const push=()=>{const t=line.trim();if(t){L.push({t,sz});cnt[Math.round(sz)]=(cnt[Math.round(sz)]||0)+t.length}line='';ly=null;sz=0};
+  tc.items.forEach(it=>{if(typeof it.str!='string')return;const y=it.transform[5];if(ly!==null&&Math.abs(y-ly)>3)push();line+=it.str;ly=y;sz=Math.max(sz,Math.abs(it.transform[0])||it.height||0);if(it.hasEOL)push()});push()}
+ if(!L.length)throw new Error('PDF 里没有文字层（可能是扫描件），请先 OCR 或另存为 docx / txt');
+ const body=+Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0],big=[...new Set(L.filter(l=>Math.round(l.sz)>body*1.12&&l.t.length<=40&&!/[。！？.!?，,；;]$/.test(l.t)).map(l=>Math.round(l.sz)))].sort((a,b)=>b-a).slice(0,3);
+ const B=[];let cur='';const endP=()=>{if(cur){B.push({h:0,t:cur});cur=''}};
+ L.forEach(l=>{const hi=big.indexOf(Math.round(l.sz));if(hi>=0&&l.t.length<=40&&!/[。！？.!?，,；;]$/.test(l.t)){endP();B.push({h:hi+1,t:l.t})}else{cur+=(cur&&/[A-Za-z0-9,]$/.test(cur)&&/^[A-Za-z0-9]/.test(l.t)?' ':'')+l.t;if(/[。！？.!?”」』"…：:]$/.test(l.t)||l.t.length<12)endP()}});endP();return B}
 async function wbDocBlocks(f){const n=f.name.toLowerCase(),B=[];
- if(/\.docx$/.test(n)){const buf=await f.arrayBuffer(),x=await zipRead(buf,'word/document.xml');if(!x)throw new Error('没有找到文档正文');
+ if(/\.(docx|docm|dotx|dotm)$/.test(n)){const buf=await f.arrayBuffer(),x=await zipRead(buf,'word/document.xml');if(!x)throw new Error('没有找到文档正文');
   const sm={},sx=await zipRead(buf,'word/styles.xml');if(sx){const sd=new DOMParser().parseFromString(new TextDecoder().decode(sx),'application/xml');[...sd.getElementsByTagName('w:style')].forEach(s=>{const nm=s.getElementsByTagName('w:name')[0];sm[s.getAttribute('w:styleId')]=nm?nm.getAttribute('w:val'):''})}
   const d=new DOMParser().parseFromString(new TextDecoder().decode(x),'application/xml');if(d.getElementsByTagName('parsererror').length)throw new Error('文档内容无法解析');
   [...d.getElementsByTagName('w:p')].forEach(p=>{let tx='';const walk=el=>{for(const c of el.childNodes){if(c.nodeType!=1)continue;const g=c.nodeName;if(g=='w:t')tx+=c.textContent;else if(g=='w:tab')tx+=' ';else if(g=='w:br'||g=='w:cr')tx+='\n';else if(g=='w:delText'||g=='w:instrText')continue;else walk(c)}};walk(p);tx=tx.trim();
    let h=0;const st=p.getElementsByTagName('w:pStyle')[0],sv=st?(st.getAttribute('w:val')||''):'',sn=sm[sv]||sv,mm=/^(?:heading|标题)\s*(\d)$/i.exec(sn),ol=p.getElementsByTagName('w:outlineLvl')[0];
    if(mm)h=+mm[1]||1;else if(/^title$|^标题$/i.test(sn))h=1;else if(ol&&+ol.getAttribute('w:val')<=5)h=+ol.getAttribute('w:val')+1;
    B.push({h:tx&&tx.length<=60?h:0,t:tx})})}
- else if(/\.html?$/.test(n)){const dd=new DOMParser().parseFromString(await f.text(),'text/html');dd.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,pre,td').forEach(el=>{const tx=(el.textContent||'').trim(),m=/^H(\d)$/.exec(el.tagName);B.push({h:m&&tx?+m[1]:0,t:tx})})}
- else if(/\.pdf$/.test(n))throw new Error('暂不支持 PDF，请另存为 docx 或 txt');
- else if(/\.doc$/.test(n))throw new Error('旧版 .doc 暂不支持，请另存为 docx');
+ else if(/\.x?html?$/.test(n))return wbHtmlBlocks(new DOMParser().parseFromString(await f.text(),'text/html'));
+ else if(/\.odt$/.test(n)){const x=await zipRead(await f.arrayBuffer(),'content.xml');if(!x)throw new Error('没有找到文档正文');return wbOdt(x)}
+ else if(/\.rtf$/.test(n))return wbRtf(await f.arrayBuffer());
+ else if(/\.epub$/.test(n))return wbEpub(await f.arrayBuffer());
+ else if(/\.pdf$/.test(n))return wbPdf(f);
+ else if(/\.doc$/.test(n)){const buf=await f.arrayBuffer(),h=new Uint8Array(buf.slice(0,8)),hs=String.fromCharCode(...h);
+  if(hs.startsWith('PK'))return wbDocBlocks(new File([buf],f.name.replace(/\.doc$/i,'.docx')));
+  if(hs.startsWith('{\\rtf'))return wbRtf(buf);
+  if(/^\s*</.test(new TextDecoder().decode(buf.slice(0,64))))return wbHtmlBlocks(new DOMParser().parseFromString(new TextDecoder().decode(buf),'text/html'));
+  throw new Error('旧版 .doc（二进制）读不了，请用 Word / WPS 另存为 docx 后再导入')}
  else{(await f.text()).replace(/\r/g,'').split('\n').forEach(l=>{const m=/^\s{0,3}(#{1,6})\s+(.+?)\s*#*\s*$/.exec(l);if(m)B.push({h:m[1].length,t:m[2].trim()});else B.push({h:0,t:l.trim()})})}
  return B}
 function wbDocEntries(B,file){const base=file.replace(/\.[^.]+$/,''),E=[];let how='';
@@ -3154,7 +3286,7 @@ window.wbPage=()=>{const p=document.createElement('div');p.className='lsp wbp';l
   else if(book){const b=book,roles=Object.keys(chS().h).filter(w=>!isG(w)),on=b.entries.filter(e=>e.on).length,chars=b.entries.reduce((n,e)=>n+e.content.length,0);
    p.innerHTML=head('世界书')+`<label>名称<input id="bn" value="${esc(b.name)}"></label><h5>给谁用（都不选就是所有角色）</h5>${roles.map(w=>`<label class="ltau"><input type="checkbox" data-w="${esc(w)}" ${b.who.includes(w)?'checked':''}> ${esc(w)}</label>`).join('')}<h5>条目</h5><p>共 ${b.entries.length} 条，启用 ${on} 条，合计 ${chars} 字</p>${b.entries.length>4?'<input data-search placeholder="搜索标题、关键词或内容">':''}${b.entries.map(e=>row(e,eName(e),(e.constant?'常驻':e.keys.join('、')||'没有关键词，不会触发')+' · '+e.content.length+'字',eName(e)+' '+e.keys.join(' ')+' '+e.sec.join(' ')+' '+e.content)).join('')}<button class="btn" data-x="addE">新建条目</button><div class="row2"><button class="btn g" data-x="allOn">全部启用</button><button class="btn g" data-x="allOff">全部停用</button><button class="btn g" data-x="sort">按顺序排序</button></div><div class="row2"><button class="btn g" data-x="dupB">复制世界书</button><button class="btn g" data-x="exp">导出</button><button class="btn g" data-x="delB">删除世界书</button></div>`}
   else{const roles=Object.keys(chS().h).filter(w=>!isG(w)),O=WBO(),last=[...new Set(Object.values(wbText.last||{}).flat())];
-   p.innerHTML=head('世界书')+(WB().length>4?'<input data-search placeholder="搜索世界书">':'')+(WB().map(b=>row(b,b.name,b.entries.length+' 条 · '+(b.who.join('、')||'所有角色'))).join('')||'<p>还没有世界书。新建一本，或导入酒馆的 JSON 文件。</p>')+`<button class="btn" data-x="addB">新建世界书</button><div class="row2"><button class="btn g" data-x="imp">导入 docx / txt / md / JSON / PNG</button><button class="btn g" data-x="expAll">导出全部</button></div>${last.length?`<p>最近一次对话触发了：${esc(last.join('、'))}</p>`:''}<h5>触发测试</h5><label>用哪个角色测试<select id="wr"><option value="">所有角色（不看“给谁用”）</option>${roles.map(w=>`<option value="${esc(w)}">${esc(w)}</option>`).join('')}</select></label><label>模拟一段对话内容<textarea id="wt" rows="3" placeholder="例如：我们去了她老家的海边……"></textarea></label><div id="wres"><p>输入一段话，看看会触发哪些条目。</p></div><h5>扫描设置</h5><label>扫描最近几条消息<input type="number" data-o="depth" value="${O.depth}"></label><label>总字数上限（0 为不限）<input type="number" data-o="max" value="${O.max}"></label><label class="ltau"><input type="checkbox" data-o="rec" ${O.rec?'checked':''}> 递归触发（条目内容可以带出其他条目）</label><label class="ltau"><input type="checkbox" data-o="word" ${O.word?'checked':''}> 英文关键词整词匹配</label><label class="ltau"><input type="checkbox" data-o="cs" ${O.cs?'checked':''}> 区分大小写</label><input type="file" id="wf" accept=".json,.png,.docx,.txt,.md,.markdown,.html,.htm,application/json,image/png" multiple hidden>`}};
+   p.innerHTML=head('世界书')+(WB().length>4?'<input data-search placeholder="搜索世界书">':'')+(WB().map(b=>row(b,b.name,b.entries.length+' 条 · '+(b.who.join('、')||'所有角色'))).join('')||'<p>还没有世界书。新建一本，或导入文档（docx / pdf / epub 等）、酒馆的 JSON 文件。</p>')+`<button class="btn" data-x="addB">新建世界书</button><div class="row2"><button class="btn g" data-x="imp">导入文档 / JSON / PNG（docx、pdf、epub、odt、rtf、txt、md…）</button><button class="btn g" data-x="expAll">导出全部</button></div>${last.length?`<p>最近一次对话触发了：${esc(last.join('、'))}</p>`:''}<h5>触发测试</h5><label>用哪个角色测试<select id="wr"><option value="">所有角色（不看“给谁用”）</option>${roles.map(w=>`<option value="${esc(w)}">${esc(w)}</option>`).join('')}</select></label><label>模拟一段对话内容<textarea id="wt" rows="3" placeholder="例如：我们去了她老家的海边……"></textarea></label><div id="wres"><p>输入一段话，看看会触发哪些条目。</p></div><h5>扫描设置</h5><label>扫描最近几条消息<input type="number" data-o="depth" value="${O.depth}"></label><label>总字数上限（0 为不限）<input type="number" data-o="max" value="${O.max}"></label><label class="ltau"><input type="checkbox" data-o="rec" ${O.rec?'checked':''}> 递归触发（条目内容可以带出其他条目）</label><label class="ltau"><input type="checkbox" data-o="word" ${O.word?'checked':''}> 英文关键词整词匹配</label><label class="ltau"><input type="checkbox" data-o="cs" ${O.cs?'checked':''}> 区分大小写</label><input type="file" id="wf" accept=".json,.png,.docx,.docm,.dotx,.doc,.odt,.rtf,.epub,.pdf,.txt,.md,.markdown,.html,.htm,.xhtml,application/json,image/png" multiple hidden>`}};
  p.onclick=ev=>{const t=ev.target.closest('[data-x],[data-open]');if(!t)return;const x=t.dataset.x,id=t.dataset.open;
   if(id){if(book)entry=book.entries.find(e=>e.id===id);else book=WB().find(b=>b.id===id)}
   else if(x==='back'){if(entry)entry=null;else if(book)book=null;else return p.remove()}
@@ -3177,7 +3309,7 @@ window.wbPage=()=>{const p=document.createElement('div');p.className='lsp wbp';l
  p.onchange=async ev=>{const t=ev.target;
   if(t.id==='wr'){runTest();return}
   if(t.dataset.o){WBO()[t.dataset.o]=t.type==='checkbox'?+t.checked:Math.max(0,+t.value||0);save();return}
-  if(t.id==='wf'){let n=0,bad=0,why='';const modes=[];for(const f of [...t.files]){try{if(/\.(docx|txt|md|markdown|text|html?|pdf|doc)$/i.test(f.name)){const r=await wbDocImport(f);n+=r.n;modes.push(f.name+'：'+r.n+' 条（'+r.how+'）');continue}const j=/\.png$/i.test(f.name)?await wbPng(f):JSON.parse(await f.text());if(Array.isArray(j.wb_all))j.wb_all.forEach(b=>n+=wbImport(b,b.name||'世界书'));else n+=wbImport(j,f.name.replace(/\.png$/i,''))}catch(e){bad++;if(e&&e.message)why=e.message}}
+  if(t.id==='wf'){let n=0,bad=0,why='';const modes=[];for(const f of [...t.files]){try{if(/\.(docx|docm|dotx|dotm|txt|md|markdown|text|x?html?|pdf|doc|odt|rtf|epub)$/i.test(f.name)){const r=await wbDocImport(f);n+=r.n;modes.push(f.name+'：'+r.n+' 条（'+r.how+'）');continue}const j=/\.png$/i.test(f.name)?await wbPng(f):JSON.parse(await f.text());if(Array.isArray(j.wb_all))j.wb_all.forEach(b=>n+=wbImport(b,b.name||'世界书'));else n+=wbImport(j,f.name.replace(/\.png$/i,''))}catch(e){bad++;if(e&&e.message)why=e.message}}
    toast(bad?(n?'已导入 '+n+' 条，'+bad+' 个文件没找到世界书':'导入失败：'+(why||'文件里没有找到世界书')):'已导入 '+n+' 条'+(modes.length?' · '+modes.join('；'):''));t.value='';draw();return}
   if(t.dataset.on)(book?book.entries:WB()).find(i=>i.id===t.dataset.on).on=t.checked;
   else if(t.dataset.w!==undefined)book.who=[...p.querySelectorAll('[data-w]:checked')].map(i=>i.dataset.w);
