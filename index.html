@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>未知噩</title>
-<meta name="claude:search" content="A black-and-white minimalist phone UI: a home screen with today's plan, a music player with synced lyrics, a photo album and a pen-pal inbox, plus letters in the pen pal's own language with translation and envelope animations. A chat tab has characters and group chats with transfers between you and each character (wallet, send and receive money), a bottom capsule bar with list, pay and me tabs, and a memory library with one panel per character keeps notes that the character is told in conversation. Light and dark themes, full-screen web app, system-style notification banners.">
+<meta name="claude:search" content="A black-and-white minimalist phone UI: a home screen with today's plan, a music player with synced lyrics, a photo album and a pen-pal inbox, plus letters in the pen pal's own language with translation and envelope animations. A chat tab has characters and group chats with transfers between you and each character (wallet, send and receive money), a bottom capsule bar with list, pay and me tabs, and a memory library with one panel per character keeps notes that the character is told in conversation. Light and dark themes, full-screen web app, system-style notification banners. It opens behind a Discord sign-in gate, then a letter-opening splash screen whose letter is written by the site or by a chosen character.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -931,6 +931,132 @@ html,body{overscroll-behavior:none}
 </style>
 </head>
 <body>
+<script>
+/* ============================================================
+   Discord 登录门禁 + 开屏信笺 —— 配置区（只需要改这里）
+   ------------------------------------------------------------
+   clientId : Discord 开发者后台 → 你的应用 → OAuth2 里的 Client ID
+              留空 = 不启用登录（页面照常打开）
+   guildId  : 只有加入了这个 Discord 服务器的人才能进（服务器 ID）
+   allowIds : 或者直接写允许进入的 Discord 用户 ID 白名单
+              guildId 和 allowIds 至少填一个，满足任意一个即可进入
+   intro    : 开屏信笺上默认的介绍语（\n 换行）
+   ============================================================ */
+window.DZ_AUTH={
+  clientId:'1582720915987505274',
+  guildId:'1379304008157499423',
+  allowIds:[],
+  days:30,
+  title:'未知噩',
+  intro:'欢迎来到「未知噩」。\n这是一个只对受邀的人开放的小角落——信、歌、照片，还有一些没说完的话，都收在这里。\n愿你慢慢逛，不赶时间。'
+};
+</script>
+<script>
+(function(){
+var C=window.DZ_AUTH||{},D=document,H=D.documentElement;
+var AK='dz_auth',SK='dz_splash',OK='dz_oauth';
+var ON=!!C.clientId;
+function rd(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
+function wr(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var IDS=(C.allowIds||[]).map(String);
+function valid(a){return !!(a&&a.id&&a.t&&Date.now()-a.t<(C.days||30)*864e5&&(IDS.indexOf(String(a.id))>-1||C.guildId))}
+
+/* ---------- 开屏信笺 ---------- */
+function splash(pv,ov){
+  var Z=ov||rd(SK)||{};
+  if(!pv&&Z.off)return;
+  var o=D.getElementById('ltsplash');if(o)o.remove();
+  var key=Z.who||'_',tx=String((Z.texts||{})[key]||'').trim()||C.intro||'';
+  var nm=Z.who||C.title||'',me=(rd(AK)||{}).name||'';
+  var ch=Z.who?Array.from(Z.who)[0]:'信';
+  var s=D.createElement('div');s.id='ltsplash';s.setAttribute('role','dialog');s.setAttribute('aria-label','信笺');
+  s.innerHTML='<div class="lts-stage">'
+   +'<svg class="lts-back" viewBox="0 0 220 150"><path class="lts-draw" pathLength="1" d="M1 1H219V149H1Z"/></svg>'
+   +'<div class="lts-paper"><b>Dear,</b><i style="top:54px;width:148px;animation-delay:2.1s"></i><i style="top:70px;width:148px;animation-delay:2.2s"></i><i style="top:86px;width:148px;animation-delay:2.3s"></i><i style="top:102px;width:92px;animation-delay:2.4s"></i></div>'
+   +'<svg class="lts-front" viewBox="0 0 220 150"><path class="lts-draw" pathLength="1" d="M1 149V1L110 82L219 1V149Z"/></svg>'
+   +'<div class="lts-flap"><svg viewBox="0 0 220 84"><path class="lts-draw" pathLength="1" d="M1 1H219L110 82Z"/></svg></div>'
+   +'<div class="lts-seal"></div></div>'
+   +'<div class="lts-read"><div class="lr-h"><span class="lr-av"></span><b class="lr-d">'+(me?'Dear '+esc(me)+',':'Dear,')+'</b></div>'
+   +'<p class="lr-t">'+esc(tx)+'</p><span class="lr-s">—— '+esc(nm)+'</span>'
+   +'<em class="lr-n">'+(pv?'轻点关闭预览':'轻点进入')+'</em></div>';
+  var seal=s.querySelector('.lts-seal'),av=s.querySelector('.lr-av');
+  if(Z.who&&Z.av&&/^(data:image\/|https:\/\/)/.test(Z.av)){
+    [seal,av].forEach(function(e){var im=D.createElement('img');im.alt='';im.src=Z.av;e.appendChild(im)});
+    seal.classList.add('has');
+  }else{seal.textContent=ch;av.textContent=ch}
+  D.body.insertBefore(s,D.body.firstChild);
+  var d=0,t0=Date.now(),rm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(rm)s.classList.add('rd');
+  function end(){if(d)return;d=1;s.classList.add('out');setTimeout(function(){s.remove()},600)}
+  s.addEventListener('click',function(){
+    if(!s.classList.contains('rd')&&Date.now()-t0<2800){s.classList.add('rd');return}
+    end()});
+}
+window.__dzSplash=splash;
+window.__dzGet=function(){return rd(SK)||{}};
+window.__dzSet=function(v){wr(SK,v)};
+window.__dzDefault=function(){return C.intro||''};
+window.__dzUser=function(){return ON?((rd(AK)||{}).name||''):''};
+window.__dzLogout=function(){try{localStorage.removeItem(AK)}catch(e){}location.reload()};
+
+/* ---------- Discord 登录 ---------- */
+function enter(){H.classList.remove('dz-lock');var g=D.getElementById('dzgate');if(g)g.remove();splash()}
+function gate(msg,bad){
+  var g=D.getElementById('dzgate');
+  if(!g){
+    g=D.createElement('div');g.id='dzgate';
+    g.innerHTML='<div class="dg"><div class="dg-m">'+esc(Array.from(C.title||'信')[0])+'</div><h1>'+esc(C.title||'')+'</h1><p id="dgp"></p>'
+     +'<button id="dgb"><svg class="i" viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-6l-4 3.5V17H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg><span>使用 Discord 登录</span></button></div>';
+    D.body.insertBefore(g,D.body.firstChild);
+    g.querySelector('#dgb').onclick=login;
+  }
+  g.querySelector('#dgp').textContent=msg;
+  g.classList.toggle('bad',!!bad);
+  var b=g.querySelector('#dgb');b.disabled=false;b.querySelector('span').textContent=bad?'重新登录':'使用 Discord 登录';
+  return g;
+}
+function login(){
+  var b=D.getElementById('dgb');if(b){b.disabled=true;b.querySelector('span').textContent='正在跳转…'}
+  var st=Math.random().toString(36).slice(2)+Date.now().toString(36);
+  wr(OK,{s:st,t:Date.now()});
+  var sc='identify'+(C.guildId?' guilds':'');
+  location.href='https://discord.com/oauth2/authorize?client_id='+encodeURIComponent(C.clientId)
+   +'&response_type=token&scope='+encodeURIComponent(sc)
+   +'&redirect_uri='+encodeURIComponent(location.origin+location.pathname)+'&state='+st;
+}
+async function verify(tok){
+  var h={headers:{Authorization:'Bearer '+tok}};
+  var u=await fetch('https://discord.com/api/v10/users/@me',h).then(function(r){if(!r.ok)throw 0;return r.json()});
+  var ok=IDS.indexOf(String(u.id))>-1;
+  if(!ok&&C.guildId){
+    var gs=await fetch('https://discord.com/api/v10/users/@me/guilds',h).then(function(r){if(!r.ok)throw 0;return r.json()});
+    ok=gs.some(function(x){return String(x.id)===String(C.guildId)});
+  }
+  return ok?{id:u.id,name:u.global_name||u.username||'',t:Date.now()}:null;
+}
+async function boot(){
+  var P=new URLSearchParams(location.hash.replace(/^#/,'')),tok=P.get('access_token'),err=P.get('error'),st=P.get('state');
+  if(tok||err){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+  var ok=rd(OK);try{localStorage.removeItem(OK)}catch(e){}
+  if(err){gate('已取消登录。需要用 Discord 验证身份后才能进入。');return}
+  if(tok){
+    if(!ok||ok.s!==st||Date.now()-ok.t>6e5){gate('登录状态已失效，请重新登录。',1);return}
+    gate('正在确认身份…');D.getElementById('dgb').disabled=true;
+    try{
+      if(!IDS.length&&!C.guildId){gate('站长还没有配置允许进入的服务器或名单。',1);return}
+      var a=await verify(tok);
+      if(a){wr(AK,a);enter()}
+      else gate('这个 Discord 账号不在受邀名单里，暂时不能进入。',1);
+    }catch(e){gate('验证失败，请检查网络后重试。',1)}
+    return;
+  }
+  gate('这是一个私人的小角落，\n仅限受邀成员进入。');
+}
+if(!ON||valid(rd(AK))){splash()}
+else{H.classList.add('dz-lock');boot()}
+})();
+</script>
 <svg width="0" height="0" style="position:absolute"><defs>
 <filter id="blur"><feGaussianBlur stdDeviation="3"/></filter>
 <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol><symbol id="star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></symbol>
@@ -1395,6 +1521,24 @@ const syncTheme=()=>{try{root.style.colorScheme=S.theme||''}catch(e){}try{const 
 const th=v=>{S.theme=v;v?root.dataset.theme=v:delete root.dataset.theme;save();syncTheme()};
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(!S.theme)syncTheme()})}catch(e){}
 q('#dbg').onclick=()=>th(isDark()?'light':'dark');
+const dzLab=()=>{const Z=window.__dzGet?__dzGet():{};return Z.off?'已关闭':(Z.who||'站点介绍')};
+function dzSheet(){
+ const Z=__dzGet(),st={off:!!Z.off,who:Z.who||'',texts:Object.assign({},Z.texts||{})},c=chS(),ws=convList().filter(w=>!isG(w));
+ const key=()=>st.who||'_';
+ sheet(`<h4>开屏信笺</h4>
+ <div class="card2"><button class="row" id="dzon" role="switch" aria-checked="${st.off?0:1}"><span>启动时显示信笺</span><i class="tg${st.off?'':' on'}"></i></button></div>
+ <div class="sec2">信笺来自</div>
+ <div id="dzw" style="display:flex;flex-wrap:wrap;gap:8px"><button class="chip${st.who?'':' on'}" data-w="">站点介绍</button>${ws.map(w=>`<button class="chip${st.who===w?' on':''}" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div>
+ <div class="sec2">信笺内容</div>
+ <textarea class="in" id="dzt" placeholder="留空则使用默认介绍语"></textarea>
+ <div class="row2"><button class="btn g" id="dzp">预览</button><button class="btn" id="dzk">保存</button></div>`,o=>{
+  const ta=q('#dzt'),cur=()=>{const w=st.who,k=w&&c.card&&c.card[w];return Object.assign({},st,{av:(k&&k.av)||''})};
+  const load=()=>{ta.value=st.texts[key()]||''};load();
+  q('#dzon').onclick=()=>{st.off=!st.off;q('#dzon').setAttribute('aria-checked',st.off?0:1);q('#dzon .tg').classList.toggle('on',!st.off)};
+  q('#dzw').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;st.texts[key()]=ta.value;st.who=b.dataset.w;qa('#dzw .chip').forEach(x=>x.classList.toggle('on',x===b));load()};
+  q('#dzp').onclick=()=>{st.texts[key()]=ta.value;__dzSplash(1,cur())};
+  q('#dzk').onclick=()=>{st.texts[key()]=ta.value;__dzSet(cur());o.remove();toast('开屏信笺已保存')};
+ })}
 function settings(){
  const sw=(id,l,on)=>`<button class="row" id="${id}" role="switch" aria-checked="${on?1:0}"><span>${l}</span><i class="tg${on?' on':''}"></i></button>`;
  const go=(id,l,r)=>`<button class="row" id="${id}"><span>${l}</span><em>${r||''}</em></button>`;
@@ -1407,7 +1551,7 @@ function settings(){
  <div class="sec2">通知</div>
  <div class="card2">${sw('ntSw','通知横幅',P.nt.on)}${sw('ntL','来信提醒',P.nt.letter)}${sw('ntC','聊天消息',P.nt.chat)}${sw('ntP','计划提醒',P.nt.plan)}${go('ntPerm','后台系统通知',window.__ntState?__ntState():'')}${go('ntLog','通知中心',(window.__ncCount?__ncCount():0)+' 条')}${go('ntTest','发送测试通知','')}</div>
  <div class="sec2">其他</div>
- <div class="card2">${go('lg','Language',NAMES[LANG])}${go('gapi','Global API settings (chat + letters)')}${go('ch','Sources: music / photos / replies / lyrics')}${go('cl','Erase all data')}</div>`,o=>{
+ <div class="card2">${go('dzs','开屏信笺',dzLab())}${window.__dzUser&&__dzUser()?go('dzo','退出 Discord 登录',esc(__dzUser())):''}${go('lg','Language',NAMES[LANG])}${go('gapi','Global API settings (chat + letters)')}${go('ch','Sources: music / photos / replies / lyrics')}${go('cl','Erase all data')}</div>`,o=>{
   const tgl=(id,get,set)=>{const b=q('#'+id);b.onclick=()=>{const v=!get();set(v);b.setAttribute('aria-checked',v?1:0);b.querySelector('.tg').classList.toggle('on',v)}};
   const mark=()=>qa('#thr .btn').forEach(b=>b.classList.toggle('on',b.dataset.th===(S.theme||'')));mark();
   qa('[data-th]').forEach(b=>b.onclick=()=>{th(b.dataset.th);mark()});
@@ -1422,7 +1566,7 @@ function settings(){
   q('#ntPerm').onclick=async()=>{await __ntAsk();q('#ntPerm em').textContent=__ntState()};
   q('#ntLog').onclick=()=>{o.remove();__ncOpen()};
   q('#ntTest').onclick=()=>__sn('通知测试','系统通知已就绪。有新来信、聊天消息或计划到点时会在这里提醒你。',null,'test');
-  q('#lg').onclick=()=>{o.remove();langSheet()};q('#gapi').onclick=()=>{o.remove();chatSet()};q('#ch').onclick=()=>{o.remove();channels()};
+  q('#dzs').onclick=()=>{o.remove();dzSheet()};if(q('#dzo'))q('#dzo').onclick=()=>__dzLogout();q('#lg').onclick=()=>{o.remove();langSheet()};q('#gapi').onclick=()=>{o.remove();chatSet()};q('#ch').onclick=()=>{o.remove();channels()};
   let c=0;q('#cl').onclick=()=>{if(!c++){q('#cl em').textContent='再点一次确认';return}try{localStorage.removeItem(K)}catch(e){}location.reload()}})}
 function stats(){const r=[['Plays',S.plays],['Library songs',all().length],['Letters',S.letters.length],['Photos',S.photos.length],['Plans done today',S.plans.filter(p=>p.d).length+' / '+S.plans.length]];sheet('<h4>My stats</h4>'+r.map(x=>`<div class="it"><div><b>${x[0]}</b></div><span class="d" style="font-size:16px;color:var(--ink)">${x[1]}</span></div>`).join(''))}
 function rFoot(){q('.foot b').textContent=S.st[0];q('.foot span').textContent=S.st[1];if(S.av)qa('.foot .ph,.ttl .ph').forEach(e=>e.innerHTML=`<img src="${S.av}" alt="">`)}
@@ -3236,6 +3380,59 @@ export default {
 .ivn{display:none;position:absolute;top:50%;width:44px;height:44px;margin-top:-22px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:28px;line-height:1}.ivn.l{left:12px}.ivn.r{right:12px}@media (hover:hover) and (pointer:fine){.ivn{display:block}}
 .apg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.apc{aspect-ratio:1;border-radius:12px;overflow:hidden;padding:0;background:var(--gray)}.apc img{width:100%;height:100%;object-fit:cover;display:block}
 .fvt{display:flex;gap:4px;margin-bottom:6px}.fvt img{width:54px;height:54px;object-fit:cover;border-radius:10px;display:block}
+
+/* ===== 信笺开屏动画 ===== */
+#ltsplash{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:var(--bg);color:var(--ink);transition:opacity .5s ease,transform .5s ease,filter .5s ease;touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#ltsplash.out{opacity:0;pointer-events:none;transform:scale(1.04);filter:blur(6px)}
+.lts-stage{position:relative;width:220px;height:150px;margin-top:84px;perspective:700px;animation:ltsIn .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ltsIn{from{opacity:0;transform:translateY(14px) scale(.94)}}
+.lts-stage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.lts-back{z-index:1}.lts-front{z-index:3}
+.lts-front path{fill:var(--bg)}.lts-back path{fill:var(--bg)}
+.lts-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:ltsDraw .8s cubic-bezier(.5,0,.2,1) .2s both}
+@keyframes ltsDraw{to{stroke-dashoffset:0}}
+.lts-paper{position:absolute;left:18px;bottom:8px;width:184px;height:128px;z-index:2;background:var(--bg);border:1.5px solid currentColor;border-radius:3px;box-shadow:0 8px 22px rgba(0,0,0,.12);animation:ltsPaper .7s cubic-bezier(.2,.9,.25,1) 1.55s both}
+@keyframes ltsPaper{to{transform:translateY(-96px)}}
+.lts-paper b{position:absolute;left:18px;top:16px;font:italic 400 17px Fraunces,'Noto Serif SC',Georgia,serif;letter-spacing:.01em;opacity:0;animation:ltsFade .5s ease 2s both}
+@keyframes ltsFade{to{opacity:1}}
+.lts-paper i{position:absolute;left:18px;height:1.5px;background:currentColor;opacity:.3;transform-origin:left;transform:scaleX(0);animation:ltsLine .4s ease both}
+@keyframes ltsLine{to{transform:scaleX(1)}}
+.lts-flap{position:absolute;left:0;top:0;width:220px;height:84px;z-index:4;transform-origin:50% 0;backface-visibility:visible;animation:ltsFlap .5s cubic-bezier(.5,0,.3,1) 1.3s both}
+.lts-flap svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.lts-flap path{fill:var(--bg)}
+@keyframes ltsFlap{0%{transform:rotateX(0);z-index:4}49%{z-index:4}50%{z-index:1}100%{transform:rotateX(180deg);z-index:1}}
+.lts-seal{position:absolute;left:88px;top:60px;width:44px;height:44px;border-radius:50%;z-index:5;display:grid;place-items:center;background:var(--ink);color:var(--bg);font:600 20px/1 'Noto Serif SC',Fraunces,serif;box-shadow:inset 0 0 0 2.5px var(--ink),inset 0 0 0 4px var(--bg);animation:ltsSeal .45s cubic-bezier(.3,1.5,.5,1) .75s both,ltsSealOut .3s ease 1.3s forwards}
+@keyframes ltsSeal{from{opacity:0;transform:scale(1.7)}60%{opacity:1;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+@keyframes ltsSealOut{to{opacity:0;transform:scale(.5) translateY(6px)}}
+@media (prefers-reduced-motion:reduce){#ltsplash *{animation:none!important}.lts-draw{stroke-dashoffset:0}.lts-seal{opacity:1}}
+
+/* ===== Discord 登录门禁 + 信笺阅读卡 ===== */
+html.dz-lock #app{visibility:hidden}
+#dzgate{position:fixed;inset:0;z-index:2147483100;display:grid;place-items:center;padding:calc(24px + env(safe-area-inset-top,0px)) 28px calc(24px + env(safe-area-inset-bottom,0px));background:var(--glow),var(--bg);color:var(--ink);text-align:center}
+#dzgate .dg{width:100%;max-width:320px;animation:ltsIn .6s cubic-bezier(.2,.8,.2,1) both}
+#dzgate .dg-m{width:76px;height:76px;margin:0 auto 22px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font:600 34px/1 'Noto Serif SC',Fraunces,serif}
+#dzgate h1{font-size:22px;font-weight:500;margin-bottom:10px}
+#dzgate p{font-size:14px;line-height:1.9;color:var(--sub);min-height:54px;white-space:pre-line}
+#dzgate.bad p{color:var(--ink)}
+#dzgate #dgb{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;border-radius:24px;background:var(--ink);color:var(--bg);font-size:16px;font-weight:400;margin-top:18px}
+#dzgate #dgb:disabled{opacity:.5}
+#dzgate #dgb svg{font-size:20px}
+#ltsplash .lts-stage{grid-area:1/1;animation:ltsIn .6s cubic-bezier(.2,.8,.2,1) both,ltsStageOut .5s ease 2.55s forwards}
+@keyframes ltsStageOut{to{opacity:0;transform:translateY(-18px) scale(.96)}}
+.lts-seal img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.lts-seal.has{background:var(--bg)}
+.lts-read{grid-area:1/1;display:flex;flex-direction:column;width:min(320px,calc(100vw - 48px));max-height:min(70dvh,540px);padding:24px 24px 18px;background:var(--bg);color:var(--ink);border:1.5px solid currentColor;border-radius:4px;box-shadow:0 10px 30px rgba(0,0,0,.14);opacity:0;animation:ltsFade .6s ease 2.8s forwards}
+.lr-h{display:flex;align-items:center;gap:12px}
+.lr-av{flex:none;width:38px;height:38px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;overflow:hidden;font:600 17px/1 'Noto Serif SC',Fraunces,serif}
+.lr-av img{width:100%;height:100%;object-fit:cover;display:block}
+.lr-d{font:italic 400 18px Fraunces,'Noto Serif SC',Georgia,serif}
+.lr-t{margin:16px 0 0;font:400 14px/2 'Noto Serif SC',Fraunces,Georgia,serif;white-space:pre-line;overflow-y:auto;min-height:0;flex:1;scrollbar-width:none;word-break:break-word}
+.lr-t::-webkit-scrollbar{display:none}
+.lr-s{align-self:flex-end;margin-top:16px;font:italic 400 15px Fraunces,'Noto Serif SC',Georgia,serif}
+.lr-n{display:block;margin-top:16px;text-align:center;font-style:normal;font-size:12px;letter-spacing:.14em;color:var(--sub)}
+#ltsplash.rd .lts-stage{display:none}
+#ltsplash.rd .lts-read{animation:none;opacity:1}
+@media (prefers-reduced-motion:reduce){#ltsplash .lts-read{opacity:1}#ltsplash .lts-stage{display:none}}
 </style>
 </body>
 </html>
