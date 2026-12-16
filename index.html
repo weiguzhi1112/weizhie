@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>未知噩</title>
-<meta name="claude:search" content="A black-and-white minimalist phone UI: a home screen with today's plan, a music player with synced lyrics, a photo album and a pen-pal inbox, plus letters in the pen pal's own language with translation and envelope animations. A chat tab has characters and group chats with transfers between you and each character (wallet, send and receive money), a bottom capsule bar with list, pay and me tabs, and a memory library with one panel per character keeps notes that the character is told in conversation. Light and dark themes, full-screen web app, system-style notification banners. It opens behind a Discord sign-in gate, then a letter-opening splash screen whose letter is written by the site or by a chosen character.">
+<meta name="claude:search" content="A black-and-white minimalist phone UI: a home screen with today's plan, a music player with synced lyrics, a photo album and a pen-pal inbox, plus letters in the pen pal's own language with translation and envelope animations. A chat tab has characters and group chats with transfers between you and each character (wallet, send and receive money), a bottom capsule bar with list, pay and me tabs, and a memory library with one panel per character keeps notes that the character is told in conversation. Light and dark themes, full-screen web app, system-style notification banners. It opens behind a Discord sign-in gate, then a letter-opening splash screen whose letter is written by the site or by a chosen character. A feed tab lets characters post updates by themselves with generated pictures.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -510,7 +510,7 @@ body.nofsb #fsb{display:none}
 .mvs2{margin:10px 0 4px;padding:12px 14px;border-radius:16px;background:var(--pill);border:1px solid var(--pillb)}
 .mvs2 small{font-size:11.5px;color:var(--sub)}.mvs2 p{font-size:14px;line-height:1.7;font-weight:400;margin-top:2px}
 .mvi{display:flex;align-items:flex-start;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
-.mvi .bd{flex:1;min-width:0;cursor:pointer}.mvi p{font-size:15px;line-height:1.65;font-weight:400;word-break:break-word}
+.mvi .mvb{flex:1;min-width:0;cursor:pointer}.mvi p{font-size:15px;line-height:1.65;font-weight:400;word-break:break-word}
 .mvi small{display:block;font-size:11.5px;color:var(--sub);margin-top:3px;letter-spacing:.2px}
 .bar2{display:block;height:3px;border-radius:2px;background:var(--gray);margin-top:7px;overflow:hidden}.bar2 b{display:block;height:100%;background:var(--ink)}
 .dy{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);cursor:pointer}
@@ -1149,7 +1149,7 @@ else{H.classList.add('dz-lock');boot()}
   <button data-t="3" aria-label="股票"><svg class="i" viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M7 15l4-4 3 3 5-6"/></svg><span>股票</span></button>
   <button data-a="wb" aria-label="世界书"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg><span>世界书</span></button>
   <button data-a="ps" aria-label="预设与正则"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.5" cy="7" r="2"/><circle cx="8.5" cy="17" r="2"/></svg><span>预设</span></button>
-  <button data-a="font" aria-label="字体库"><svg class="i" viewBox="0 0 24 24"><path d="M4 19l6-14 6 14M6.5 14h7"/><path d="M19 10v9"/></svg><span>字体库</span></button>
+  <button data-a="feed" aria-label="动态"><svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4 4 3 3-2.5 4 3.5"/></svg><span>动态</span></button>
   <button data-t="2"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/></svg><span>我</span></button>
  </nav>
 </section>
@@ -1539,23 +1539,179 @@ function dzSheet(){
   q('#dzp').onclick=()=>{st.texts[key()]=ta.value;__dzSplash(1,cur())};
   q('#dzk').onclick=()=>{st.texts[key()]=ta.value;__dzSet(cur());o.remove();toast('开屏信笺已保存')};
  })}
+/* ===== 母语点选 ===== */
+const nlSync=(bx,i)=>bx.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.v===i.value.trim()));
+document.addEventListener('click',e=>{const b=e.target.closest('.nlc .chip');if(!b)return;e.preventDefault();const bx=b.closest('.nlc'),i=document.getElementById(bx.dataset.for);if(!i)return;i.value=b.classList.contains('on')?'':b.dataset.v;i.dispatchEvent(new Event('input',{bubbles:true}));nlSync(bx,i)});
+document.addEventListener('input',e=>{const t=e.target;if(t&&(t.id==='pnl'||t.id==='prn')){const bx=document.querySelector('.nlc[data-for="'+t.id+'"]');if(bx)nlSync(bx,t)}});
+new MutationObserver(()=>document.querySelectorAll('.nlc:not([data-s])').forEach(bx=>{bx.dataset.s=1;const i=document.getElementById(bx.dataset.for);if(i)nlSync(bx,i)})).observe(document.body,{childList:true,subtree:true});
+
+/* ===== 生图（全局）===== */
+const IGS=()=>{const g=S.ig=S.ig||{};g.p=g.p||'poll';g.cf=g.cf||{};if(g.style==null)g.style='candid phone photo, natural light, realistic, no text, no watermark';return g};
+const igCf=()=>{const g=IGS();return g.cf[g.p]=g.cf[g.p]||{key:'',base:'',model:''}};
+const igLab=()=>({off:'未开启',poll:'Pollinations 免费',oai:'OpenAI 兼容',sf:'硅基流动',orr:'OpenRouter',gem:'Gemini',cus:'自定义接口'})[IGS().p]||'';
+const fxEm=e=>(e&&e.message)||String(e||'失败');
+async function genImage(prompt){
+ const g=IGS(),c=igCf(),p=String(prompt||'').trim();
+ if(!p)throw new Error('没有画面描述');
+ if(g.p==='off')throw new Error('还没有开启生图接口（设置 → 生图接口）');
+ const full=g.style?p+', '+g.style:p,tm=ms=>{const a=new AbortController();setTimeout(()=>a.abort(),ms);return a.signal};
+ const toBlob=async r=>{if(!r.ok)throw new Error('生图失败 '+r.status);const b=await r.blob();if(!/^image\//.test(b.type))throw new Error('接口没有返回图片');return b};
+ const b64=(s,t)=>{const bin=atob(s),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type:t||'image/png'})};
+ if(g.p==='poll')return toBlob(await fetch('https://image.pollinations.ai/prompt/'+encodeURIComponent(full)+'?width=768&height=768&nologo=true&seed='+Math.floor(Math.random()*1e9)+(c.model?'&model='+encodeURIComponent(c.model):''),{signal:tm(90000)}));
+ const pick=async j=>{let d=(j.data&&j.data[0])||(j.images&&j.images[0])||(j.output&&j.output[0])||(j.result&&(j.result[0]||j.result))||j,u=null;
+   if(typeof d==='string')u=d;else if(d){if(d.b64_json)return b64(d.b64_json);if(d.base64)return b64(d.base64);u=d.url||(d.image_url&&(d.image_url.url||d.image_url))||d.image||d.img||null}
+   if(!u&&typeof j.url==='string')u=j.url;if(!u&&typeof j.image==='string')u=j.image;
+   if(!u)throw new Error('接口没有返回图片');
+   const m=/^data:([^;]+);base64,(.*)$/.exec(u);if(m)return b64(m[2],m[1]);return toBlob(await fetch(u))};
+  const post=async(url,hd,body)=>{const r=await fetch(url,{method:'POST',headers:Object.assign({'Content-Type':'application/json'},hd),body:JSON.stringify(body),signal:tm(180000)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error((j.error&&(j.error.message||j.error))||j.message||j.msg||'生图失败 '+r.status);return j};
+  const bs=(u,d)=>(u||d).replace(/\/$/,'');
+  if(g.p==='cus'){if(!c.base)throw new Error('还没有填接口地址');const hd=c.key?{Authorization:'Bearer '+c.key}:{};let body;
+   if(c.body){try{body=JSON.parse(c.body.replace(/\{prompt\}/g,JSON.stringify(full).slice(1,-1)).replace(/\{model\}/g,(c.model||'').replace(/"/g,'')))}catch(e){throw new Error('请求体模板不是合法 JSON')}}
+   else body={model:c.model||undefined,prompt:full,n:1,size:'1024x1024'};
+   return pick(await post(c.base,hd,body))}
+  if(!c.key)throw new Error('还没有填 API Key');
+  if(g.p==='oai')return pick(await post(bs(c.base,'https://api.openai.com/v1')+'/images/generations',{Authorization:'Bearer '+c.key},{model:c.model||'gpt-image-1',prompt:full,n:1,size:'1024x1024'}));
+  if(g.p==='sf')return pick(await post(bs(c.base,'https://api.siliconflow.cn/v1')+'/images/generations',{Authorization:'Bearer '+c.key},{model:c.model||'Kwai-Kolors/Kolors',prompt:full,image_size:'1024x1024',batch_size:1}));
+  if(g.p==='orr'){const j=await post(bs(c.base,'https://openrouter.ai/api/v1')+'/chat/completions',{Authorization:'Bearer '+c.key},{model:c.model||'google/gemini-2.5-flash-image',messages:[{role:'user',content:full}],modalities:['image','text']});
+   const ms=(((j.choices||[])[0]||{}).message)||{},im=(ms.images||[])[0];if(!im)throw new Error('接口没有返回图片（该模型可能不支持生图）');return pick({data:[im]})}
+  const r=await fetch((c.base||'https://generativelanguage.googleapis.com/v1beta').replace(/\/$/,'')+'/models/'+(c.model||'gemini-2.5-flash-image')+':generateContent?key='+encodeURIComponent(c.key),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:full}]}],generationConfig:{responseModalities:['IMAGE']}}),signal:tm(180000)});
+ const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error((j.error&&j.error.message)||'生图失败 '+r.status);
+ const pt=((((j.candidates||[])[0]||{}).content||{}).parts||[]).find(x=>x.inlineData||x.inline_data),d=pt&&(pt.inlineData||pt.inline_data);
+ if(!d)throw new Error('接口没有返回图片');return b64(d.data,d.mimeType||d.mime_type);
+}
+window.__genImg=genImage;
+async function fxSave(b){const r=await addOrig(new File([b],'feed-'+Date.now()+'.'+((b.type.split('/')[1]||'png').replace('jpeg','jpg')),{type:b.type}));return r.id}
+function igSheet(){
+ const g=IGS();
+ sheet(`<h4>生图接口</h4><div style="font-size:12.5px;color:var(--sub);line-height:1.7;margin-bottom:8px">全局共用：动态里角色的配图、你自己发动态时的“AI 生图”都走这里。Key 只保存在你的浏览器里。</div><div class="mvk" id="igp">${[['off','关闭'],['poll','免费 Pollinations'],['oai','OpenAI 兼容'],['sf','硅基流动'],['orr','OpenRouter'],['gem','Gemini'],['cus','自定义接口']].map(([k,l])=>`<button class="btn g${g.p==k?' on':''}" data-v="${k}">${l}</button>`).join('')}</div><div id="igf"></div><div class="sec2" style="margin-top:6px">画风前缀（可选）</div><input class="in" id="igs2" value="${esc(g.style)}" placeholder="例如：film photo, soft light"><button class="btn g" id="igt">生成一张测试图</button><div id="igv" style="margin-top:10px"></div>`,o=>{
+  const fl=()=>{const p=g.p,c=igCf();let h='';
+   if(p==='oai'||p==='gem'||p==='sf'||p==='orr'){const D={oai:['https://api.openai.com/v1','gpt-image-1','填其他 OpenAI 格式的地址即可，如火山方舟 Seedream、智谱 CogView、各类中转站'],gem:['https://generativelanguage.googleapis.com/v1beta','gemini-2.5-flash-image',''],sf:['https://api.siliconflow.cn/v1','Kwai-Kolors/Kolors','模型可换 black-forest-labs/FLUX.1-schnell、Qwen/Qwen-Image 等'],orr:['https://openrouter.ai/api/v1','google/gemini-2.5-flash-image','需选择支持图片输出的模型']}[p];
+     h=`<input class="in" data-f="key" type="password" placeholder="API Key" value="${esc(c.key)}"><input class="in" data-f="base" placeholder="Endpoint（留空：${D[0]}）" value="${esc(c.base)}"><input class="in" data-f="model" placeholder="模型名（留空：${D[1]}）" value="${esc(c.model)}">`+(D[2]?`<div style="font-size:12px;color:var(--sub);margin:0 4px 8px;line-height:1.7">${D[2]}</div>`:'')}
+    else if(p==='cus')h=`<input class="in" data-f="base" placeholder="完整接口地址，如 https://xxx.com/v1/images/generations" value="${esc(c.base)}"><input class="in" data-f="key" type="password" placeholder="API Key（可留空）" value="${esc(c.key)}"><input class="in" data-f="model" placeholder="模型名（可选，对应模板里的 {model}）" value="${esc(c.model)}"><textarea class="in" data-f="body" placeholder='请求体模板（可选，JSON）：{"model":"{model}","prompt":"{prompt}","n":1}' style="height:84px">${esc(c.body||'')}</textarea><div style="font-size:12px;color:var(--sub);margin:0 4px 8px;line-height:1.7">不填模板时按 OpenAI 格式发送。返回里的 data[0].url / b64_json、images[0].url 等常见格式会自动识别。</div>`;
+   else if(p==='poll')h=`<input class="in" data-f="model" placeholder="模型（可选，如 flux / turbo）" value="${esc(c.model)}"><div style="font-size:12px;color:var(--sub);margin:0 4px 8px;line-height:1.7">免费、不用 Key，画质和稳定性一般；想要更好的效果可以换 OpenAI 兼容 / Gemini。</div>`;
+   else h='<div style="font-size:12px;color:var(--sub);margin:0 4px 10px">已关闭：动态只发文字。</div>';
+   q('#igf').innerHTML=h;qa('#igf input,#igf textarea').forEach(i=>i.oninput=()=>{c[i.dataset.f]=i.value.trim();save()})};
+  fl();
+  q('#igp').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;g.p=b.dataset.v;save();qa('#igp .btn').forEach(x=>x.classList.toggle('on',x===b));fl()};
+  q('#igs2').oninput=e=>{g.style=e.target.value;save()};
+  q('#igt').onclick=async()=>{const b=q('#igt');b.disabled=true;b.textContent='生成中…';q('#igv').textContent='';
+   try{const bl=await genImage('a cup of coffee on a wooden table by the window, morning light');q('#igv').innerHTML=`<img src="${URL.createObjectURL(bl)}" style="width:100%;border-radius:18px;display:block" alt="">`}catch(e){q('#igv').textContent='✗ '+fxEm(e)}
+   b.disabled=false;b.textContent='生成一张测试图'}})}
+
+/* ===== 动态 ===== */
+const FXS=()=>{const f=S.feed=S.feed||{};f.posts=f.posts||[];if(f.auto==null)f.auto=1;if(f.img==null)f.img=1;f.freq=f.freq||300;f.nx=f.nx||{};f.off=f.off||{};return f};
+const fxLab=()=>FXS().auto?'角色自动发布 · 开':'角色自动发布 · 关';
+const FXB={busy:0};
+const fxOpen=()=>!!q('#fxp');
+const fxEligible=()=>{const F=FXS();return convList().filter(w=>!isG(w)&&!F.off[w])};
+const fxAgo=ts=>{const d=Date.now()-ts;if(d<6e4)return '刚刚';if(d<H)return Math.floor(d/6e4)+' 分钟前';if(d<D)return Math.floor(d/H)+' 小时前';if(d<2*D)return '昨天';const t=new Date(ts);return (t.getMonth()+1)+'月'+t.getDate()+'日'};
+const fxTxt=t=>{t=String(t||'');const tr=(t.match(/〖[\s\S]*?〗/g)||[]).map(x=>x.slice(1,-1)).join(' '),m=t.replace(/〖[\s\S]*?〗/g,'').trim();return `<span>${esc(m||tr)}</span>`+(m&&tr?`<small class="fxtr">${esc(tr)}</small>`:'')};
+const fxPlain=(s,w)=>{s=String(s||'').replace(/```[a-z]*/gi,'').trim();if(w)s=s.replace(new RegExp('^'+String(w).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\s*[：:]\\s*'),'');return s.replace(/^["“「『]+|["”」』]+$/g,'').trim()};
+function fxParse(raw){raw=String(raw||'').replace(/```[a-z]*/gi,'').trim();const m=raw.match(/\{[\s\S]*\}/);if(m){try{const o=JSON.parse(m[0]);if(o&&typeof o==='object')return{t:String(o.text||o.t||'').trim(),img:String(o.img||o.image||'').trim()}}catch(e){}}const a=raw.match(/"text"\s*:\s*"([\s\S]*?)"\s*(?:,|\}|$)/),b=raw.match(/"img"\s*:\s*"([\s\S]*?)"\s*(?:,|\}|$)/);if(a)return{t:a[1].replace(/\\n/g,'\n').trim(),img:b?b[1].trim():''};return{t:fxPlain(raw),img:''}}
+function fxAsk(w,instr,n){const cs=chS(),L=(cs.h[w]||[]).filter(m=>!m.err&&!m.call).slice(-(n||10)).concat([{id:0,me:1,t:instr,ts:Date.now()}]);return chatCall(L,Object.assign({},cs,{mode:''}),w)}
+const fxAv=(w,me)=>me?(S.av?`<img src="${esc(S.av)}" alt="">`:`<span class="la">${esc(Array.from(chS().me||'我')[0])}</span>`):favOf(w,40);
+function fxCard(P){
+ const nm=P.me?chS().me:P.w,lk=(P.ml?[chS().me]:[]).concat(P.lk||[]),cm=P.cm||[];
+ const im=P.img?`<img class="fxi" data-iid="${esc(P.img)}" data-fv="${esc(P.img)}" src="${thSrc(P.img)}" alt="">`:P.pend?`<div class="fxi fxp"><i class="spn"></i>配图生成中…</div>`:(P.ierr&&!P.me?`<button class="fxi fxp" data-a="rt">配图没生成出来 · 点此重试</button>`:'');
+ return `<article class="fxc" data-id="${P.id}"><div class="fxa">${fxAv(P.w,P.me)}</div><div class="fxb"><b>${esc(nm)}</b><p class="fxt">${fxTxt(P.t)}</p>${im}<div class="fxm"><span>${fxAgo(P.ts)}</span><i></i><button data-a="lk" class="${P.ml?'on':''}">${P.ml?'♥':'♡'}${lk.length?' '+lk.length:''}</button><button data-a="cm">评论${cm.length?' '+cm.length:''}</button><button data-a="dl" aria-label="删除">${ic('more')}</button></div>${lk.length?`<div class="fxk">♥ ${esc(lk.join('、'))}</div>`:''}${cm.length?`<div class="fxr">${cm.map(c=>`<div><b>${esc(c.me?chS().me:c.w)}</b>${c.pend?'…':fxTxt(c.t)}</div>`).join('')}</div>`:''}</div></article>`}
+function fxRender(){const el=q('#fxl');if(!el)return;const s=el.scrollTop,L=FXS().posts;el.innerHTML=L.length?L.map(fxCard).join(''):`<div class="fxe">还没有动态<small>角色会按自己的节奏发动态；也可以点右上角「⋯」让 TA 现在就发一条，或者自己发一条。</small></div>`;hydImgs(el);el.scrollTop=s}
+function fxView(id){const v=document.createElement('div');v.className='fxv';v.innerHTML='<img alt="">';q('#app').appendChild(v);origURL(id).then(u=>{v.querySelector('img').src=u||thSrc(id)});v.onclick=()=>v.remove()}
+function fxTrim(){const F=FXS();while(F.posts.length>150){const x=F.posts.pop();if(x.img){try{IM.del(x.img)}catch(e){}}}}
+async function fxImg(P){try{const b=await genImage(P.ip);P.img=await fxSave(b);P.ierr=''}catch(e){P.ierr=fxEm(e)}P.pend=0;save();fxRender()}
+async function fxPost(w,manual){
+ const F=FXS();
+ if(FXB.busy){if(manual)toast('上一条还在生成，稍等一下');return}
+ if(!cfgOk(sel('chat'))){if(manual)toast('先在聊天设置里配好聊天接口');return}
+ FXB.busy=1;
+ try{
+  const d=new Date(),hh=d.getHours(),pr=hh<6?'凌晨':hh<11?'早上':hh<14?'中午':hh<18?'下午':hh<23?'晚上':'深夜',wantImg=F.img&&IGS().p!=='off';
+  const instr='【动态任务】（系统指令，不是我说的话）现在是'+(d.getMonth()+1)+'月'+d.getDate()+'日 星期'+'日一二三四五六'[d.getDay()]+' '+pr+hh+'点。请你以你自己的身份，在你的「动态」（类似朋友圈）里发一条动态：像真人随手发的一样——可以是此刻正在做的事、看到的东西、心情、吃的喝的、一句碎碎念，也可以隐约关联我们最近聊的内容；口吻严格按你的人设，不要提到自己是AI，不要@我，不要解释。正文不超过60字。'+(wantImg?'如果这条动态适合配一张照片（食物、风景、日常物品、自拍等），在 img 里写一段英文画面描述（具体的场景、光线、构图，用第三人称描述画面，不要出现文字和水印）；不适合配图就留空字符串，大约一半的动态不配图。':'img 留空字符串。')+'只输出 JSON，不要任何其他文字：{"text":"动态正文","img":"英文画面描述或空"}';
+  const o=fxParse(await fxAsk(w,instr));if(!o.t)throw new Error('没有生成内容');
+  const P={id:'f'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),w,t:o.t,ts:Date.now(),lk:[],cm:[]};
+  if(wantImg&&o.img){P.pend=1;P.ip=o.img}
+  F.posts.unshift(P);F.nx[w]=Date.now()+F.freq*6e4*(.6+Math.random()*.8);F.gl=Date.now();fxTrim();save();fxRender();
+   try{fxEligible().filter(x=>x!==w).sort(()=>Math.random()-.5).slice(0,Math.floor(Math.random()*3)).forEach((x,i)=>setTimeout(()=>{if(F.posts.includes(P)&&!P.lk.includes(x)){P.lk.push(x);save();fxRender()}},8000+i*7000+Math.random()*9000))}catch(e){}
+  if(!fxOpen()&&window.__sn)try{__sn(w+' 发布了动态',o.t.replace(/〖[\s\S]*?〗/g,'').slice(0,60),()=>openFeed(),'feed-'+P.id)}catch(e){}
+  if(P.pend)fxImg(P);
+ }catch(e){F.nx[w]=Date.now()+30*6e4;save();if(manual)toast('发布失败：'+fxEm(e))}
+ finally{FXB.busy=0}}
+function fxTick(){
+ const F=FXS();if(!F.auto||FXB.busy||!cfgOk(sel('chat')))return;
+ const now=Date.now(),h=new Date().getHours();if(h>=1&&h<7)return;if(now-(F.gl||0)<6e5)return;
+ let best=null,bt=1/0,ch=0;
+ fxEligible().forEach(w=>{if(!F.nx[w]){F.nx[w]=now+Math.random()*F.freq*6e4;ch=1}if(F.nx[w]<=now&&F.nx[w]<bt&&F.posts.filter(p=>p.w===w&&now-p.ts<D).length<4){best=w;bt=F.nx[w]}});
+ if(ch)save();if(best)fxPost(best)}
+async function fxReply(P,t,who){
+ const w=who||P.w;if(!w||!cfgOk(sel('chat')))return;const c={w,t:'',ts:Date.now(),pend:1};P.cm.push(c);save();fxRender();
+ try{const r=fxPlain(await fxAsk(w,P.me?'【动态互动】（系统指令，不是我说的话）这是我发的动态：「'+String(P.t||'').replace(/〖[\s\S]*?〗/g,'')+'」，你在评论区评论过。我回复你：「'+t+'」。请像真人继续聊天一样回我一句，自然简短，不超过40字，保持你的语气。只输出回复内容本身，不要加引号、名字或解释。':'【动态互动】（系统指令，不是我说的话）这是你之前发的动态：「'+String(P.t).replace(/〖[\s\S]*?〗/g,'')+'」。我在评论区对你说：「'+t+'」。请像真人在评论区回复一样回我一句，自然简短，不超过40字，保持你的语气。只输出回复内容本身，不要加引号、名字或解释。'),w);if(!r)throw new Error('空回复');c.t=r;delete c.pend;if(!fxOpen()&&window.__sn)try{__sn(w+' 回复了你的评论',r.replace(/〖[\s\S]*?〗/g,'').slice(0,60),()=>openFeed(),'fxr-'+c.ts)}catch(e){}}
+ catch(e){P.cm=P.cm.filter(x=>x!==c);toast('TA 没有回复：'+fxEm(e))}
+ save();fxRender()}
+function fxMine(P){
+ const ws=fxEligible().sort(()=>Math.random()-.5);if(!ws.length)return;
+ ws.slice(0,1+Math.floor(Math.random()*Math.min(3,ws.length))).forEach((w,i)=>setTimeout(()=>{P.lk=P.lk||[];if(!P.lk.includes(w)){P.lk.push(w);save();fxRender()}},2500+i*3000+Math.random()*3000));
+ if(!cfgOk(sel('chat')))return;const w=ws[0];
+ setTimeout(async()=>{if(!FXS().posts.includes(P))return;try{const r=fxPlain(await fxAsk(w,'【动态互动】（系统指令，不是我说的话）我刚发了一条动态：「'+P.t+'」'+(P.img?'（配了一张图）':'')+'。请你像刷到朋友动态一样，在评论区评论一句，自然简短，不超过40字，保持你的语气。只输出评论内容本身，不要加引号、名字或解释。'),w);if(r&&FXS().posts.includes(P)){(P.cm=P.cm||[]).push({w,t:r,ts:Date.now()});save();fxRender();if(!fxOpen()&&window.__sn)try{__sn(w+' 评论了你的动态',r.replace(/〖[\s\S]*?〗/g,'').slice(0,60),()=>openFeed(),'fxc-'+P.id)}catch(e){}}}catch(e){}},6000+Math.random()*8000)}
+function fxComment(P){
+ sheet(`<h4>评论</h4>${(P.cm||[]).length?`<div style="max-height:34vh;overflow:auto;margin-bottom:10px;font-size:14px;line-height:1.7">${P.cm.map((c,i)=>`<div style="display:flex;gap:8px;align-items:flex-start"><div style="flex:1;min-width:0"><b style="font-weight:500">${esc(c.me?chS().me:c.w)}</b>：${c.pend?'…':fxTxt(c.t)}</div><button data-dc="${i}" aria-label="删除评论" style="flex:none;width:26px;height:26px;color:var(--sub);font-size:16px">×</button></div>`).join('')}</div>`:''}<input class="in" id="fxci" maxlength="200" placeholder="写评论…" enterkeyhint="send"><button class="btn" id="fxcs">发送</button>`,o=>{
+  const i=q('#fxci');setTimeout(()=>i.focus(),60);o.addEventListener('click',e=>{const b=e.target.closest('[data-dc]');if(!b)return;P.cm.splice(+b.dataset.dc,1);save();o.remove();fxRender();fxComment(P)});
+  const go=()=>{const t=i.value.trim();if(!t)return;(P.cm=P.cm||[]).push({me:1,t,ts:Date.now()});save();o.remove();fxRender();if(!P.me)fxReply(P,t);else{const ws=(P.cm||[]).filter(x=>x.w&&!x.me).map(x=>x.w),w=ws.length?ws[ws.length-1]:(P.lk||[])[0];if(w)fxReply(P,t,w)}};
+  q('#fxcs').onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go()}})}
+function fxCompose(){
+ let img='';
+ sheet(`<h4>发动态</h4><textarea class="in" id="fxt" placeholder="这一刻的想法…" style="height:104px"></textarea><div id="fxpv"></div><div class="row2" style="align-items:flex-start;margin-bottom:8px"><input class="in" id="fxip" placeholder="AI 生图：描述想要的画面" style="margin:0"><button class="btn g" id="fxai" style="width:auto;flex:none;padding:0 18px;margin:0">生成</button></div><div class="row2"><button class="btn g" id="fxup">上传图片</button><button class="btn" id="fxok">发布</button></div>`,o=>{
+  const pv=()=>{q('#fxpv').innerHTML=img?`<div style="position:relative;width:120px;margin:0 0 10px"><img src="${thSrc(img)}" style="width:120px;height:120px;object-fit:cover;border-radius:14px;display:block" alt=""><button id="fxrm" aria-label="移除" style="position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:14px">×</button></div>`:'';const r=q('#fxrm');if(r)r.onclick=()=>{img='';pv()}};
+  q('#fxup').onclick=()=>pickFiles(async fs=>{try{const r=await addOrig(fs[0]);img=r.id;pv()}catch(e){toast('图片读取失败')}});
+  q('#fxai').onclick=async()=>{const t=q('#fxip').value.trim()||q('#fxt').value.trim();if(!t){toast('先写点画面描述');return}if(IGS().p==='off'){toast('先在 设置 → 生图接口 里开启');return}const b=q('#fxai');b.disabled=true;b.textContent='生成中…';try{img=await fxSave(await genImage(t));pv()}catch(e){toast('生图失败：'+fxEm(e))}b.disabled=false;b.textContent='生成'};
+  q('#fxok').onclick=()=>{const t=q('#fxt').value.trim();if(!t&&!img){toast('写点什么或者放张图');return}const P={id:'f'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),me:1,w:'',t,ts:Date.now(),img,lk:[],cm:[]};FXS().posts.unshift(P);fxTrim();save();o.remove();fxRender();fxMine(P)}})}
+function fxMenu(){
+ const ws=fxEligible();
+ sheet(`<h4>动态</h4><div class="sec2" style="margin-top:0">现在就让 TA 发一条</div><div id="fxw" style="display:flex;flex-wrap:wrap;gap:8px">${ws.map(w=>`<button class="chip" data-w="${esc(w)}">${esc(w)}</button>`).join('')||'<span style="color:var(--sub);font-size:13px">还没有角色</span>'}</div><div class="card2" style="margin-top:16px"><button class="row" id="fxs"><span>动态设置</span><em>›</em></button></div>`,o=>{
+  q('#fxw').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;o.remove();toast(b.dataset.w+' 正在写动态…');fxPost(b.dataset.w,1)};
+  q('#fxs').onclick=()=>{o.remove();fxSettings()}})}
+function fxSettings(){
+ const F=FXS(),sw=(id,l,on)=>`<button class="row" id="${id}" role="switch" aria-checked="${on?1:0}"><span>${l}</span><i class="tg${on?' on':''}"></i></button>`;
+ sheet(`<h4>动态设置</h4><div class="card2">${sw('fxa','角色自动发动态',F.auto)}${sw('fxi2','发动态时自动配图',F.img)}</div><div class="sec2">发布频率（每个角色）</div><div class="mvk" id="fxq">${[[120,'约 2 小时'],[300,'约 5 小时'],[720,'约 12 小时'],[1440,'约 1 天']].map(([v,l])=>`<button class="btn g${F.freq==v?' on':''}" data-v="${v}">${l}</button>`).join('')}</div><div class="sec2">参与的角色（点一下开关）</div><div id="fxc" style="display:flex;flex-wrap:wrap;gap:8px">${convList().filter(w=>!isG(w)).map(w=>`<button class="chip${F.off[w]?'':' on'}" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div><div class="card2" style="margin-top:14px"><button class="row" id="fxg"><span>生图接口</span><em>${igLab()}</em></button></div><div style="font-size:12px;color:var(--sub);line-height:1.7;margin:8px 4px 0">角色会在网页打开期间按自己的节奏发动态，睡觉时段（凌晨 1–7 点）不发；关掉网页就不会发，下次打开会接着发。</div>`,o=>{
+  const tg=(id,k)=>{const b=q('#'+id);b.onclick=()=>{F[k]=F[k]?0:1;save();b.setAttribute('aria-checked',F[k]?1:0);b.querySelector('.tg').classList.toggle('on',!!F[k])}};
+  tg('fxa','auto');tg('fxi2','img');
+  q('#fxq').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;F.freq=+b.dataset.v;F.nx={};save();qa('#fxq .btn').forEach(x=>x.classList.toggle('on',x===b))};
+  q('#fxc').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;const w=b.dataset.w;if(F.off[w])delete F.off[w];else F.off[w]=1;save();b.classList.toggle('on',!F.off[w])};
+  q('#fxg').onclick=()=>{o.remove();igSheet()}})}
+function openFeed(){
+ const old=q('#fxp');if(old)old.remove();
+ const p=document.createElement('div');p.id='fxp';
+ p.innerHTML=`<div class="fxh"><button class="fxbt" data-a="bk" aria-label="返回"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><b>动态</b><i style="flex:1"></i><button class="fxbt" data-a="new" aria-label="发动态">${ic('plus')}</button><button class="fxbt" data-a="mn" aria-label="更多">${ic('more')}</button></div><div id="fxl"></div>`;
+ q('#app').appendChild(p);
+ p.querySelector('.fxh').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;if(a=='bk')p.remove();else if(a=='new')fxCompose();else fxMenu()};
+ q('#fxl').onclick=e=>{
+  const art=e.target.closest('.fxc');if(!art)return;const P=FXS().posts.find(x=>x.id==art.dataset.id);if(!P)return;
+  const vi=e.target.closest('[data-fv]');if(vi){fxView(vi.dataset.fv);return}
+  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+  if(a=='lk'){P.ml=P.ml?0:1;save();fxRender()}
+  else if(a=='cm')fxComment(P);
+  else if(a=='rt'){P.pend=1;P.ierr='';save();fxRender();fxImg(P)}
+  else if(a=='dl'){if(!b.dataset.arm){b.dataset.arm=1;b.innerHTML='<small>再点删除</small>';setTimeout(()=>{if(b.isConnected){delete b.dataset.arm;b.innerHTML=ic('more')}},2500);return}
+   const F=FXS();F.posts=F.posts.filter(x=>x!==P);if(P.img){try{IM.del(P.img);delete TU[P.img]}catch(e){}}save();fxRender()}};
+ fxRender();fxTick()}
+window.openFeed=openFeed;
+setTimeout(()=>{try{const F=FXS();F.posts.forEach(p=>{if(p.pend){p.pend=0;if(!p.img)p.ierr='生成被中断'}if(p.cm)p.cm=p.cm.filter(c=>!c.pend)});save();fxTick();setInterval(fxTick,6e4)}catch(e){}},4000);
+
 function settings(){
  const sw=(id,l,on)=>`<button class="row" id="${id}" role="switch" aria-checked="${on?1:0}"><span>${l}</span><i class="tg${on?' on':''}"></i></button>`;
  const go=(id,l,r)=>`<button class="row" id="${id}"><span>${l}</span><em>${r||''}</em></button>`;
  const P=window.__prefs?__prefs():{fsb:1,nt:{on:1,letter:1,chat:1,plan:1}};
  sheet(`<h4>Settings</h4><div class="sec2" style="margin-top:0">显示</div>
  <div class="row2" id="thr"><button class="btn g" data-th="">System</button><button class="btn g" data-th="light">Light</button><button class="btn g" data-th="dark">Dark</button></div>
- <div class="card2">${sw('gy','单色照片',S.gray)}${go('fontRow','字体库',S.font?esc(S.font.name):'默认')}</div>
+ <div class="card2">${sw('gy','单色照片',S.gray)}${go('fdSet','动态',fxLab())}</div>
  <div class="sec2">全屏</div>
  <div class="card2">${go('fsBtn','全屏',window.__fsLabel?__fsLabel():'')}${sw('fsbSw','右侧全屏小按钮（可上下拖动）',P.fsb)}</div>
  <div class="sec2">通知</div>
  <div class="card2">${sw('ntSw','通知横幅',P.nt.on)}${sw('ntL','来信提醒',P.nt.letter)}${sw('ntC','聊天消息',P.nt.chat)}${sw('ntP','计划提醒',P.nt.plan)}${go('ntPerm','后台系统通知',window.__ntState?__ntState():'')}${go('ntLog','通知中心',(window.__ncCount?__ncCount():0)+' 条')}${go('ntTest','发送测试通知','')}</div>
  <div class="sec2">其他</div>
- <div class="card2">${go('dzs','开屏信笺',dzLab())}${window.__dzUser&&__dzUser()?go('dzo','退出 Discord 登录',esc(__dzUser())):''}${go('lg','Language',NAMES[LANG])}${go('gapi','Global API settings (chat + letters)')}${go('ch','Sources: music / photos / replies / lyrics')}${go('cl','Erase all data')}</div>`,o=>{
+ <div class="card2">${go('dzs','开屏信笺',dzLab())}${window.__dzUser&&__dzUser()?go('dzo','退出 Discord 登录',esc(__dzUser())):''}${go('lg','Language',NAMES[LANG])}${go('igs','生图接口 · 全局',igLab())}${go('gapi','Global API settings (chat + letters)')}${go('ch','Sources: music / photos / replies / lyrics')}${go('cl','Erase all data')}</div>`,o=>{
   const tgl=(id,get,set)=>{const b=q('#'+id);b.onclick=()=>{const v=!get();set(v);b.setAttribute('aria-checked',v?1:0);b.querySelector('.tg').classList.toggle('on',v)}};
   const mark=()=>qa('#thr .btn').forEach(b=>b.classList.toggle('on',b.dataset.th===(S.theme||'')));mark();
   qa('[data-th]').forEach(b=>b.onclick=()=>{th(b.dataset.th);mark()});
-  q('#fontRow').onclick=()=>{o.remove();fontPanel()};
+  q('#fdSet').onclick=()=>{o.remove();fxSettings()};
   tgl('gy',()=>S.gray,v=>{S.gray=v?1:0;save();q('#app').classList.toggle('gray',!!S.gray)});
   q('#fsBtn').onclick=async()=>{await __fsToggle();const e=q('#fsBtn em');if(e)e.textContent=__fsLabel()};
   tgl('fsbSw',()=>__prefs().fsb,v=>__setPref('fsb',v?1:0));
@@ -1566,7 +1722,7 @@ function settings(){
   q('#ntPerm').onclick=async()=>{await __ntAsk();q('#ntPerm em').textContent=__ntState()};
   q('#ntLog').onclick=()=>{o.remove();__ncOpen()};
   q('#ntTest').onclick=()=>__sn('通知测试','系统通知已就绪。有新来信、聊天消息或计划到点时会在这里提醒你。',null,'test');
-  q('#dzs').onclick=()=>{o.remove();dzSheet()};if(q('#dzo'))q('#dzo').onclick=()=>__dzLogout();q('#lg').onclick=()=>{o.remove();langSheet()};q('#gapi').onclick=()=>{o.remove();chatSet()};q('#ch').onclick=()=>{o.remove();channels()};
+  q('#dzs').onclick=()=>{o.remove();dzSheet()};if(q('#dzo'))q('#dzo').onclick=()=>__dzLogout();q('#lg').onclick=()=>{o.remove();langSheet()};q('#igs').onclick=()=>{o.remove();igSheet()};q('#gapi').onclick=()=>{o.remove();chatSet()};q('#ch').onclick=()=>{o.remove();channels()};
   let c=0;q('#cl').onclick=()=>{if(!c++){q('#cl em').textContent='再点一次确认';return}try{localStorage.removeItem(K)}catch(e){}location.reload()}})}
 function stats(){const r=[['Plays',S.plays],['Library songs',all().length],['Letters',S.letters.length],['Photos',S.photos.length],['Plans done today',S.plans.filter(p=>p.d).length+' / '+S.plans.length]];sheet('<h4>My stats</h4>'+r.map(x=>`<div class="it"><div><b>${x[0]}</b></div><span class="d" style="font-size:16px;color:var(--ink)">${x[1]}</span></div>`).join(''))}
 function rFoot(){q('.foot b').textContent=S.st[0];q('.foot span').textContent=S.st[1];if(S.av)qa('.foot .ph,.ttl .ph').forEach(e=>e.innerHTML=`<img src="${S.av}" alt="">`)}
@@ -1919,7 +2075,7 @@ async function sendC(raw){const t=(raw||'').trim();if(!t&&!PND.length){askReply(
  out.forEach(m=>c.h[who].push(m));sfx(0);c.sel=[];q('#cin').value='';ibs();save();if(!S.autoReply){rChat();bot();return}try{await mvPre(who)}catch(e){}await gen(who)}
 /* ===== 表情包库：上传 / 分组 / AI 识别描述 / 我发 / 角色调用 ===== */
 const STKRE=/\[表情包?[:：]\s*([^\]\n]+?)\s*\]/g;
-function SK(){return S.stk=S.stk||[]}
+function SK(){if(S.stk&&!Array.isArray(S.stk)){if(S.stk.p&&!S.mkt)S.mkt=S.stk;S.stk=[]}return S.stk=S.stk||[]}
 function SKG(){return S.stkg=S.stkg||[]}
 function stkT(e){return '[表情包：'+e.n+(e.d?'（'+String(e.d).slice(0,60)+'）':'')+']'}
 function stkFind(n){n=String(n||'').replace(/[（(].*$/,'').trim();if(!n)return null;const a=SK();return a.find(x=>x.n===n)||a.find(x=>x.n.includes(n)||n.includes(x.n))||null}
@@ -2024,7 +2180,7 @@ function chatSet(){const inRoom=!!q('#chat.on'),dn=inRoom?'':'display:none',cs=c
 <div class='sec'>Parameters</div><div class='card'>${pr('Temperature','t','0.9')}${pr('Frequency Penalty','f','0.3')}${pr('上下文上限（token）','ctx','16000，0 为不限制')}${pr('回复超时（秒）','to','180')}${pr('卡住多久自动中止（秒）','st','60')}</div>
 <div class='note'>上下文按估算 token 从最新消息往回取，超出上限的旧消息不再发送；“卡住”指对方开始输出后，超过这个时间没有新内容。Temperature 或 Frequency Penalty 留空则不发送该参数。</div>
 <div class='sec'>Global</div><div class='card'>${row('Letter replies',`<span id='glt'>${S.gl===0?'Own source':'Use this API'} ›</span>`,'go')}</div><div class='card' style='margin-top:12px'>${row('备份',`<span>导出（不含密钥） ›</span>`,'go')}${row('备份',`<span>导出（含密钥） ›</span>`,'go')}${row('备份',`<span>导入备份文件 ›</span>`,'go')}</div><div class='card' style='margin-top:12px'>${row('角色主动来电',`<span id='gnc'>${S.noCall?'已关闭':'已开启'} ›</span>`,'go')}</div><div class='card' style='margin-top:12px'><button class='it' id='glv' style='justify-content:space-between;border-top:0'><span>活人感提示词</span><span id='glvs'>${S.liveOff?'已关闭':'已开启'} ›</span></button></div><div class='note'>开启后，每次回复都会附带内置的“活人感”规则：不代替你行动、情绪渐变、不复读、不在句末硬加称呼等。</div><div class='note'>开启后，角色会按自己的性格和喜好，在合适的时候主动给你打语音或视频电话；关闭后他们只会发消息。</div><div class='note'>全局 API：聊天与写信回复默认共用上面的接口设置，只需填写一次。关闭后信件回复使用“Sources”里单独选择的来源。</div>
-<div style='${dn}'><div class='sec'>角色设定 · ${esc(w)}</div><div style='display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px'>${PT2.map((x,i)=>`<button class='chip' data-pt='${i}'>${x[0]}</button>`).join('')}</div><button class='btn g' id='ppi' style='margin-bottom:10px'>导入文档（docx / txt / md / 角色卡 json·png）</button><div class='card'><textarea id='ppr' placeholder='身份背景 / 性格 / 说话风格 / 口头禅 / 与我的关系 / 绝不会说的话'>${esc(cs.pr[w]||defPr(w))}</textarea><div style='height:1px;background:var(--line);margin:0 14px'></div><textarea id='pze' placeholder='说话示范（可选）&#10;我：今天好累&#10;你：（写出你希望ta怎么回）'>${esc((S.pz&&S.pz.ex&&S.pz.ex[w])||'')}</textarea></div><div class='card' style='margin-top:10px'><div class='ar'><label>母语</label><input id='pnl' list='nll' maxlength='20' value='${esc((cs.nl||{})[w]||'')}' placeholder='留空＝自动推断'></div></div><datalist id='nll'><option value='中文'><option value='日本語'><option value='English'><option value='Español'><option value='한국어'><option value='Français'><option value='Deutsch'><option value='Русский'><option value='Italiano'><option value='Português'></datalist><div class='note'>身份、性格、说话风格都写在这一处，会用于该角色所有 AI 回复（聊天、写信、日记、通话）；下方示范可选。点上面的预设可快速套用。</div></div>
+<div style='${dn}'><div class='sec'>角色设定 · ${esc(w)}</div><div style='display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px'>${PT2.map((x,i)=>`<button class='chip' data-pt='${i}'>${x[0]}</button>`).join('')}</div><button class='btn g' id='ppi' style='margin-bottom:10px'>导入文档（docx / txt / md / 角色卡 json·png）</button><div class='card'><textarea id='ppr' placeholder='身份背景 / 性格 / 说话风格 / 口头禅 / 与我的关系 / 绝不会说的话'>${esc(cs.pr[w]||defPr(w))}</textarea><div style='height:1px;background:var(--line);margin:0 14px'></div><textarea id='pze' placeholder='说话示范（可选）&#10;我：今天好累&#10;你：（写出你希望ta怎么回）'>${esc((S.pz&&S.pz.ex&&S.pz.ex[w])||'')}</textarea></div><div class='card' style='margin-top:10px'><div class='ar'><label>母语</label><input id='pnl' maxlength='20' value='${esc((cs.nl||{})[w]||'')}' placeholder='留空＝自动推断'></div></div><div class='nlc' data-for='pnl'><button type='button' class='chip' data-v='中文'>中文</button><button type='button' class='chip' data-v='日本語'>日本語</button><button type='button' class='chip' data-v='English'>English</button><button type='button' class='chip' data-v='Español'>Español</button><button type='button' class='chip' data-v='한국어'>한국어</button><button type='button' class='chip' data-v='Français'>Français</button><button type='button' class='chip' data-v='Deutsch'>Deutsch</button><button type='button' class='chip' data-v='Русский'>Русский</button><button type='button' class='chip' data-v='Italiano'>Italiano</button><button type='button' class='chip' data-v='Português'>Português</button></div><div class='note'>身份、性格、说话风格都写在这一处，会用于该角色所有 AI 回复（聊天、写信、日记、通话）；下方示范可选。点上面的预设可快速套用。</div></div>
 ${trSet()}
 ${visSet(w)}
 ${agSet(w,dn)}
@@ -2121,7 +2277,7 @@ async function persImport(f,w){const n=f.name.toLowerCase(),me=meOf(w);let t='';
  const cut=t.length>6000;return{t:cut?t.slice(0,6000):t,cut}}
 function pickPers(w,cb){const i=document.createElement('input');i.type='file';i.accept='.docx,.txt,.md,.markdown,.json,.png,.html,.htm';i.style.display='none';document.body.appendChild(i);
  i.onchange=async()=>{const f=i.files[0];i.remove();if(!f)return;toast('读取中…');try{const r=await persImport(f,w);cb(r.t,r.cut)}catch(e){toast('导入失败：'+(e&&e.message||e))}};i.click()}
-function editPersona(){const cs=chS(),w=cs.who;gsheet(`<h4>角色人设 · ${esc(w)}</h4><div style='display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px'>${isG(w)?'':PT2.map((x,i)=>`<button class='chip' data-pt='${i}'>${x[0]}</button>`).join('')}</div><button class='btn g' id='pri' style='margin-bottom:10px'>导入文档（docx / txt / md / 角色卡 json·png）</button><textarea class='in' id='prt' style='height:220px' placeholder='性格、身份、说话方式、你们的关系……'></textarea>${isG(w)?'':`<div style='font-size:13px;color:var(--sub);margin:2px 4px 6px'>母语（可选）</div><input class='in' id='prn' list='nll' maxlength='20' placeholder='留空＝按人设自动推断；可填 日本語 / English / 한국어…' style='margin-bottom:8px'><datalist id='nll'><option value='中文'><option value='日本語'><option value='English'><option value='Español'><option value='한국어'><option value='Français'><option value='Deutsch'><option value='Русский'><option value='Italiano'><option value='Português'></datalist>`}<div style='font-size:12px;color:var(--sub);margin:0 4px 8px'>保存后从下一条回复开始生效</div><div class='row2'><button class='btn g' id='prd'>恢复默认</button><button class='btn' id='prs'>保存</button></div>`,o=>{const t=o.querySelector('#prt');t.value=cs.pr[w]||defPr(w);{const pn=o.querySelector('#prn');if(pn)pn.value=(cs.nl||{})[w]||''}
+function editPersona(){const cs=chS(),w=cs.who;gsheet(`<h4>角色人设 · ${esc(w)}</h4><div style='display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px'>${isG(w)?'':PT2.map((x,i)=>`<button class='chip' data-pt='${i}'>${x[0]}</button>`).join('')}</div><button class='btn g' id='pri' style='margin-bottom:10px'>导入文档（docx / txt / md / 角色卡 json·png）</button><textarea class='in' id='prt' style='height:220px' placeholder='性格、身份、说话方式、你们的关系……'></textarea>${isG(w)?'':`<div style='font-size:13px;color:var(--sub);margin:2px 4px 6px'>母语（可选）</div><input class='in' id='prn' maxlength='20' placeholder='留空＝按人设自动推断；可填 日本語 / English / 한국어…' style='margin-bottom:8px'><div class='nlc' data-for='prn'><button type='button' class='chip' data-v='中文'>中文</button><button type='button' class='chip' data-v='日本語'>日本語</button><button type='button' class='chip' data-v='English'>English</button><button type='button' class='chip' data-v='Español'>Español</button><button type='button' class='chip' data-v='한국어'>한국어</button><button type='button' class='chip' data-v='Français'>Français</button><button type='button' class='chip' data-v='Deutsch'>Deutsch</button><button type='button' class='chip' data-v='Русский'>Русский</button><button type='button' class='chip' data-v='Italiano'>Italiano</button><button type='button' class='chip' data-v='Português'>Português</button></div>`}<div style='font-size:12px;color:var(--sub);margin:0 4px 8px'>保存后从下一条回复开始生效</div><div class='row2'><button class='btn g' id='prd'>恢复默认</button><button class='btn' id='prs'>保存</button></div>`,o=>{const t=o.querySelector('#prt');t.value=cs.pr[w]||defPr(w);{const pn=o.querySelector('#prn');if(pn)pn.value=(cs.nl||{})[w]||''}
  o.querySelector('#pri').onclick=()=>pickPers(w,(x,cut)=>{const cur=t.value.trim();t.value=cur&&cur!==defPr(w)?cur+'\n\n'+x:x;toast(cut?'文档较长，已截取前 6000 字，点保存生效':'已导入，点保存生效')});
  o.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{const f=PT2[b.dataset.pt][1];t.value=typeof f=='function'?f(w):f});
  o.querySelector('#prd').onclick=()=>{t.value=defPr(w);toast('已填入默认人设，点保存生效')};
@@ -2328,7 +2484,7 @@ function rMem(){const ws=memRoles();if(!ws.includes(memOpen))memOpen=ws.includes
  B.innerHTML=mvTab?mvDiary(w):mvVec(w,R,pend);B.scrollTop=sc;if(!mvTab)mvList()}
 const mvUI=()=>{if(q('#mem.on'))rMem()};
 const mvVec=(w,R,pend)=>`<label class="srch" style="background:var(--pill);border:1px solid var(--pillb);height:44px;margin-top:14px"><svg class="i"><use href="#search"/></svg><input id="mvq" placeholder="语义检索：输入一句话，找最相关的记忆" value="${esc(mvQ)}" autocomplete="off"></label><div class="mvt"><button class="btn g" data-a="ext">${MX.busy?'提炼中…':'从聊天提炼'+(pend?'（'+pend+'）':'')}</button><button class="btn g" data-a="add">手动添加</button></div>${R.sum?`<div class="mvs2"><small>长期印象</small><p>${esc(R.sum)}</p></div>`:''}<div id="mvL"></div>`;
-const mvItem=(m,sc)=>{const d=new Date(m.ts),i=m.imp||3;return `<div class="mvi" data-id="${m.id}"><button class="mpn${m.pin?' on':''}" data-a="pin" aria-label="置顶">${ic('star')}</button><div class="bd" data-a="ed"><p>${esc(m.t)}</p><small>${esc(m.k||'事实')} · ${'●'.repeat(i)}${'○'.repeat(5-i)} · ${p2(d.getMonth()+1)}/${p2(d.getDate())}${m.e?' · 向量':''}${m.src=='auto'?' · 自动':''}</small>${sc!=null?`<i class="bar2"><b style="width:${Math.round(Math.min(1,sc)*100)}%"></b></i>`:''}</div></div>`};
+const mvItem=(m,sc)=>{const d=new Date(m.ts),i=m.imp||3;return `<div class="mvi" data-id="${m.id}"><button class="mpn${m.pin?' on':''}" data-a="pin" aria-label="置顶">${ic('star')}</button><div class="mvb" data-a="ed"><p>${esc(m.t)}</p><small>${esc(m.k||'事实')} · ${'●'.repeat(i)}${'○'.repeat(5-i)} · ${p2(d.getMonth()+1)}/${p2(d.getDate())}${m.e?' · 向量':''}${m.src=='auto'?' · 自动':''}</small>${sc!=null?`<i class="bar2"><b style="width:${Math.round(Math.min(1,sc)*100)}%"></b></i>`:''}</div></div>`};
 async function mvList(){const w=memOpen,R=mvOf(w),tk=++mvT;if(!q('#mvL'))return;let rows;
  if(mvQ.trim()){let qe=null;if(MS().em&&R.c.some(m=>m.e)){try{qe=nz((await embApi([mvQ]))[0])}catch(e){}}if(tk!=mvT)return;rows=rk(w,mvQ,12,qe,1).map(x=>({m:x.m,sc:x.rel}))}
  else rows=R.c.slice().sort((x,y)=>(y.pin||0)-(x.pin||0)||y.ts-x.ts).map(m=>({m}));
@@ -2499,7 +2655,7 @@ function wstat(){const d=new Date();let y=d.getFullYear(),m=d.getMonth();gsheet(
   const draw=()=>{const W=wal(),L=W.log.filter(x=>{const t=new Date(x.ts);return t.getFullYear()==y&&t.getMonth()==m}),tf=L.filter(x=>x.k!='top'&&x.k!='wd'&&x.k!='stk'),sm=(a,d)=>r2(a.filter(x=>x.dir==d).reduce((n,x)=>n+x.amt,0)),by={};
    tf.forEach(x=>{if(!x.w)return;const e=by[x.w]||(by[x.w]={o:0,i:0});e[x.dir=='out'?'o':'i']+=x.amt});
    const rk=Object.entries(by).sort((a,b)=>b[1].o+b[1].i-a[1].o-a[1].i).slice(0,5),mx=Math.max(1,...rk.map(([,e])=>e.o+e.i));
-   o.querySelector('#wsb').innerHTML=`<h4>账单统计</h4><div class='wsn'><button data-d='-1' aria-label='上个月'>‹</button><b>${y}年${m+1}月</b><button data-d='1' aria-label='下个月'>›</button></div><div class='mst' style='margin-top:12px'><div><b>${mny(sm(tf,'out'))}</b><span>转出</span></div><div><b>${mny(sm(tf,'in'))}</b><span>收款</span></div><div><b>${tf.length}</b><span>笔数</span></div></div><div style='font-size:12.5px;color:var(--sub);margin:12px 4px'>充值 ${mny(sm(L.filter(x=>x.k=='top'),'in'))} · 提现 ${mny(sm(L.filter(x=>x.k=='wd'),'out'))}</div>${rk.length?`<div class='wsec' style='margin-top:8px'><span>往来最多</span></div>`+rk.map(([w,e])=>`<div class='wrk'><span>${esc(w)}</span><i style='width:${Math.max(4,Math.round((e.o+e.i)/mx*100))}%'></i><em>${mny(r2(e.o+e.i))}</em></div>`).join(''):`<div style='color:var(--sub);padding:14px 4px;font-size:14px'>这个月还没有转账往来。</div>`}`};
+   o.querySelector('#wsb').innerHTML=`<h4>账单统计</h4><div class='wsn'><button data-d='-1' aria-label='上个月'>‹</button><b>${y}年${m+1}月</b><button data-d='1' aria-label='下个月'>›</button></div><div class='mst' style='margin-top:12px'><div><b>${mny(sm(tf,'out'))}</b><span>转出</span></div><div><b>${mny(sm(tf,'in'))}</b><span>收款</span></div><div><b>${tf.length}</b><span>笔数</span></div></div><div style='font-size:12.5px;color:var(--sub);margin:12px 4px'>充值 ${mny(sm(L.filter(x=>x.k=='top'),'in'))} · 提现 ${mny(sm(L.filter(x=>x.k=='wd'),'out'))}<br>股票买入 ${mny(sm(L.filter(x=>x.k=='stk'),'out'))} · 卖出 ${mny(sm(L.filter(x=>x.k=='stk'),'in'))}</div>${rk.length?`<div class='wsec' style='margin-top:8px'><span>往来最多</span></div>`+rk.map(([w,e])=>`<div class='wrk'><span>${esc(w)}</span><i style='width:${Math.max(4,Math.round((e.o+e.i)/mx*100))}%'></i><em>${mny(r2(e.o+e.i))}</em></div>`).join(''):`<div style='color:var(--sub);padding:14px 4px;font-size:14px'>这个月还没有转账往来。</div>`}`};
   o.querySelector('.sh').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;m+=+b.dataset.d;if(m<0){m=11;y--}if(m>11){m=0;y++}draw()});draw()})}
 function wlDetail(x){const nm=x.k=='stk'?'股票':x.k=='top'?'充值':x.k=='wd'?'提现':x.k=='back'?'退回':x.k=='rp'?'红包':'转账',rw=(a,b)=>`<div class='wlr'><span>${a}</span><b>${b}</b></div>`;
  gsheet(`<h4>交易详情</h4><div style='text-align:center;padding:6px 0 10px'><div style='font:600 38px Manrope,sans-serif'>${x.dir=='out'?'−':'+'}${mny(x.amt)}</div><div style='color:var(--sub);font-size:13px;margin-top:6px'>${x.dir=='out'?'支出':'收入'}</div></div>${rw('类型',nm)}${x.w?rw('对象',esc(x.w)):''}${x.note?rw('备注',esc(x.note)):''}${rw('时间',new Date(x.ts).toLocaleString())}${rw('流水号',esc(String(x.id)))}<div class='row2' style='margin-top:14px'><button class='btn g' id='wlx'>删除记录</button><button class='btn' id='wlo'>知道了</button></div><div style='font-size:12px;color:var(--sub);margin:10px 4px 0'>删除只会移除这条账单记录，不会改变零钱余额。</div>`,o=>{let a=0;
@@ -2522,39 +2678,40 @@ function rWal(){const el=q('#clP1');if(!el)return;const W=wal(),pend=pendList(),
 const STKS=[{c:'XHKJ',n:'星河科技',t:'科技',p:86.4,v:.34},{c:'YLRY',n:'云岭乳业',t:'消费',p:23.15,v:.16},{c:'HYNY',n:'海盐能源',t:'能源',p:41.8,v:.22},{c:'QHSW',n:'青禾生物',t:'医药',p:58.6,v:.3},{c:'BCYH',n:'北辰银行',t:'金融',p:7.92,v:.1},{c:'LYYX',n:'流萤游戏',t:'游戏',p:132.5,v:.42},{c:'BLDC',n:'白鹭地产',t:'地产',p:12.4,v:.26},{c:'ZYWL',n:'纸鸢文旅',t:'文旅',p:35.2,v:.28}];
 const SKUP=['发布新品，订单超出预期','获多家机构上调评级','季度业绩好于预期','签下大额合作协议','行业利好政策出台'],SKDN=['被曝经营出现风险','高管减持引发担忧','业绩预告低于预期','遭遇监管问询','上游成本大幅上涨'];
 const gz=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random());
-const STK=()=>{let K=S.stk;if(!K||!K.p){K=S.stk={t:Date.now(),day:'',p:{},o:{},h:{},hi:{},lo:{},pos:{},real:0,news:[]};STKS.forEach(s=>{const p=r2(s.p*(.94+Math.random()*.12));K.p[s.c]=p;K.o[s.c]=p;K.h[s.c]=[p];K.hi[s.c]=p;K.lo[s.c]=p})}
+const STK=()=>{let K=S.mkt;if(!K||!K.p){K=S.mkt={t:Date.now(),day:'',p:{},o:{},h:{},hi:{},lo:{},pos:{},real:0,news:[]};STKS.forEach(s=>{const p=r2(s.p*(.94+Math.random()*.12));K.p[s.c]=p;K.o[s.c]=p;K.h[s.c]=[p];K.hi[s.c]=p;K.lo[s.c]=p})}
  K.pos=K.pos||{};K.news=K.news||[];const d=new Date().toDateString();if(K.day!==d){K.day=d;STKS.forEach(s=>{K.o[s.c]=K.p[s.c];K.hi[s.c]=K.p[s.c];K.lo[s.c]=K.p[s.c]})}return K};
 function stkTick(n){const K=STK(),now=Date.now();for(let i=0;i<n;i++){const mk=gz()*.0006;STKS.forEach(s=>{const o=K.o[s.c];let p=K.p[s.c],r=mk+gz()*s.v/100+(s.p-p)/s.p*.0012;
   if(Math.random()<.0004){const up=Math.random()<.5,L=up?SKUP:SKDN;r+=(up?1:-1)*(.02+Math.random()*.04);K.news.unshift({ts:now-(n-i)*15000,c:s.c,n:s.n,up:up?1:0,t:L[Math.floor(Math.random()*L.length)]})}
-  p=Math.max(.5,r2(Math.min(o*1.1,Math.max(o*.9,p*(1+r)))));K.p[s.c]=p;const h=K.h[s.c];h.push(p);if(h.length>400)h.splice(0,h.length-90);K.hi[s.c]=Math.max(K.hi[s.c],p);K.lo[s.c]=Math.min(K.lo[s.c],p)})}
+  p=Math.max(.5,r2(Math.min(o*1.1,Math.max(o*.9,p*(1+r)))));K.p[s.c]=p;const h=K.h[s.c];h.push(p);if(h.length>400)h.splice(0,h.length-90);K.hi[s.c]=Math.max(K.hi[s.c],p);K.lo[s.c]=Math.min(K.lo[s.c],p)});K.tc=(K.tc||0)+1;if(K.tc%4==0){K.d1=K.d1||{};STKS.forEach(s=>{const a=K.d1[s.c]=K.d1[s.c]||[];a.push(K.p[s.c]);if(a.length>1440)a.splice(0,a.length-1440)})}}
  STKS.forEach(s=>K.h[s.c]=K.h[s.c].slice(-90));K.news=K.news.slice(0,15)}
-function stkSync(){if(!S.stk)return 0;const K=STK(),now=Date.now();let n=Math.floor((now-K.t)/15000);if(n<1)return 0;K.t+=n*15000;if(n>5760){K.t=now;n=5760}stkTick(n);if(now-(K.sv||0)>60000){K.sv=now;save()}return n}
+function stkSync(){if(!S.mkt)return 0;const K=STK(),now=Date.now();let n=Math.floor((now-K.t)/15000);if(n<1)return 0;K.t+=n*15000;if(n>5760){K.t=now;n=5760}stkTick(n);if(now-(K.sv||0)>60000){K.sv=now;save()}return n}
 const sg=x=>(x>0?'+':x<0?'−':'')+mny(Math.abs(x));
 const skC=x=>x>0?'skU':x<0?'skD':'';
 const chgOf=c=>{const K=STK(),d=r2(K.p[c]-K.o[c]),pc=d/K.o[c]*100;return{d,pc,cls:skC(d),tx:(d>0?'+':'')+pc.toFixed(2)+'%'}};
 const stkVal=()=>{const K=STK();let mv=0,cost=0,day=0;Object.keys(K.pos).forEach(c=>{const q=K.pos[c];mv+=q.n*K.p[c];cost+=q.cost;day+=q.n*(K.p[c]-K.o[c])});return{mv:r2(mv),cost:r2(cost),day:r2(day)}};
 const stkPath=(h,W,H,pad)=>{if(h.length<2)h=[h[0],h[0]];const mn=Math.min(...h),mx=Math.max(...h),rg=(mx-mn)||1;return h.map((v,i)=>(i?'L':'M')+(i/(h.length-1)*W).toFixed(1)+' '+(pad+(1-(v-mn)/rg)*(H-2*pad)).toFixed(1)).join('')};
 const stkSpk=(c,cls)=>`<svg class='spk ${cls}' viewBox='0 0 54 24'><path d='${stkPath(STK().h[c].slice(-30),54,24,3)}' fill='none' stroke='currentColor' stroke-width='1.4' stroke-linejoin='round'/></svg>`;
-const stkChart=(c,cls)=>{const h=STK().h[c],mn=Math.min(...h),mx=Math.max(...h),d=stkPath(h,300,110,6);return `<svg class='skc ${cls}' viewBox='0 0 300 110' preserveAspectRatio='none'><path d='${d}L300 110L0 110Z' fill='currentColor' opacity='.1'/><path d='${d}' fill='none' stroke='currentColor' stroke-width='1.8' vector-effect='non-scaling-stroke' stroke-linejoin='round'/></svg><div class='sk-ax'><span>近期低 ${mn.toFixed(2)}</span><span>近期高 ${mx.toFixed(2)}</span></div>`};
-let stkTab=0,stkLive=null;
+const stkChart=(c,cls)=>{const K0=STK(),d1=stkRng&&K0.d1&&K0.d1[c]&&K0.d1[c].length>3,h=d1?K0.d1[c]:K0.h[c],mn=Math.min(...h),mx=Math.max(...h),d=stkPath(h,300,110,6);return `<svg class='skc ${cls}' viewBox='0 0 300 110' preserveAspectRatio='none'><path d='${d}L300 110L0 110Z' fill='currentColor' opacity='.1'/><path d='${d}' fill='none' stroke='currentColor' stroke-width='1.8' vector-effect='non-scaling-stroke' stroke-linejoin='round'/></svg><div class='sk-ax'><span>${d1?'24小时':'近期'}低 ${mn.toFixed(2)}</span><span>${d1?'24小时':'近期'}高 ${mx.toFixed(2)}</span></div><div style='display:flex;gap:8px;margin:8px 0 6px'><button class='chip${d1?'':' on'}' data-rg='0'>实时</button><button class='chip${d1?' on':''}' data-rg='1'>24小时</button></div>`};
+let stkTab=0,stkLive=null,stkRng=0;
 function stkSub(){const e=q('#clSub');if(e&&cht==3)e.textContent='总资产 '+mny(r2(wal().bal+stkVal().mv))}
 function rStk(){const el=q('#clP3');if(!el)return;stkSync();const K=STK(),W=wal(),v=stkVal(),tot=r2(W.bal+v.mv),pl=r2(v.mv-v.cost+(K.real||0)),idx=STKS.reduce((a,s)=>a+chgOf(s.c).pc,0)/STKS.length;
  const row=c=>{const s=STKS.find(x=>x.c==c),ch=chgOf(c);return `<div class='wr' data-sc='${c}'><div class='rav'><span class='la'>${s.n[0]}</span></div><div class='tx'><b>${s.n}</b><p>${c} · ${s.t}</p></div>${stkSpk(c,ch.cls)}<div class='am skam'>${K.p[c].toFixed(2)}<span class='skg ${ch.cls}'>${ch.tx}</span></div></div>`};
  let body='';
  if(stkTab==0)body=STKS.map(s=>row(s.c)).join('');
  else if(stkTab==1){const cs=Object.keys(K.pos);body=cs.length?cs.map(c=>{const s=STKS.find(x=>x.c==c),ps=K.pos[c],mv=r2(ps.n*K.p[c]),pf=r2(mv-ps.cost),pc=ps.cost?pf/ps.cost*100:0;return `<div class='wr' data-sc='${c}'><div class='rav'><span class='la'>${s.n[0]}</span></div><div class='tx'><b>${s.n}</b><p>持有 ${ps.n} 股 · 成本 ${mny(r2(ps.cost/ps.n))}</p></div><div class='am skam'>${mny(mv)}<span class='skg ${skC(pf)}'>${sg(pf)} (${(pc>0?'+':'')+pc.toFixed(2)}%)</span></div></div>`}).join(''):`<div style='color:var(--sub);padding:18px 4px;font-size:14px;line-height:1.7'>还没有持仓。到“行情”里点一只股票，就可以用零钱买入。</div>`}
- else body=(K.news.length?K.news.map(n=>`<div class='wr' data-sc='${n.c}'><div class='tx'><b>${esc(n.n)}</b><p>${esc(n.t)} · ${tl(n.ts)}</p></div><div class='am skam'><span class='skg ${n.up?'skU':'skD'}' style='margin:0'>${n.up?'利好':'利空'}</span></div></div>`).join(''):`<div style='color:var(--sub);padding:18px 4px;font-size:14px;line-height:1.7'>暂时没有消息。行情运行一段时间后，偶尔会出现利好或利空。</div>`)+`<button class='btn g' data-skr='1' style='margin-top:18px'>重置股市</button><div style='font-size:12px;color:var(--sub);margin:8px 4px'>重置会把持仓按现价折回零钱，并重新生成行情和清空累计盈亏。</div>`;
+ else if(stkTab==3){const cs=STKS.filter(s=>(K.wl||{})[s.c]);body=cs.length?cs.map(s=>row(s.c)).join(''):`<div style='color:var(--sub);padding:18px 4px;font-size:14px;line-height:1.7'>还没有自选股。点开一只股票，右上角点 ☆ 加入自选。</div>`}
+  else body=(K.news.length?K.news.map(n=>`<div class='wr' data-sc='${n.c}'><div class='tx'><b>${esc(n.n)}</b><p>${esc(n.t)} · ${tl(n.ts)}</p></div><div class='am skam'><span class='skg ${n.up?'skU':'skD'}' style='margin:0'>${n.up?'利好':'利空'}</span></div></div>`).join(''):`<div style='color:var(--sub);padding:18px 4px;font-size:14px;line-height:1.7'>暂时没有消息。行情运行一段时间后，偶尔会出现利好或利空。</div>`)+`<button class='btn g' data-skr='1' style='margin-top:18px'>重置股市</button><div style='font-size:12px;color:var(--sub);margin:8px 4px'>重置会把持仓按现价折回零钱，并重新生成行情和清空累计盈亏。</div>`;
  el.innerHTML=`<div class='wc'><small>总资产</small><b>${mny(tot)}</b><span>零钱 ${mny(W.bal)} · 持仓 ${mny(v.mv)}</span></div>
  <div class='mst' style='margin-top:14px'><div><b class='${skC(v.day)}'>${sg(v.day)}</b><span>今日浮动</span></div><div><b class='${skC(pl)}'>${sg(pl)}</b><span>累计盈亏</span></div><div><b class='${skC(idx)}'>${(idx>0?'+':'')+idx.toFixed(2)}%</b><span>大盘</span></div></div>
- <div class='sk-seg'>${['行情','持仓','动态'].map((t,i)=>`<button data-sk='${i}' class='${stkTab==i?'on':''}'>${t}</button>`).join('')}</div>${body}
+ <div class='sk-seg'>${['行情','持仓','动态','自选'].map((t,i)=>`<button data-sk='${i}' class='${stkTab==i?'on':''}'>${t}</button>`).join('')}</div>${body}
  <div style='font-size:12px;color:var(--sub);margin:18px 4px 0;line-height:1.7'>模拟行情由随机算法生成，每 15 秒更新一次，关掉页面期间也会按时间补算。单日涨跌幅限制 ±10%，买入手续费 0.05%，卖出 0.1%。不涉及真实资金，也不构成投资建议。</div>`;
  el.onclick=e=>{const a=e.target.closest('[data-sk]');if(a){stkTab=+a.dataset.sk;rStk();return}const r=e.target.closest('[data-skr]');if(r){if(!r.dataset.a){r.dataset.a=1;r.textContent='再点一次确认重置';return}stkReset();return}const c=e.target.closest('[data-sc]');if(c)stkDetail(c.dataset.sc)}}
-function stkReset(){const K=STK(),W=wal();Object.keys(K.pos).forEach(c=>{W.bal=r2(W.bal+K.pos[c].n*K.p[c])});S.stk=null;STK();save();rStk();stkSub();toast('股市已重置')}
+function stkReset(){const K=STK(),W=wal();Object.keys(K.pos).forEach(c=>{W.bal=r2(W.bal+K.pos[c].n*K.p[c])});const wl0=K.wl;S.mkt=null;STK().wl=wl0;save();rStk();stkSub();toast('股市已重置')}
 function stkDetail(c){const s=STKS.find(x=>x.c==c);gsheet(`<div id='skd'></div>`,o=>{
   const draw=()=>{const K=STK(),p=K.p[c],ch=chgOf(c),ps=K.pos[c],rw=(a,b)=>`<div class='wlr'><span>${a}</span><b>${b}</b></div>`;
-   o.querySelector('#skd').innerHTML=`<h4>${s.n} <small style='font-size:12px;color:var(--sub);font-weight:400'>${c} · ${s.t}</small></h4><div style='display:flex;align-items:baseline;gap:12px'><div class='${ch.cls}' style='font:600 36px Manrope,sans-serif'>${p.toFixed(2)}</div><div class='${ch.cls}' style='font:500 14px Manrope,sans-serif'>${(ch.d>0?'+':'')+ch.d.toFixed(2)} ${ch.tx}</div></div>${stkChart(c,ch.cls)}${rw('今开',K.o[c].toFixed(2))}${rw('今日最高 / 最低',K.hi[c].toFixed(2)+' / '+K.lo[c].toFixed(2))}${rw('涨停 / 跌停',r2(K.o[c]*1.1).toFixed(2)+' / '+r2(K.o[c]*.9).toFixed(2))}${ps?rw('持仓',ps.n+' 股 · 浮动 '+sg(r2(ps.n*p-ps.cost))):''}<div class='row2' style='margin-top:14px'><button class='btn g' data-t='sell' ${ps?'':'disabled style="opacity:.4"'}>卖出</button><button class='btn' data-t='buy'>买入</button></div>`};
+   o.querySelector('#skd').innerHTML=`<h4>${s.n} <small style='font-size:12px;color:var(--sub);font-weight:400'>${c} · ${s.t}</small><button data-wl='1' aria-label='自选' style='float:right;font-size:22px;line-height:1;color:var(--ink)'>${(K.wl||{})[c]?'★':'☆'}</button></h4><div style='display:flex;align-items:baseline;gap:12px'><div class='${ch.cls}' style='font:600 36px Manrope,sans-serif'>${p.toFixed(2)}</div><div class='${ch.cls}' style='font:500 14px Manrope,sans-serif'>${(ch.d>0?'+':'')+ch.d.toFixed(2)} ${ch.tx}</div></div>${stkChart(c,ch.cls)}${rw('今开',K.o[c].toFixed(2))}${rw('今日最高 / 最低',K.hi[c].toFixed(2)+' / '+K.lo[c].toFixed(2))}${rw('涨停 / 跌停',r2(K.o[c]*1.1).toFixed(2)+' / '+r2(K.o[c]*.9).toFixed(2))}${ps?rw('持仓',ps.n+' 股 · 浮动 '+sg(r2(ps.n*p-ps.cost))):''}<div class='row2' style='margin-top:14px'><button class='btn g' data-t='sell' ${ps?'':'disabled style="opacity:.4"'}>卖出</button><button class='btn' data-t='buy'>买入</button></div>`};
   draw();stkLive=()=>{if(!o.isConnected){stkLive=null;return}draw()};
-  o.querySelector('.sh').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b||b.disabled)return;stkTrade(c,b.dataset.t)})})}
+  o.querySelector('.sh').addEventListener('click',e=>{const w2=e.target.closest('[data-wl]');if(w2){const K=STK();K.wl=K.wl||{};if(K.wl[c])delete K.wl[c];else K.wl[c]=1;save();draw();rStk();return}const g2=e.target.closest('[data-rg]');if(g2){stkRng=+g2.dataset.rg;draw();return}const b=e.target.closest('[data-t]');if(!b||b.disabled)return;stkTrade(c,b.dataset.t)})})}
 function stkTrade(c,mode){const s=STKS.find(x=>x.c==c),buy=mode=='buy';gsheet(`<h4>${buy?'买入':'卖出'} ${s.n}</h4><div id='skp' style='font-size:12.5px;color:var(--sub);margin-bottom:10px;line-height:1.6'></div><div class='tfa'><i>股</i><input id='skq' inputmode='numeric' placeholder='0' autocomplete='off'></div><div class='tfq'>${[1,10,100].map(v=>`<button data-q='${v}'>${v}</button>`).join('')}<button data-q='max'>全部</button></div><div id='skn' style='font-size:12.5px;color:var(--sub);margin:4px 4px 8px;line-height:1.7'></div><button class='btn' id='skok'>${buy?'确认买入':'确认卖出'}</button>`,o=>{
   const ai=o.querySelector('#skq'),mx=()=>{const K=STK(),p=K.p[c];return buy?Math.max(0,Math.floor(wal().bal/(p*1.0005+.0001))):(K.pos[c]?K.pos[c].n:0)},
    upd=()=>{const K=STK(),p=K.p[c],n=+ai.value|0,amt=r2(p*n),fee=Math.max(.01,r2(amt*(buy?.0005:.001)));o.querySelector('#skp').textContent='现价 '+p.toFixed(2)+' · '+(buy?'零钱 '+mny(wal().bal)+'，最多可买 ':'持有 '+(K.pos[c]?K.pos[c].n:0)+' 股，最多可卖 ')+mx()+' 股';
@@ -2569,14 +2726,14 @@ function stkExec(c,mode,qn){const K=STK(),W=wal(),s=STKS.find(x=>x.c==c),p=K.p[c
  else{const ps=K.pos[c];if(!ps||qn>ps.n){toast('持仓不足');return}const amt=r2(p*qn),fee=Math.max(.01,r2(amt*.001)),net=r2(amt-fee),cp=r2(ps.cost*qn/ps.n),pnl=r2(net-cp);W.bal=r2(W.bal+net);ps.n-=qn;ps.cost=r2(ps.cost-cp);if(ps.n<=0)delete K.pos[c];K.real=r2((K.real||0)+pnl);
   W.log.unshift({id:nid(),ts:Date.now(),dir:'in',amt:net,w:s.n,k:'stk',note:'卖出 '+qn+' 股 @'+p.toFixed(2)+' · 盈亏 '+(pnl>0?'+':pnl<0?'−':'')+Math.abs(pnl).toFixed(2)});toast('已卖出 '+s.n+' '+qn+' 股，盈亏 '+sg(pnl))}
  K.sv=Date.now();save();rStk();stkSub();stkLive&&stkLive();if(cht==1)rWal()}
-setInterval(()=>{try{if(document.hidden||!S.stk)return;if(stkSync()){const p=q('#clP3');if(cht==3&&p&&!p.hidden&&q('#chlist.on'))rStk();stkSub();stkLive&&stkLive()}}catch(e){}},5000);
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&S.stk){try{save()}catch(e){}}});
+setInterval(()=>{try{if(document.hidden||!S.mkt)return;if(stkSync()){const p=q('#clP3');if(cht==3&&p&&!p.hidden&&q('#chlist.on'))rStk();stkSub();stkLive&&stkLive()}}catch(e){}},5000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&S.mkt){try{save()}catch(e){}}});
 function rMe(){const el=q('#clP2');if(!el)return;const c=chS(),ws=Object.keys(c.h),msgs=ws.reduce((a,w)=>a+(c.h[w]||[]).filter(m=>!m.err).length,0),W=wal();
  const av=S.av?`<img src='${S.av}' alt=''>`:`<svg viewBox='0 0 42 42'><rect width='42' height='42' fill='#d4d4d4'/><circle cx='21' cy='17' r='8' fill='#fafafa'/><path d='M6 42c2-12 8-14 15-14s13 2 15 14z' fill='#555'/></svg>`;
  const rows=[['edit','编辑资料','头像和昵称'],['mask','面具',MK().list.length?MK().list.length+' 个':''],['wal','我的零钱',mny(W.bal)],['fav','我的收藏',''],['mem','角色记忆库',''],['disp','显示模式',{'':'跟随系统',light:'浅色',dark:'深色'}[S.theme||'']],['set','聊天设置','模型与接口'],['new','新建角色',''],['grp','发起群聊',''],['note','写笔记',''],['cloud','云端推送',S.cpush&&S.cpush.url?'已连接':'']];
  el.innerHTML=`<div class='mep'><button class='mav' data-a='edit' aria-label='更换头像'>${av}</button><b>${esc(c.me)}</b><span>${esc((S.st&&S.st[1])||'')}</span></div><div class='mst'><div><b>${ws.filter(w=>!isG(w)).length}</b><span>角色</span></div><div><b>${msgs}</b><span>消息</span></div><div><b>${mny(W.bal)}</b><span>零钱</span></div></div><div style='margin-top:18px'>${rows.map(r=>`<button class='it mr' data-a='${r[0]}'><div><b>${r[1]}</b></div><span>${r[2]}</span><svg class='i' viewBox='0 0 24 24' style='font-size:16px;color:var(--sub)'><path d='M9 5l7 7-7 7'/></svg></button>`).join('')}</div>`;
  el.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;({edit:editMe,wal:()=>chTab(1),fav:favPanel,mem:()=>openMem(),disp:dispSheet,font:fontPanel,set:chatSet,new:newRole,grp:grpNew,note:notesPanel,cloud:()=>window.cloudPage(),wb:()=>window.wbPage(),ps:()=>window.psPage(),mask:()=>window.maskPage()})[b.dataset.a]()}}
-qa('#cnav button').forEach(b=>b.onclick=()=>b.dataset.a?({wb:()=>window.wbPage(),ps:()=>window.psPage(),font:fontPanel})[b.dataset.a]():chTab(+b.dataset.t));
+qa('#cnav button').forEach(b=>b.onclick=()=>b.dataset.a?({wb:()=>window.wbPage(),ps:()=>window.psPage(),feed:()=>openFeed()})[b.dataset.a]():chTab(+b.dataset.t));
 
 
 /* ---------- display mode sheet ---------- */
@@ -3433,6 +3590,39 @@ html.dz-lock #app{visibility:hidden}
 #ltsplash.rd .lts-stage{display:none}
 #ltsplash.rd .lts-read{animation:none;opacity:1}
 @media (prefers-reduced-motion:reduce){#ltsplash .lts-read{opacity:1}#ltsplash .lts-stage{display:none}}
+
+/* ===== 动态 / 母语点选 ===== */
+#fxp{position:absolute;inset:0;z-index:40;background:var(--glow),var(--bg);display:flex;flex-direction:column;animation:fade .2s ease both}
+.fxh{display:flex;align-items:center;gap:8px;padding:calc(10px + var(--sat)) 14px 8px}
+.fxh>b{font-size:22px;font-weight:500;margin-left:4px}
+.fxbt{width:42px;height:42px;border-radius:50%;background:var(--gray);display:grid;place-items:center;font-size:21px;flex:none}
+#fxl{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:4px 18px calc(28px + var(--sab));scrollbar-width:none}
+#fxl::-webkit-scrollbar{display:none}
+.fxc{display:flex;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.fxa{flex:none;width:42px;height:42px;border-radius:50%;overflow:hidden;background:var(--gray);display:grid;place-items:center}
+.fxa img{width:100%;height:100%;object-fit:cover;display:block}
+.fxa .la{font:600 18px 'Fraunces','Noto Serif SC',serif}
+.fxb{flex:1;min-width:0}.fxb>b{font-size:15px;font-weight:500}
+.fxt{margin:4px 0 0;font-size:15px;line-height:1.75;white-space:pre-wrap;word-break:break-word}
+.fxtr{display:block;margin-top:3px;font-size:12.5px;color:var(--sub);line-height:1.6}
+.fxi{display:block;width:100%;max-width:280px;aspect-ratio:1;object-fit:cover;border-radius:14px;margin-top:10px;background:var(--gray);cursor:pointer}
+.fxp{display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;color:var(--sub);cursor:default;border:0;font-family:inherit}
+.fxp .spn{margin:0}
+.fxm{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:13px;color:var(--sub)}
+.fxm i{flex:1}
+.fxm button{font-size:13px;color:var(--sub);height:28px;padding:0 4px;display:inline-flex;align-items:center;gap:3px}
+.fxm button.on{color:var(--ink)}
+.fxk{margin-top:8px;font-size:12.5px;color:var(--sub)}
+.fxr{margin-top:8px;padding:9px 12px;border-radius:12px;background:color-mix(in srgb,var(--ink) 5%,transparent);font-size:13.5px;line-height:1.7}
+.fxr b{font-weight:500}.fxr b::after{content:'：'}
+.fxe{padding:90px 20px;text-align:center;font-size:17px}
+.fxe small{display:block;margin-top:10px;font-size:13px;color:var(--sub);line-height:1.8}
+.fxv{position:absolute;inset:0;z-index:95;background:#000;display:grid;place-items:center}
+.fxv img{max-width:100%;max-height:100%;object-fit:contain}
+.nlc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.nlc .chip{height:30px;font-size:12.5px;padding:0 12px}
+.nlc .chip.on,.sh.gl .nlc .chip.on{background:var(--ink);color:var(--bg)}
+.card .nlc{padding:0 14px 12px;margin:0}
 </style>
 </body>
 </html>
