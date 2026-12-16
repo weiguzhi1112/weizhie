@@ -313,7 +313,7 @@ button:active,.ev:active,.li:active,.it:active{transform:scale(.97)}
 .api .ar input,.api .ar select{flex:1;min-width:0;border:0;background:none;color:var(--ink);font:inherit;font-size:16px;outline:0;height:40px;appearance:none;-webkit-appearance:none}
 .api .ar input::placeholder{color:var(--sub);opacity:.55}
 .api .ar.p label{flex:1;width:auto}.api .ar.p input{flex:none;width:48%;text-align:right}
-.api .ar .sm{flex:none;height:38px;padding:0 16px;border-radius:19px;border:1px solid var(--pillb);background:var(--pill);font-size:15px;font-weight:700}
+.api .ar .sm{display:inline-flex;align-items:center;justify-content:center;margin:0;line-height:1;white-space:nowrap;letter-spacing:.04em;flex:none;height:38px;padding:0 16px;border-radius:19px;border:1px solid var(--pillb);background:var(--pill);font-size:15px;font-weight:700}
 .api .ar.go{cursor:pointer;justify-content:space-between}.api .ar.go span{color:var(--sub);font-weight:600;font-size:15px}
 .api .eye{flex:none;font-size:22px;color:var(--sub);display:grid;place-items:center}
 .api .note{font-size:13px;line-height:1.65;color:var(--sub);margin:10px 6px 0;font-weight:500}
@@ -589,6 +589,19 @@ animation:lgIn .44s cubic-bezier(.2,1.1,.3,1) both}
 .xcl .xcb i{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:24px;color:var(--ink);background:color-mix(in srgb,var(--ink) 9%,transparent);box-shadow:inset 0 1px 0 var(--ghl);transition:background .2s,color .2s}
 .xcl .xcb.on i{background:var(--ink);color:var(--bg)}
 .xcl .xcb.hg i{background:#e5484d;color:#fff}.xcl .xcb.hg svg{transform:rotate(135deg)}
+.xcl .xcb.ok i{background:#2fb344;color:#fff}
+.xcl.xin .xclbar{gap:72px}
+.xcl .xclsp{min-height:0;width:100%;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.xcl .xclcap{display:flex;flex-direction:column;gap:8px;max-height:100%;overflow-y:auto;scrollbar-width:none;padding:10px 2px}
+.xcl .xclcap::-webkit-scrollbar{display:none}
+.xcl .xclcap p{margin:0;max-width:86%;padding:9px 14px;border-radius:18px;font-size:15px;line-height:1.55;font-weight:400;background:color-mix(in srgb,var(--ink) 8%,transparent);word-break:break-word;animation:fade .25s both}
+.xcl .xclcap p.m{align-self:flex-end;background:var(--ink);color:var(--bg)}
+.xcl .xclcap p.t{align-self:flex-start}
+.xcl .xclcap p.ty{opacity:.55;letter-spacing:.25em}
+.xcl .xclin{display:none;width:100%;gap:8px;margin:10px 0 12px;position:relative}
+.xcl.on .xclin{display:flex}
+.xcl .xclin input{flex:1;min-width:0;height:42px;border-radius:21px;border:1px solid var(--pillb);background:var(--pill);color:var(--ink);padding:0 16px;font:inherit;font-size:16px;outline:0}
+.xcl .xclin button{height:42px;padding:0 18px;border-radius:21px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:500}
 </style>
 <style>
 #mem .hdr{margin-top:20px}
@@ -772,6 +785,34 @@ button.mav,#mpv,#cpv,.ch-c,.rl,.xcb{padding:0}
 .top #goChat{background:var(--ink);color:var(--bg)}
 .top #cloudBtn{width:44px;padding:0;justify-content:center;font-size:19px;position:relative}
 .top #cloudBtn.on::after{content:"";position:absolute;top:9px;right:9px;width:8px;height:8px;border-radius:50%;background:#34c759;box-shadow:0 0 0 2px var(--gray)}
+
+/* 顶栏 */
+#letter .lbar{top:calc(-22px - var(--sat));gap:6px;background:var(--bg);border-bottom:1px solid var(--line);padding-bottom:6px}
+#letter .lbar.stuck{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+#letter .lbar .hdr{display:grid;grid-template-columns:72px 1fr 72px}
+#letter .lbar .hdr .x{background:none}
+#letter .lbar .hdr .t{align-items:center;text-align:center}
+#letter .lbar .hdr b{max-width:100%;font-size:17px}
+#letter .lbar .hdr .pill{background:none;padding:0;font-size:13px;color:var(--sub);justify-self:end}
+#letter .lbar .ic4{background:none;border:0;box-shadow:none;padding:0}
+.top{grid-template-columns:44px 1fr 1fr 44px;gap:8px;padding:6px 0;background:var(--bg);border:0;border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;top:0}
+.top .pill{height:44px;padding:0;border:1px solid var(--line);background:none;box-shadow:none;justify-content:center}
+#goChat{border-color:var(--ink)}
+#dbg{font-size:0!important;gap:0}#dbg svg{font-size:18px;width:18px;height:18px}
+/* 一起听与统计 */
+.ltc{max-height:150px;overflow:auto;margin:10px 0;display:flex;flex-direction:column;gap:8px}
+.ltc>div{align-self:flex-start;max-width:85%;background:var(--gray);border-radius:14px;padding:8px 12px;font-size:14px}
+.ltc>.me{align-self:flex-end}.ltc>.nil{align-self:center;background:none;color:var(--sub)}
+.ltc small{display:block;font-size:11px;color:var(--sub)}
+.ltin{display:flex;gap:8px}.ltin input{flex:1;min-width:0;border:1px solid var(--line);border-radius:14px;padding:0 12px;background:none;color:inherit}.ltin .btn{width:auto;flex:none}
+.ltau{display:block;font-size:12px;color:var(--sub);margin:8px 0}
+.lsp{position:absolute;inset:0;z-index:49;overflow:auto;background:var(--bg);color:var(--ink);padding:calc(14px + var(--sat)) 22px 40px}
+.lsp header{display:flex;align-items:center;gap:8px}.lsp header button{border:0;background:none;color:inherit;font-size:30px;width:36px;height:44px}
+.lsp .big{font:600 52px Manrope,sans-serif;margin-top:18px}.lsp p{font-size:13px;color:var(--sub);margin:6px 0}
+.lsp h5{font-size:15px;margin:28px 0 10px}
+.wk{display:flex;align-items:flex-end;gap:10px}.wk div{flex:1;text-align:center;font-size:12px;color:var(--sub)}.wk i{display:block;background:var(--ink);border-radius:6px;margin-bottom:6px}
+.rk,.lsp summary{display:flex;justify-content:space-between;gap:10px;padding:9px 0;font-size:14px}.lsp em{font-style:normal;color:var(--sub);flex:none}
+.rk{background:linear-gradient(var(--ink),var(--ink)) left bottom/var(--p) 2px no-repeat}
 </style>
 </head>
 <body>
@@ -1197,7 +1238,7 @@ function rChat(){const c=chS(),L=c.h[c.who],st=stOf(c.who);if(q('#chat.on'))c.rd
   const bs=g.m.map((m,i)=>{const bd=mmode?`<i class='bd ${m.me?'bm':'bp'}${msel.has(m.id)?'':' off'}' data-a='ck'>${msel.has(m.id)?'✓':''}</i>`:c.sel.includes(m.id)?`<i class='bd ${m.me?'bm':'bp'}' data-a='${m.me?'del':'rep'}'>${m.me?'−':'+'}</i>`:'';
    const cn=bd?'':g.me?(i==n?' c-br':''):(i==n&&n>0?' c-bl':i%2==0?' c-tr':'');
    const qt=m.q?`<div class='qt'><svg class='ar' viewBox='0 0 22 34'><path d='M18 2C7 2 4 8 4 16v12M0 23l4 5 4-5'/></svg><div><span class='qn'>@${esc(m.q.n)}</span><em class='tag'>Send</em><i class='spn'></i><p class='u'>${esc(m.q.t)}</p></div></div>`:'';
-   if(m.lt)return ltCard(m,c.who);if(m.tf)return tfCard(m,bd,c.who);return `<div class='bw ${seenC.has(m.id)?'':'fresh'}'><div class='bb${cn}${m.err?' er':''}${mmode&&msel.has(m.id)?' ms':''}' data-id='${m.id}'><span class='u'>${esc(m.t)}</span>${isFav(m.id)?`<i class='fv'>★</i>`:''}${bd}</div>${qt}</div>`}).join('');
+   if(m.lt&&window.ltCard)return ltCard(m,c.who);if(m.tf)return tfCard(m,bd,c.who);return `<div class='bw ${seenC.has(m.id)?'':'fresh'}'><div class='bb${cn}${m.long?' lg':''}${m.err?' er':''}${mmode&&msel.has(m.id)?' ms':''}' data-id='${m.id}'>${m.long?longBody(m):`<span class='u'>${esc(rxRun(m.t,m.me?1:2,'view'))}</span>`}${isFav(m.id)?`<i class='fv'>★</i>`:''}${bd}</div>${qt}</div>`}).join('');
   h+=g.me?`<div class='gr me'>${bs}<div class='mt'><span>${mtr(last.ts)}</span>${last.st=='sending'?'':`<i class='rd'></i>`}</div></div>`:`<div class='gr th'><div class='av' data-n='${esc(f.n||'')}'>${fav(38,f.n)}</div><div class='gs'>${f.n?`<div class='sn'>${esc(f.n)}</div>`:''}${bs}<div class='mt'><span>Re Msg ${rel(last.ts)}</span><svg class='i'><use href='#dchk'/></svg></div></div></div>`});
  if(st.typing)h+=`<div class='gr th'><div class='av'>${fav(38)}</div><div class='gs'>${st.liveT?`<div class='bb c-tr'><span class='u'>${esc(st.liveT)}</span></div>`:`<div class='bb tp'><i></i><i></i><i></i></div>`}</div></div>`;
  q('#msgs').innerHTML=h;L.forEach(m=>seenC.add(m.id));renderRoles()}
@@ -1207,12 +1248,12 @@ function chHd(){const cs=chS(),n=new Date(),sg=223+S.plays,sd=new Date(cs.s[cs.w
  q('#chPa').innerHTML=fav(56);q('#chPa').classList.toggle('has',!!k.av);q('#chAv .im').innerHTML=S.av?`<img src='${S.av}' alt=''>`:`<svg viewBox='0 0 42 42'><rect width='42' height='42' fill='#d4d4d4'/><circle cx='21' cy='17' r='8' fill='#fafafa'/><path d='M6 42c2-12 8-14 15-14s13 2 15 14z' fill='#555'/></svg>`}
 function rReply(){const r=q('#rp');if(!replyTo){r.hidden=true;r.innerHTML='';return}const c=chS();r.hidden=false;r.innerHTML=`<span>Replying to @${esc(replyTo.me?c.me:(replyTo.n||c.who))}</span><p class='u'>${esc(replyTo.t)}</p><button id='rpx' aria-label='Close'>${ic('x')}</button>`;q('#rpx').onclick=()=>{replyTo=null;rReply()}}
 const CHP=['Hehe, tell me more.','I was just thinking about you.','Okay okay, you win this time.','Wait, say that again?','That’s so you.','Mm. Come sit with me for a bit.'],offl=()=>CHP[Math.floor(Math.random()*CHP.length)];
-const SITE='You are 小助手, the sweet, adorable young girl assistant of the website “未知噩”, chatting with its owner whose nickname is “未知噩”. You know everything about this site and answer any question about it. Site facts: it is a black-and-white minimalist phone-style app that stores all data only in the browser (backup/export JSON is in Settings). Home: today’s plan (add plans with “Add”, tick them off), a mini music player with synced lyrics, a pen-pal list and a photo strip. Music: search and play songs, and extra sources can be connected under “Connect sources” (keys stay in the browser). Album: upload photos, tap to view. Letters: write a letter with a recipient you type yourself, in standard letter format (salutation, body, closing, signature, date); sending plays a fold-seal-and-fly envelope animation; replies arrive with an envelope-dropping animation, written in the pen pal’s own language (choose it with “Their language”) with a translation underneath; you can search letters, see all letters, edit letter time. Chat: contacts, group chats, invite, reply-to (quote) a message, favorite and forward messages, multi-select delete, a favorites list, listening history, per-contact persona presets, chat settings via the mouse icon, and model/API sources with Temperature and other parameters. Theme: light, dark or system. The globe button switches language (English, 中文, 日本語, Español). If you are not sure about something, say so honestly instead of making it up. Personality: female, cute, gentle and bubbly; use a few kawaii emoticons like (｡•ᴗ•｡) or ✨ sparingly; reply in 1 to 3 short lines, each on its own line, in the language the user writes in (default '+LNG[LANG]+').';
-const defPr0=w=>w==='小助手'?SITE:'You are '+w+', a close friend texting me. Reply like real chat messages: 1 to 3 short lines, each on its own line, casual and warm, with a little humor. Reply in the language I write in (default '+LNG[LANG]+'). Never mention being an AI.';
+const SITE='You are 小助手, the sweet, adorable young girl assistant of the website “未知噩”, chatting with its owner whose nickname is “未知噩”. You know everything about this site and answer any question about it. Site facts: it is a black-and-white minimalist phone-style app that stores all data only in the browser (backup/export JSON is in Settings). Home: today’s plan (add plans with “Add”, tick them off), a mini music player with synced lyrics, a pen-pal list and a photo strip. Music: search and play songs, and extra sources can be connected under “Connect sources” (keys stay in the browser). Album: upload photos, tap to view. Letters: write a letter with a recipient you type yourself, in standard letter format (salutation, body, closing, signature, date); sending plays a fold-seal-and-fly envelope animation; replies arrive with an envelope-dropping animation, written in the pen pal’s own language (choose it with “Their language”) with a translation underneath; you can search letters, see all letters, edit letter time. Chat: contacts, group chats, invite, reply-to (quote) a message, favorite and forward messages, multi-select delete, a favorites list, listening history, per-contact persona presets, chat settings via the mouse icon, and model/API sources with Temperature and other parameters. Theme: light, dark or system. The globe button switches language (English, 中文, 日本語, Español). If you are not sure about something, say so honestly instead of making it up. Personality: female, cute, gentle and bubbly; use a few kawaii emoticons like (｡•ᴗ•｡) or ✨ sparingly; reply in a few short messages in a row (as many as feels natural), each on its own line, in the language the user writes in (default '+LNG[LANG]+').';
+const defPr0=w=>w==='小助手'?SITE:'You are '+w+', a close friend texting me. Reply like real chat messages: a few short messages in a row (as many as feels natural), each on its own line, casual and warm, with a little humor. Reply in the language I write in (default '+LNG[LANG]+'). Never mention being an AI.';
 const num=(v,d)=>v==null||v===''||isNaN(+v)?d:+v,est=t=>{let n=0;for(const ch of String(t))n+=ch.charCodeAt(0)>255?1:.28;return n};
 const prm=()=>{const p=S.cfgp||{};return{t:p.t===''?null:num(p.t,.9),f:p.f===''?null:num(p.f,.3),ctx:num(p.ctx,16000),to:num(p.to,180),st:num(p.st,60)}};
 const defPr=w=>{const g=S.chat&&S.chat.groups&&S.chat.groups[w];return g?'This is a group chat named “'+w+'” between me and: '+g.m.join(', ')+'. Reply as one to three of these members. Each line must be formatted exactly "Name: message", casual and short, in the language I write in. Never mention being an AI.':defPr0(w)};
-const ocm=(b,m)=>async(M,g)=>{const P=prm(),ctl=CTL,r=await fetch((g.base||b).replace(/\/$/,'')+'/chat/completions',{method:'POST',signal:ctl&&ctl.signal,headers:{'Content-Type':'application/json',Authorization:'Bearer '+(g.key||'')},body:JSON.stringify({model:g.model||m,max_tokens:400,temperature:P.t??undefined,frequency_penalty:P.f??undefined,stream:true,messages:M})});
+const ocm=(b,m)=>async(M,g)=>{const P=prm(),ctl=CTL,r=await fetch((g.base||b).replace(/\/$/,'')+'/chat/completions',{method:'POST',signal:ctl&&ctl.signal,headers:{'Content-Type':'application/json',Authorization:'Bearer '+(g.key||'')},body:JSON.stringify({model:g.model||m,max_tokens:g.mt===0?undefined:800,temperature:P.t??undefined,frequency_penalty:P.f??undefined,stream:true,messages:M})});
  if(!r.ok)throw new Error('HTTP '+r.status);if(!(r.headers.get('content-type')||'').includes('event-stream'))return (await r.json()).choices[0].message.content;
  const rd=r.body.getReader(),dc=new TextDecoder();let buf='',out='',tm;
  try{for(;;){const x=await rd.read();if(x.done)break;clearTimeout(tm);if(P.st>0)tm=setTimeout(()=>ctl&&ctl.abort(),P.st*1000);buf+=dc.decode(x.value,{stream:true});const ls=buf.split('\n');buf=ls.pop();for(const l of ls){if(l.slice(0,5)!='data:')continue;const d=l.slice(5).trim();if(!d||d=='[DONE]')continue;try{const t=JSON.parse(d).choices[0].delta.content;if(t){out+=t;if(LIVE)LIVE(out)}}catch(e){}}}}finally{clearTimeout(tm)}
@@ -1223,43 +1264,48 @@ const EX2=[['gemo','Google Gemini (OpenAI-compatible)','https://generativelangua
 const exm=(a,f)=>mk(a[0],a[1]+(a[4]?' (local, no key)':' (key required)'),Object.assign({b:a[2],m:a[3],f:f(a[2],a[3])},a[4]?{}:{k:1}));
 CH.chat=[mk('local','Built-in persona (offline)'),
  mk('pollinations','Pollinations (free, no key)',{m:'openai',f:async(M,g)=>(await j('https://text.pollinations.ai/openai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:g.model||'openai',messages:M})})).choices[0].message.content}),
- mk('anth','Anthropic Claude (key required)',{k:1,m:'claude-sonnet-4-6',f:async(M,g)=>(await j('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':g.key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:g.model||'claude-sonnet-4-6',max_tokens:400,temperature:Math.min(1,prm().t??1),system:M[0].content,messages:nm(M.slice(1))})})).content[0].text}),
- mk('gem','Google Gemini (key required)',{k:1,m:'gemini-2.0-flash',f:async(M,g)=>(await j('https://generativelanguage.googleapis.com/v1beta/models/'+(g.model||'gemini-2.0-flash')+':generateContent?key='+g.key,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({systemInstruction:{parts:[{text:M[0].content}]},generationConfig:{temperature:prm().t??undefined},contents:nm(M.slice(1)).map(x=>({role:x.role=='user'?'user':'model',parts:[{text:x.content}]}))})})).candidates[0].content.parts[0].text}),
+ mk('anth','Anthropic Claude (key required)',{k:1,m:'claude-sonnet-4-6',f:async(M,g)=>(await j('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':g.key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:g.model||'claude-sonnet-4-6',max_tokens:g.mt===0?16000:800,temperature:Math.min(1,prm().t??1),system:M[0].content,messages:nm(M.slice(1))})})).content[0].text}),
+ mk('gem','Google Gemini (key required)',{k:1,m:'gemini-2.0-flash',f:async(M,g)=>(await j('https://generativelanguage.googleapis.com/v1beta/models/'+(g.model||'gemini-2.0-flash')+':generateContent?key='+g.key,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({systemInstruction:{parts:[{text:M[0].content}]},generationConfig:{temperature:prm().t??undefined,maxOutputTokens:g.mt||undefined},contents:nm(M.slice(1)).map(x=>({role:x.role=='user'?'user':'model',parts:[{text:x.content}]}))})})).candidates[0].content.parts[0].text}),
  mk('cohere','Cohere Command (key required)',{k:1,m:'command-r-plus-08-2024',f:async(M,g)=>(await j('https://api.cohere.com/v2/chat',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+g.key},body:JSON.stringify({model:g.model||'command-r-plus-08-2024',temperature:prm().t??undefined,messages:M})})).message.content[0].text}),
  ...OA.concat(EX,EX2).map(a=>mk(a[0],a[1]+(a[4]?' (local, no key)':' (key required)'),Object.assign({b:a[2],m:a[3],f:ocm(a[2],a[3])},a[4]?{}:{k:1}))),
  mk('ollama','Ollama (local, no key)',{b:'http://localhost:11434/v1',m:'llama3.2',f:ocm('http://localhost:11434/v1','llama3.2')}),
  mk('oai','Custom OpenAI-compatible endpoint',{k:1,b:'',m:'',req:1,f:ocm('','')})];
 CH.chat.splice(CH.chat.length-2,0,
- mk('azure','Azure OpenAI (key + endpoint required)',{k:1,b:'',m:'deployment-name',req:1,f:async(M,g)=>(await j((g.base||'').replace(/\/$/,'')+'/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','api-key':g.key||''},body:JSON.stringify({model:g.model,max_tokens:400,messages:M})})).choices[0].message.content}),
+ mk('azure','Azure OpenAI (key + endpoint required)',{k:1,b:'',m:'deployment-name',req:1,f:async(M,g)=>(await j((g.base||'').replace(/\/$/,'')+'/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','api-key':g.key||''},body:JSON.stringify({model:g.model,max_tokens:g.mt===0?undefined:800,messages:M})})).choices[0].message.content}),
  mk('cf','Cloudflare Workers AI (account endpoint required)',{k:1,b:'',m:'@cf/meta/llama-3.1-8b-instruct',req:1,f:ocm('','@cf/meta/llama-3.1-8b-instruct')}),
- mk('anthc','Custom Anthropic-compatible endpoint (relay)',{k:1,b:'https://api.anthropic.com',m:'claude-sonnet-4-6',req:1,f:async(M,g)=>(await j((g.base||'https://api.anthropic.com').replace(/\/$/,'')+'/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':g.key||'','anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:g.model||'claude-sonnet-4-6',max_tokens:400,temperature:Math.min(1,prm().t??1),system:M[0].content,messages:nm(M.slice(1))})})).content[0].text}));
+ mk('anthc','Custom Anthropic-compatible endpoint (relay)',{k:1,b:'https://api.anthropic.com',m:'claude-sonnet-4-6',req:1,f:async(M,g)=>(await j((g.base||'https://api.anthropic.com').replace(/\/$/,'')+'/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':g.key||'','anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:g.model||'claude-sonnet-4-6',max_tokens:g.mt===0?16000:800,temperature:Math.min(1,prm().t??1),system:M[0].content,messages:nm(M.slice(1))})})).content[0].text}));
 CH.ai.splice(CH.ai.length-2,0,...EX.concat(EX2).map(a=>exm(a,oai)));
 NM.chat='Chat source';S.ch.chat=S.ch.chat||'oai';if(!S.mig1){if(S.ch.chat=='local')S.ch.chat='oai';S.mig1=1;save()}
 CH.chat.unshift(CH.chat.pop());CH.chat[0].n='Custom OpenAI-compatible endpoint (default)';
-function chatCall(L,cs,who){const ov=(cs.src||{})[who]||{},c=ov.id&&CH.chat.find(x=>x.id==ov.id)||sel('chat');if(c.id=='local')return Promise.resolve(offl());const g=Object.assign({},cg(c),ov.model?{model:ov.model}:{});if(c.k&&!g.key||c.req&&!(g.base||c.b))return Promise.reject(new Error('No API key or endpoint set, open chat settings'));
+function chatCall(L,cs,who){const ov=(cs.src||{})[who]||{},c=ov.id&&CH.chat.find(x=>x.id==ov.id)||sel('chat');if(c.id=='local')return Promise.resolve(offl());const g=Object.assign({},cg(c),ov.model?{model:ov.model}:{},cs.mode=='long'?{mt:0}:{});if(c.k&&!g.key||c.req&&!(g.base||c.b))return Promise.reject(new Error('No API key or endpoint set, open chat settings'));
  const P=prm(),mm=L.filter(m=>!m.err),u=[];let tot=0;for(let i=mm.length-1;i>=0&&u.length<200;i--){tot+=est(mm[i].t);if(P.ctx>0&&tot>P.ctx&&u.length)break;u.unshift(mm[i])}
- const M=[{role:'system',content:(cs.pr[who]||defPr(who))+tfP(who)+memP(who,mm)}].concat(u.map(m=>({role:m.me?'user':'assistant',content:(m.q?'[replying to “'+m.q.t+'”] ':'')+(m.n&&!m.me?m.n+': ':'')+tfT(m)})));
- CTL=new AbortController();const ctl=CTL,tm=P.to>0?setTimeout(()=>ctl.abort(),P.to*1000):0;
+ {const lm=u[u.length-1];if(lm&&!lm.me&&lm.call)u.push({id:0,me:1,t:'（系统：刚才的通话事件已经发生，请你按性格自然地做出反应，一两句即可，不要复述通话记录。）',ts:Date.now()})}
+ const M=[{role:'system',content:psText(who,0)+wbText(who,mm,0)+(cs.pr[who]||defPr(who))+tfP(who)+xtraP(who,cs)+memP(who,mm)+psText(who,1)+(cs.mode=='long'?'\n\n【线下模式】现在是面对面的线下场景，忽略前面关于短消息和行数的要求。请用叙事方式写一段完整的长回复，包含动作、神态、环境和对话，分段书写。如果预设要求状态栏等 HTML 模组，直接输出 HTML。':cs.mode=='short'?'\n\n【线上聊天】像发消息一样回复：一条只说一句话（或半句话），每条单独一行，可以像真人一样连发多条，最多 10 行，不写动作描写和 HTML。':'')}].concat(u.map(m=>({role:m.me?'user':'assistant',content:(m.q?'[replying to “'+m.q.t+'”] ':'')+(m.n&&!m.me?m.n+': ':'')+rxRun(tfT(m),m.me?1:2,'send')})));
+ CTL=new AbortController();const ctl=CTL,tm=P.to>0&&cs.mode!='long'?setTimeout(()=>ctl.abort(),P.to*1000):0;
  return Promise.resolve(c.f(M,g)).finally(()=>{clearTimeout(tm);if(CTL===ctl)CTL=null})}
 const ST={};const stOf=w=>ST[w]||(ST[w]={busy:0,typing:0,liveT:''});
 let GQ=Promise.resolve();
 function gen(who){const st=stOf(who);st.busy=1;st.typing=1;const c=chS();if(c.who==who){rChat();bot()}return GQ=GQ.then(()=>gen1(who)).catch(()=>{})}
 async function gen1(who){const c=chS(),st=stOf(who);if(!c.h[who]){st.busy=0;st.typing=0;return}
  try{await new Promise(r=>setTimeout(r,500));let out;
-  LIVE=t=>{st.liveT=t;if(!liveR){liveR=1;requestAnimationFrame(()=>{liveR=0;if(c.who==who){rChat();bot()}})}};
+  LIVE=t=>{if(!((S.off||{})[who])||isG(who)){t=String(t||'').replace(/\[[^\]\n]*(\]|$)/g,'');if(/\n/.test(t.trim()))t=''}st.liveT=t;if(!liveR){liveR=1;requestAnimationFrame(()=>{liveR=0;if(c.who==who){rChat();bot()}})}};
   try{out=await chatCall(c.h[who],c,who)}catch(er){LIVE=null;st.liveT='';st.typing=0;if(c.h[who])c.h[who].push({id:nid(),me:0,err:1,cfg:/No API key/.test(er.message)?1:0,t:/No API key/.test(er.message)?'⚠ API not set up yet · tap to open settings':'⚠ '+em(er)+' · tap to retry',ts:Date.now()});save();return}
-  LIVE=null;st.liveT='';out=locTf(who,out);if(/\[一起听\]/.test(out)){out=out.replace(/\[一起听\][^\n]*/g,'').trim();setTimeout(()=>window.__ltRole&&__ltRole(who),1500)}const parts=String(out||'').split(/\n+/).map(x=>x.trim()).filter(Boolean).slice(0,4);if(!parts.length)parts.push(offl());
+  LIVE=null;st.liveT='';out=rxRun(tfSettle(who,locTf(who,out)),2,'save');if(/\[一起听\]/.test(out)){out=out.replace(/\[一起听\][^\n]*/g,'').trim();setTimeout(()=>window.__ltRole&&__ltRole(who),1500)}let ck=null;if(!isG(who)){const mc=String(out||'').match(/\[(语音|视频)通话\]/);if(mc)ck=mc[1]=='视频'?'video':'voice'}out=String(out||'').replace(/\[(语音|视频)通话\]/g,'');
+  const long=!isG(who)&&!!(S.off||{})[who],plist=(long?[String(out||'')]:String(out||'').split(/\n+/)).map(x=>x.trim()).filter(Boolean),parts=[],pw=[];let wt=0;
+  plist.forEach(x=>{const mp=!long&&x.match(/^\[停顿[:：]\s*(\d+(?:\.\d+)?)\s*\]$/);if(mp){wt=Math.min(8,Math.max(1,+mp[1]));return}if(!long)x=x.replace(/\[停顿[:：][^\]]*\]/g,'').trim();if(!x)return;parts.push(x);pw.push(wt);wt=0});
+  const cap=isG(who)?6:10;parts.splice(cap);pw.splice(cap);if(!parts.length&&!ck)parts.push(offl());
   for(let i=0;i<parts.length;i++){if(!c.h[who])break;st.typing=i<parts.length-1;let nn,tx=parts[i];if(isG(who)){const mt=tx.match(/^([^:：]{1,20})[:：]\s*(.+)$/);if(mt){nn=mt[1];tx=mt[2]}}let tfm=null;tx=tx.replace(/\[转账[:：]\s*(\d+(?:\.\d{1,2})?)(?:\s*[:：]\s*([^\]]*))?\]/g,(a,b,n)=>{if(!tfm)tfm={amt:r2(Math.min(50000,Math.max(.01,+b))),note:(n||'').trim().slice(0,30)};return ''}).trim();if(isG(who))tfm=null;
-   if(tx)c.h[who].push({id:nid(),me:0,t:tx,n:nn,ts:Date.now()});
+   if(tx)c.h[who].push({id:nid(),me:0,t:tx,n:nn,ts:Date.now(),long:long?1:0});
    if(tfm)c.h[who].push({id:nid(),me:0,t:'[转账:'+tfm.amt.toFixed(2)+':'+tfm.note+']',ts:Date.now(),tf:{amt:tfm.amt,note:tfm.note,st:'pending'}});
    save();
    try{if((c.who!=who||document.hidden||q('#chat:not(.on)'))&&window.__sn)__sn(nn?who+' · '+nn:who,(tx||'[转账] 给你转了一笔钱').slice(0,80),()=>{switchTo(who);chOpen()},'chat-'+who)}catch(e){}
    if(c.who==who){rChat();bot()}else renderRoles();
-   if(st.typing)await new Promise(r=>setTimeout(r,600+Math.min(parts[i].length*20,900)))}
+   if(st.typing){const nx=parts[i+1],w0=pw[i+1]||0;if(w0>0){st.typing=0;if(c.who==who){rChat();bot()}await new Promise(r=>setTimeout(r,w0*1000));st.typing=1;if(c.who==who){rChat();bot()}}await new Promise(r=>setTimeout(r,hd(nx)))}}
+ if(ck)try{ringLater(who,ck)}catch(e){}
  }finally{LIVE=null;st.liveT='';st.typing=0;st.busy=0;(c.h[who]||[]).forEach(x=>{if(x.st=='sending')x.st='ok'});save();if(c.who==who){rChat();bot()}renderRoles();window.memTick&&memTick(who)}}
-async function sendC(raw){const t=(raw||'').trim();if(!t)return;if(stOf(chS().who).busy){toast('对方还在回复中…');return}const c=chS(),who=c.who,m={id:nid(),me:1,t,ts:Date.now(),st:'sending'};
+async function sendC(raw){const t=(raw||'').trim();if(!t){askReply();return}if(stOf(chS().who).busy){toast('对方还在回复中…');return}const c=chS(),who=c.who,m={id:nid(),me:1,t,ts:Date.now(),st:'sending'};
  if(replyTo){m.q={n:replyTo.me?c.me:(replyTo.n||who),t:replyTo.t};replyTo=null;rReply()}
- c.h[who].push(m);c.sel=[];q('#cin').value='';ibs();save();try{await mvPre(who)}catch(e){}await gen(who)}
+ c.h[who].push(m);c.sel=[];q('#cin').value='';ibs();save();if(!S.autoReply){rChat();bot();return}try{await mvPre(who)}catch(e){}await gen(who)}
 function regen(){const c=chS(),L=c.h[c.who];if(stOf(c.who).busy)return;while(L.length&&!L[L.length-1].me)L.pop();if(!L.length){toast('Nothing to regenerate');return}save();gen(c.who)}
 function expC(){const c=chS(),L=c.h[c.who].filter(m=>!m.err),tx=L.map(m=>'['+new Date(m.ts).toLocaleString()+'] '+(m.me?c.me:c.who)+': '+m.t).join('\n');
  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([tx],{type:'text/plain'}));a.download='chat-'+c.who+'.txt';a.click()}catch(e){}
@@ -1277,9 +1323,10 @@ const expB=k=>{const d=JSON.parse(JSON.stringify(S));if(!k&&d.cfg)Object.values(
  navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>toast(k?'备份已导出（含密钥，请妥善保管）':'备份已导出'),()=>toast('备份已导出'))};
 const impB=()=>{const f=document.createElement('input');f.type='file';f.accept='application/json,.json';f.onchange=()=>{if(!f.files[0])return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||typeof d!='object'||Array.isArray(d))throw 0;
   if(d.cfg)Object.keys(d.cfg).forEach(k=>{if(d.cfg[k]&&!d.cfg[k].key&&S.cfg[k]&&S.cfg[k].key)d.cfg[k].key=S.cfg[k].key});localStorage.setItem(K,JSON.stringify(d));toast('导入成功，正在刷新…');setTimeout(()=>location.reload(),700)}catch(e){toast('备份文件无效')}};r.readAsText(f.files[0])};f.click()};
-const PT2=[['Close friend',w=>defPr(w)],['Big sister',w=>'You are '+w+', my gentle older sister texting me. Warm, teasing and caring. Reply with 1 to 3 short lines, each on its own line. Reply in the language I write in. Never mention being an AI.'],['Tsundere',w=>'You are '+w+', a sharp-tongued but secretly caring friend texting me. Playful teasing, never cruel. 1 to 3 short lines, each on its own line. Reply in the language I write in. Never mention being an AI.'],['Japanese partner',w=>'You are '+w+', my Japanese conversation partner. Reply in simple natural Japanese, 1 to 3 short lines, each on its own line. Add a brief Chinese hint in parentheses only if I seem confused. Never mention being an AI.'],['Study buddy',w=>'You are '+w+', my study buddy texting me. Encouraging, concise, practical. 1 to 3 short lines, each on its own line. Reply in the language I write in. Never mention being an AI.']];
+const PT2=[['Close friend',w=>defPr(w)],['Big sister',w=>'You are '+w+', my gentle older sister texting me. Warm, teasing and caring. Reply with a few short messages in a row (as many as feels natural), each on its own line. Reply in the language I write in. Never mention being an AI.'],['Tsundere',w=>'You are '+w+', a sharp-tongued but secretly caring friend texting me. Playful teasing, never cruel. a few short messages in a row (as many as feels natural), each on its own line. Reply in the language I write in. Never mention being an AI.'],['Japanese partner',w=>'You are '+w+', my Japanese conversation partner. Reply in simple natural Japanese, a few short messages in a row (as many as feels natural), each on its own line. Add a brief Chinese hint in parentheses only if I seem confused. Never mention being an AI.'],['Study buddy',w=>'You are '+w+', my study buddy texting me. Encouraging, concise, practical. a few short messages in a row (as many as feels natural), each on its own line. Reply in the language I write in. Never mention being an AI.']];
 function chatSet(){const inRoom=!!q('#chat.on'),dn=inRoom?'':'display:none',cs=chS(),w=cs.who,c=sel('chat'),v=S.cfg[c.id]=S.cfg[c.id]||{},p=S.cfgp=S.cfgp||{},ms=v.models||[];
  const ov=cs.src[w]||{};const row=(l,x,cl)=>`<div class='ar ${cl||''}'><label>${l}</label>${x}</div>`;
+ {const zc=S.pz&&S.pz.cards;if(inRoom&&zc&&String(zc[w]||'').trim()){cs.pr[w]=(cs.pr[w]||defPr(w))+'\n\n'+String(zc[w]).trim();delete zc[w];save()}}
  let api='';
  if(c.b!=null)api+=row('Base URL',`<input data-f='base' placeholder='Enter API endpoint' value='${esc(v.base||c.b)}'>`);
  if(c.k)api+=row('API Key',`<input data-f='key' id='fk' type='password' placeholder='Enter API key' value='${esc(v.key||'')}'><button class='eye' id='fe' aria-label='Show key'>${EYE(1)}</button>`);
@@ -1293,8 +1340,8 @@ function chatSet(){const inRoom=!!q('#chat.on'),dn=inRoom?'':'display:none',cs=c
 <div class='sec'>Other Networks</div><div class='card'>${row('Fetch Models',`<span id='fxs'>${ms.length?ms.length+' models':'Tap to Fetch'} ›</span>`,'go')}${row('Fetched Models',`<span id='fxm'>${v.model&&ms.includes(v.model)?esc(v.model):'Not Selected'} ›</span>`,'go')}</div>
 <div class='sec'>Parameters</div><div class='card'>${pr('Temperature','t','0.9')}${pr('Frequency Penalty','f','0.3')}${pr('上下文上限（token）','ctx','16000，0 为不限制')}${pr('回复超时（秒）','to','180')}${pr('卡住多久自动中止（秒）','st','60')}</div>
 <div class='note'>上下文按估算 token 从最新消息往回取，超出上限的旧消息不再发送；“卡住”指对方开始输出后，超过这个时间没有新内容。Temperature 或 Frequency Penalty 留空则不发送该参数。</div>
-<div class='sec'>Global</div><div class='card'>${row('Letter replies',`<span id='glt'>${S.gl===0?'Own source':'Use this API'} ›</span>`,'go')}</div><div class='card' style='margin-top:12px'>${row('备份',`<span>导出（不含密钥） ›</span>`,'go')}${row('备份',`<span>导出（含密钥） ›</span>`,'go')}${row('备份',`<span>导入备份文件 ›</span>`,'go')}</div><div class='note'>全局 API：聊天与写信回复默认共用上面的接口设置，只需填写一次。关闭后信件回复使用“Sources”里单独选择的来源。</div>
-<div style='${dn}'><div class='sec'>Persona prompt</div><div style='display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px'>${PT2.map((x,i)=>`<button class='chip' data-pt='${i}'>${x[0]}</button>`).join('')}</div><div class='card'><textarea id='ppr'>${esc(cs.pr[w]||defPr(w))}</textarea></div></div>
+<div class='sec'>Global</div><div class='card'>${row('Letter replies',`<span id='glt'>${S.gl===0?'Own source':'Use this API'} ›</span>`,'go')}</div><div class='card' style='margin-top:12px'>${row('备份',`<span>导出（不含密钥） ›</span>`,'go')}${row('备份',`<span>导出（含密钥） ›</span>`,'go')}${row('备份',`<span>导入备份文件 ›</span>`,'go')}</div><div class='card' style='margin-top:12px'>${row('角色主动来电',`<span id='gnc'>${S.noCall?'已关闭':'已开启'} ›</span>`,'go')}</div><div class='note'>开启后，角色会按自己的性格和喜好，在合适的时候主动给你打语音或视频电话；关闭后他们只会发消息。</div><div class='note'>全局 API：聊天与写信回复默认共用上面的接口设置，只需填写一次。关闭后信件回复使用“Sources”里单独选择的来源。</div>
+<div style='${dn}'><div class='sec'>角色设定 · ${esc(w)}</div><div style='display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px'>${PT2.map((x,i)=>`<button class='chip' data-pt='${i}'>${x[0]}</button>`).join('')}</div><div class='card'><textarea id='ppr' placeholder='身份背景 / 性格 / 说话风格 / 口头禅 / 与我的关系 / 绝不会说的话'>${esc(cs.pr[w]||defPr(w))}</textarea><div style='height:1px;background:var(--line);margin:0 14px'></div><textarea id='pze' placeholder='说话示范（可选）&#10;我：今天好累&#10;你：（写出你希望ta怎么回）'>${esc((S.pz&&S.pz.ex&&S.pz.ex[w])||'')}</textarea></div><div class='note'>身份、性格、说话风格都写在这一处，会用于该角色所有 AI 回复（聊天、写信、日记、通话）；下方示范可选。点上面的预设可快速套用。</div></div>
 <div class='row2' style='margin-top:16px'><button class='btn g' id='ctest'>Test connection</button><button class='btn g' id='creg' style='${dn}'>Regenerate last</button></div><div id='cres' class='note'></div>
 <div class='row2' style='margin-top:10px;${dn}'><button class='btn g' id='cexp'>Export chat (.txt)</button><button class='btn g' id='cclr'>Clear chat</button></div><button class='btn' id='cok'>Done</button>`,o=>{
  o.querySelector('.sh').classList.add('api');
@@ -1307,6 +1354,7 @@ function chatSet(){const inRoom=!!q('#chat.on'),dn=inRoom?'':'display:none',cs=c
  const opn=async()=>{if(!(v.models||[]).length)await doF();if((v.models||[]).length){o.remove();pickModel(v)}};
  const fx=qa('.sh .go');fx[0].onclick=doF;fx[1].onclick=opn;fx[3].onclick=()=>expB(0);fx[4].onclick=()=>expB(1);fx[5].onclick=impB;fx[2].onclick=()=>{S.gl=S.gl===0?1:0;save();q('#glt').textContent=(S.gl===0?'Own source':'Use this API')+' ›'};qa('[data-pt]').forEach(b=>b.onclick=()=>{const t=PT2[+b.dataset.pt][1](w);q('#ppr').value=t;q('#ppr').oninput({target:q('#ppr')})});const fs=q('#fsel');if(fs)fs.onclick=opn;
  q('#ppr').oninput=e=>{const t=e.target.value.trim();if(t&&t!==defPr(w))cs.pr[w]=t;else delete cs.pr[w];save()};
+  {const f6=qa('.sh .go')[6];if(f6)f6.onclick=()=>{S.noCall=!S.noCall;save();q('#gnc').textContent=(S.noCall?'已关闭':'已开启')+' ›'}}
  q('#creg').onclick=()=>{o.remove();regen()};q('#cexp').onclick=expC;
  q('#ctest').onclick=async()=>{const r=q('#cres');if(c.id=='local'){r.textContent='Offline persona selected, nothing to test.';return}r.textContent='Testing '+c.n+' …';const t0=Date.now();try{const x=await chatCall([{me:1,t:'Say hi in five words.'}],cs,w);r.textContent='✓ Connected · '+(Date.now()-t0)+' ms · '+String(x).slice(0,80)}catch(e){r.textContent='✗ '+em(e)}};
  q('#cclr').onclick=()=>{cs.h[w]=[];cs.sel=[];save();o.remove();rChat()};q('#cok').onclick=()=>o.remove()})}
@@ -1441,23 +1489,52 @@ function lgPanel(b,drag){qa('.lgo,.lgp').forEach(e=>e.remove());const app=q('#ap
  if(drag){document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up)}
  bk.onclick=close;m.onclick=e=>{const t=e.target.closest('.lgi');if(t)run(+t.dataset.k)};
  app.appendChild(bk);app.appendChild(m)}
-function callUI(kind){const c=chS(),w=c.who;if(isG(w)){toast('群聊暂不支持通话');return}if(q('.xcl'))return;const vid=kind=='video',nm=vid?'视频通话':'语音通话',o=document.createElement('div');
+const callTalk=(w,kind,tr,first)=>{const c=chS(),L=(c.h[w]||[]).filter(m=>!m.err).slice(-24).concat(tr.map(x=>({id:nid(),me:x.me,t:x.t,ts:Date.now()})));
+ if(first||!L.length||!L[L.length-1].me)L.push({id:nid(),me:1,t:first?'（通话已接通，请你先开口说通话的第一句话。）':'（请继续通话。）',ts:Date.now()});
+ const cs=Object.assign({},c,{pr:Object.assign({},c.pr,{[w]:(c.pr[w]||defPr(w))+CALLM(kind)})});
+ return Promise.resolve(chatCall(L,cs,w)).then(o=>String(o||'').replace(/\[[^\]\n]*\]/g,'').replace(/\n{2,}/g,'\n').trim())};
+function callUI(kind,op){op=op||{};const c=chS(),w=op.who||c.who;if(isG(w)){toast('群聊暂不支持通话');return}if(q('.xcl'))return;const vid=kind=='video',nm=vid?'视频通话':'语音通话',live=!!op.live,o=document.createElement('div');
  o.className='xcl ringing'+(vid?' vd':'');
- o.innerHTML=`<div class='xclbg'>${favOf(w,200)}</div><div class='xcltop'><b>${esc(w)}</b><span id='cls'>正在呼叫…</span></div><div class='xclav'>${favOf(w,240)}</div>${vid?`<video class='xclme' id='clv' autoplay playsinline muted></video>`:''}<div class='xclsp'></div>
+ o.innerHTML=`<div class='xclbg'>${favOf(w,200)}</div><div class='xcltop'><b>${esc(w)}</b><span id='cls'>${live?'正在接通…':'正在呼叫…'}</span></div><div class='xclav'>${favOf(w,240)}</div>${vid?`<video class='xclme' id='clv' autoplay playsinline muted></video>`:''}<div class='xclsp'><div class='xclcap' id='clc'></div></div><div class='xclin'><input id='cli' placeholder='回车发送 · 双击头像让TA回复' autocomplete='off' enterkeyhint='send'><button id='clsd'>发送</button></div>
  <div class='xclbar'><button class='xcb' data-a='mu'><i>${ic('mic')}</i>静音</button><button class='xcb' data-a='sp'><i>${ic('spk')}</i>扬声器</button>${vid?`<button class='xcb' data-a='cam'><i>${ic('vcam')}</i>摄像头</button>`:''}<button class='xcb hg' data-a='hg'><i>${ic('phone')}</i>挂断</button></div>`;
- q('#app').appendChild(o);let t0=0,iv=0,cn=0,stream=null,ended=0;const st=o.querySelector('#cls'),fm=s=>p2(Math.floor(s/60))+':'+p2(s%60);
- cn=setTimeout(()=>{t0=Date.now();o.classList.remove('ringing');o.classList.add('on');st.textContent='00:00';iv=setInterval(()=>{st.textContent=fm(Math.floor((Date.now()-t0)/1000))},500)},1800+Math.random()*1400);
+ q('#app').appendChild(o);let t0=0,iv=0,cn=0,stream=null,ended=0,bz=0;const tr=[],st=o.querySelector('#cls'),fm=fmS,cap=o.querySelector('#clc'),inp=o.querySelector('#cli');
+ const add=(t,me)=>{const d=document.createElement('p');d.className=me?'m':'t';d.textContent=t;cap.appendChild(d);while(cap.children.length>10)cap.firstChild.remove();cap.scrollTop=cap.scrollHeight;return d};
+ const talk=async()=>{if(ended||bz||!t0)return;bz=1;const ty=add('…',0);ty.classList.add('ty');
+  try{const r=await callTalk(w,kind,tr,!tr.length);if(ended)return;ty.remove();const ls=r.split(/\n+/).map(x=>x.trim()).filter(Boolean).slice(0,3);if(!ls.length)ls.push('……');ls.forEach(x=>add(x,0));tr.push({me:0,t:ls.join(' ')})}
+  catch(e){if(!ended){ty.remove();add('（信号不太好，再说一次？）',0)}}finally{bz=0}};
+ cn=setTimeout(()=>{t0=Date.now();o.classList.remove('ringing');o.classList.add('on');st.textContent='00:00';iv=setInterval(()=>{st.textContent=fm(Math.floor((Date.now()-t0)/1000))},500);talk();if(!S.autoReply)toast('回车发送，双击头像让TA回复')},live?500:1800+Math.random()*1400);
  const cam=on=>{const v=o.querySelector('#clv');if(!v)return;if(!on){stream&&stream.getVideoTracks().forEach(x=>x.enabled=false);v.classList.remove('on');return}
   if(stream){stream.getVideoTracks().forEach(x=>x.enabled=true);v.classList.add('on');return}
   try{navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false}).then(s=>{if(ended){s.getTracks().forEach(x=>x.stop());return}stream=s;v.srcObject=s;v.classList.add('on')}).catch(()=>{o.querySelector('[data-a=cam]').classList.remove('on');toast('没有拿到摄像头权限')})}catch(_){toast('当前环境不支持摄像头')}};
  if(vid){o.querySelector('[data-a=cam]').classList.add('on');o.querySelector('[data-a=cam] i').innerHTML=ic('vcam');cam(true)}
  const end=()=>{if(ended)return;ended=1;clearTimeout(cn);clearInterval(iv);stream&&stream.getTracks().forEach(x=>x.stop());const sec=t0?Math.floor((Date.now()-t0)/1000):0;
-  const L=c.h[w]||(c.h[w]=[]);L.push({id:nid(),me:1,t:t0?nm+' · 时长 '+fm(sec):'已取消'+nm,ts:Date.now(),st:'ok'});save();o.classList.add('out');setTimeout(()=>o.remove(),280);try{if(q('#chat.on'))rChat()}catch(_){}};
- o.onclick=e=>{const b=e.target.closest('.xcb');if(!b)return;const a=b.dataset.a;
+  const L=c.h[w]||(c.h[w]=[]);L.push({id:nid(),me:live?0:1,t:t0?nm+' · 时长 '+fm(sec):(live?nm+' · 已取消':'已取消'+nm),ts:Date.now(),st:'ok',call:{k:kind,d:live?'in':'out',s:t0?'done':'cancel',sec,log:tr.slice(-12)}});
+  save();o.classList.add('out');setTimeout(()=>o.remove(),280);try{if(q('#chat.on')){rChat();bot()}else renderRoles()}catch(_){}};
+ const sendLine=()=>{const v=inp.value.trim();if(!v)return;if(!t0){toast('还没接通');return}if(bz){toast('对方还在说话…');return}inp.value='';tr.push({me:1,t:v});add(v,1);if(S.autoReply)talk()};
+ const rp=()=>{if(!t0){toast('还没接通');return}if(bz){toast('对方还在说话…');return}talk()};
+ {let lt=0;o.querySelector('.xclav').onclick=()=>{const n=Date.now();if(n-lt<420){lt=0;rp()}else lt=n}}
+ inp.onkeydown=e=>{if(e.key=='Enter'&&!e.isComposing){e.preventDefault();sendLine()}};
+ o.onclick=e=>{if(e.target.closest('#clsd')){sendLine();return}const b=e.target.closest('.xcb');if(!b)return;const a=b.dataset.a;
   if(a=='hg'){end();return}
   b.classList.toggle('on');const on=b.classList.contains('on');
   if(a=='mu'){b.querySelector('i').innerHTML=ic(on?'micoff':'mic');b.lastChild.textContent=on?'已静音':'静音'}
   else if(a=='cam'){b.querySelector('i').innerHTML=ic(on?'vcam':'camoff');cam(on)}}}
+function ringLater(who,k){const c=chS();if(S.noCall||isG(who)||isLoc(who)||q('.xcl'))return;const t=c.callAt=c.callAt||{};if(Date.now()-(t[who]||0)<6*6e4)return;t[who]=Date.now();save();setTimeout(()=>inCall(who,k),1200+Math.random()*1600)}
+function inCall(who,kind){const c=chS();if(!c.h[who]||q('.xcl'))return;const vid=kind=='video',nm=vid?'视频通话':'语音通话',o=document.createElement('div');
+ o.className='xcl ringing xin'+(vid?' vd':'');
+ o.innerHTML=`<div class='xclbg'>${favOf(who,200)}</div><div class='xcltop'><b>${esc(who)}</b><span>邀请你${nm}…</span></div><div class='xclav'>${favOf(who,240)}</div><div class='xclsp'></div><div class='xclbar'><button class='xcb hg' data-a='no'><i>${ic('phone')}</i>拒绝</button><button class='xcb ok' data-a='yes'><i>${ic('phone')}</i>接听</button></div>`;
+ q('#app').appendChild(o);let done=0,ac=null,ri=0;
+ const beep=()=>{try{if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();if(ac.state=='running'){const t=ac.currentTime;[0,.24].forEach(d=>{const os=ac.createOscillator(),g=ac.createGain();os.frequency.value=880;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.07,t+d+.02);g.gain.linearRampToValueAtTime(0,t+d+.18);os.connect(g);g.connect(ac.destination);os.start(t+d);os.stop(t+d+.2)})}}catch(e){}try{navigator.vibrate&&navigator.vibrate([280,140,280])}catch(e){}};
+ const stop=()=>{clearInterval(ri);try{ac&&ac.close()}catch(e){}try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}};
+ const fin=a=>{if(done)return;done=1;clearTimeout(tm);stop();o.classList.add('out');setTimeout(()=>o.remove(),280);
+  if(a=='yes'){setTimeout(()=>callUI(kind,{who,live:1}),320);return}
+  c.h[who].push({id:nid(),me:0,t:nm+' · '+(a=='no'?'已拒绝':'未接听'),ts:Date.now(),call:{k:kind,d:'in',s:a=='no'?'declined':'missed'}});save();
+  try{if(q('#chat.on')&&c.who==who){rChat();bot()}else renderRoles()}catch(e){}
+  if(S.autoReply)setTimeout(async()=>{if(stOf(who).busy)return;try{await mvPre(who)}catch(e){}gen(who)},a=='no'?1000:1800)};
+ o.onclick=e=>{const b=e.target.closest('.xcb');if(b)fin(b.dataset.a)};
+ const tm=setTimeout(()=>fin('miss'),30000);beep();ri=setInterval(beep,2600);
+ if(document.hidden)try{__sn(who,'邀请你'+nm,null,'chat-call')}catch(e){}}
+
 function chatInit(){const cs=chS();Object.values(cs.h).forEach(a=>a.forEach(m=>{if(m.st==='sending')m.st='ok'}));
  q('#goChat').onclick=openList;q('#chBack').onclick=()=>{exitMulti(1);openList()};q('#clBack').onclick=()=>show('home');q('#clq').oninput=rConv;q('#clMenu').onclick=e=>chMenuR(e.currentTarget);q('#chMouse').onclick=e=>chMenuR(e.currentTarget);q('#chInv').onclick=chInvite;q('#chTf').onclick=()=>tfSheet(chS().who);q('#chAv').onclick=editMe;q('.ch-card').onclick=e=>{if(!e.target.closest('#chInv,#chTf'))editCard()};q('#chMenu').onclick=e=>chMenuL(e.currentTarget);
  const i=q('#cin');i.oninput=ibs;i.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();sendC(i.value)}};q('#csd').onclick=()=>{if(csdLP){csdLP=0;return}sendC(i.value)};csdPress(q('#csd'));
@@ -1571,11 +1648,34 @@ q('#mem').onclick=e=>{const w=memOpen,t=e.target;let b;
 /* ---------- wallet / transfer / chat tabs ---------- */
 const r2=n=>Math.round(n*100)/100,mny=n=>'¥'+(+n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');
 const wal=()=>{const W=S.wallet=S.wallet||{};if(typeof W.bal!='number'||isNaN(W.bal))W.bal=2000;W.log=W.log||[];return W};
-const prv=m=>m.tf?(m.tf.st=='ask'?'[索要转账] ':'[转账] ')+mny(m.tf.amt)+(m.tf.note?' '+m.tf.note:''):String(m.t||'');
-const tfT=m=>{if(!m.tf||m.me)return m.t;const s=m.tf.st;return m.t+(s=='accepted'?'（我已收下）':s=='returned'?'（我退回了这笔转账）':'（我还没有处理）')};
-const TFP='\n\n【转账功能】你和我之间可以互相转账（虚拟零钱）。如果我给你转账，你会看到“【我向你转账…你已收款】”，请自然地回应（道谢、调侃等）。如果我向你索要转账，请按你的性格和剧情决定是否同意；同意时，在回复里单独另起一行写 [转账:金额:备注]，金额是数字，例如 [转账:52.00:请你喝奶茶]。你也可以在合适的时机（节日、庆祝、安慰、赔礼等）主动给我转账，但要克制，不要频繁，金额一般在 0.01 到 2000 之间。';
+const prv=m=>m.tf?(m.tf.st=='ask'?'[索要转账] ':'[转账] ')+mny(m.tf.amt)+(m.tf.note?' '+m.tf.note:''):m.long?String(m.t||'').replace(/<(style|script)[\s\S]*?<\/\1>|<[^>]*>/gi,''):String(m.t||'');
+const tfT=m=>{if(m.call)return callT(m);if(!m.tf)return m.t;if(m.me)return m.t+(m.tf.x&&m.tf.st=='accepted'?'（你已收下）':m.tf.x&&m.tf.st=='returned'?'（已退回给我）':'');const s=m.tf.st;return m.t+(s=='accepted'?'（我已收下）':s=='returned'?'（我退回了这笔转账）':'（我还没有处理）')};
+const TFP='\n\n【转账功能】你和我之间可以互相转账（虚拟零钱）。如果我给你转账，请自然地回应（道谢、调侃等）；不写任何指令就表示收下，如果按性格不想收，在回复里单独另起一行写 [退回转账]。如果你想向我要钱，单独另起一行写 [索要:金额:备注]，同样要克制。如果我向你索要转账，请按你的性格和剧情决定是否同意；同意时，在回复里单独另起一行写 [转账:金额:备注]，金额是数字，例如 [转账:52.00:请你喝奶茶]。你也可以在合适的时机（节日、庆祝、安慰、赔礼等）主动给我转账，但要克制，不要频繁，金额一般在 0.01 到 2000 之间。';
 const tfP=w=>isG(w)?'':TFP;
+const HUMP='\n\n【连发消息】像真人用手机打字一样聊天：想到什么发什么，一条只说一句话或半句话，不要把一大段话塞进一条里。条数完全由你的性格和当下的情绪决定——话多、兴奋、害羞、着急或想分享事情时可以连发好几条（常见 2~6 条，最多 10 条）；高冷、犯困、懒得多说时也可以只回 1 条。每条消息单独一行。可以补一句、改口、拖长语气，或者先发个感叹再说正事。想表现“停一下再发”时，单独另起一行写 [停顿:秒数]（1~8 秒），后面的内容会在停顿之后才发出，一次回复最多用 1~2 次，别滥用。这一条规则优先于人设里任何关于回复条数、行数的限制。';
+const CALLP='\n\n【通话功能】你可以像真人一样主动给我打电话。当你按性格和当下心情，觉得想听听我的声音、想看看我的脸、有话想当面说，或者事情太急、太长打字说不清时，可以在这次回复的最后单独另起一行写 [语音通话] 或 [视频通话]（二选一，放在所有消息之后），系统会替你拨出，我可以接听或拒接。要不要打、什么时候打、打语音还是视频，完全由你的性格和喜好决定：黏人爱撒娇的会更常想视频，内敛害羞的可能更愿意只打语音，高冷或忙碌的角色很少主动打。不要频繁，一次回复最多打一次；如果聊天记录里有我刚拒接或没接的通话，不要立刻再打，可以按你的性格问问怎么了、闹点小情绪或体谅我。聊天记录里用【】括起来的通话记录是系统记录，请据此自然反应，不必复述。';
+const CALLM=k=>{const v=k=='video'?'视频':'语音';return '\n\n【通话中·'+v+'】你正在和我'+v+'通话，不是在打字聊天。请用口语说话：每次只说 1~3 句短话，像真的在电话里讲，可以有语气词、停顿、笑声（用文字表达，如“哈哈”“嗯……”）。'+(k=='video'?'这是视频通话，你能看到我的画面，也可以在括号里用很短的一句描写你的神态、动作或你那边的画面，例如（把镜头转向窗外）。':'这是语音通话，不要写画面或动作描写。')+'不要使用任何方括号指令，不要再发起通话或转账，也不要提到“通话记录”“系统”。我说的话会作为通话内容发给你，请直接以角色身份回答。'};
+const xtraP=(w,cs)=>cs.mode=='short'&&!isG(w)?HUMP+(S.noCall||isLoc(w)?'':CALLP):'';
+const hd=t=>{let d=450+Math.min(String(t||'').length*85,2400);d*=.75+Math.random()*.5;if(Math.random()<.12)d+=1200+Math.random()*1500;return Math.round(d)};
+const fmS=s=>p2(Math.floor(s/60))+':'+p2(s%60);
+const callT=m=>{const k=m.call,nm=k.k=='video'?'视频通话':'语音通话',sd=x=>k.d=='in'?(x.me?'你':'我'):(x.me?'我':'你'),lg=(k.log||[]).length?'；通话内容：'+(k.log.map(x=>sd(x)+'：'+x.t).join(' / ').slice(0,500)):'';
+ if(k.d=='in')return k.s=='done'?'【我给你打了'+nm+'，你接听了，通话时长 '+fmS(k.sec||0)+lg+'】':k.s=='declined'?'【我给你打了'+nm+'，你拒接了】':'【我给你打了'+nm+'，你没有接（未接来电）】';
+ return k.s=='done'?'【我给你打了'+nm+'，你接听了，通话时长 '+fmS(k.sec||0)+lg+'】':'【我给你打了'+nm+'，还没接通我就取消了】'};
 const isLoc=w=>{const c=chS(),ov=(c.src||{})[w]||{},cc=ov.id&&CH.chat.find(x=>x.id==ov.id)||sel('chat');return cc.id=='local'};
+function tfRefund(m,w,why){m.tf.st='returned';const W=wal();W.bal=r2(W.bal+m.tf.amt);W.log.unshift({id:nid(),ts:Date.now(),w,dir:'in',amt:m.tf.amt,note:why,k:'back'})}
+function tfSettle(w,out){if(isG(w))return out;out=String(out||'');const L=chS().h[w]||[],no=/\[退回转账\]/.test(out);let n=0;
+ L.forEach(m=>{if(m.me&&m.tf&&m.tf.x&&m.tf.st=='sent'){n++;if(no)tfRefund(m,w,'对方退回');else m.tf.st='accepted'}});
+ const q0=out.match(/\[索要[:：]\s*(\d+(?:\.\d{1,2})?)(?:\s*[:：]\s*([^\]]*))?\]/);
+ if(q0){const amt=r2(Math.min(50000,Math.max(.01,+q0[1]))),note=(q0[2]||'').trim().slice(0,30);setTimeout(()=>{const h=chS().h[w];if(!h)return;h.push({id:nid(),me:0,t:'（我向你索要转账 '+mny(amt)+'）',ts:Date.now(),tf:{amt,note,st:'ask'}});save();tfRef()},1800)}
+ if(n){save();setTimeout(tfRef,0)}return out.replace(/\[(退回转账|索要[:：])[^\]]*\]/g,'').trim()}
+function tfAnswer(m,w,ok){if(m.me||m.tf.st!='ask')return;const c=chS(),amt=m.tf.amt,W=wal();if(ok&&amt>W.bal){toast('零钱余额不足，先去充值');return}
+ m.tf.st=ok?'accepted':'returned';const x={id:nid(),me:1,ts:Date.now()};
+ if(ok){W.bal=r2(W.bal-amt);W.log.unshift({id:x.id,ts:x.ts,w,dir:'out',amt,note:m.tf.note,k:'tf'});x.tf={amt,note:m.tf.note,st:'sent',x:1};x.t='【我同意了你的请求，向你转账 '+mny(amt)+'。】'}else x.t='（我拒绝了你索要 '+mny(amt)+' 的请求）';
+ c.h[w].push(x);save();tfRef();gen(w)}
+const tfExpire=()=>{let n=0;const h=chS().h;Object.keys(h).forEach(w=>(h[w]||[]).forEach(m=>{const t=m.tf;if(!t||Date.now()-m.ts<864e5)return;
+ if(!m.me&&(t.st=='pending'||t.st=='ask')){t.st='returned';t.exp=1;n++}else if(m.me&&t.x&&t.st=='sent'){tfRefund(m,w,'超时退回');t.exp=1;n++}}));if(n){save();tfRef()}};
+setTimeout(tfExpire,2000);setInterval(tfExpire,60000);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-wf]');if(b){S.wf=b.dataset.wf;rWal()}});
 function locTf(who,out){try{if(isG(who)||!isLoc(who))return out;const L=chS().h[who]||[],u=L.slice().reverse().find(m=>m.me);if(!u||u.st!='sending'&&u.st!='ok'&&u.st!=null)return out;
  if(u.tf&&u.tf.st=='ask'){return (out?out+'\n':'')+'[转账:'+u.tf.amt.toFixed(2)+':'+(u.tf.note||'给你～')+']'}
  if(!u.tf&&/(转|给)我.{0,4}(钱|红包|零花)|发.{0,2}红包|转账给我|v我|V我|打钱|请我吃/.test(u.t||'')){const a=[5.2,13.14,20,52,66.66,88.88][Math.floor(Math.random()*6)];return (out?out+'\n':'')+'[转账:'+a.toFixed(2)+':给你的～]'}}catch(e){}return out}
@@ -1584,12 +1684,15 @@ const pendList=()=>{const c=chS(),a=[];Object.keys(c.h).forEach(w=>{if(isG(w))re
 function rNav(){const d=q('#cnDot');if(d)d.hidden=!pendList().length}
 function chTab(n){cht=n;const s=q('#chlist');if(!s)return;[0,1,2].forEach(i=>{q('#clP'+i).hidden=i!==n});qa('#cnav button').forEach(b=>b.classList.toggle('on',+b.dataset.t===n));q('#clTitle').textContent=['聊天','支付','我'][n];q('#clMenu').style.visibility=n==0?'':'hidden';if(n==0)rConv();else q('#clSub').textContent=n==1?'零钱 '+mny(wal().bal):chS().me;if(n==1)rWal();if(n==2)rMe();s.scrollTop=0;rNav()}
 function tfCard(m,bd,w){const t=m.tf,inc=!m.me;let head,foot,done=0;
- if(inc){head=esc(w)+' 转账给你';foot=t.st=='pending'?'点击收款':t.st=='accepted'?'已收款':'已退回';done=t.st!='pending'}
+ if(inc&&t.st=='ask'){head=esc(w)+' 向你索要';foot='点击处理'}
+ else if(inc&&m.t.startsWith('（我向你索要')){head=esc(w)+' 向你索要';foot=t.st=='accepted'?'已同意':t.exp?'已过期':'已拒绝';done=1}
+ else if(inc){head=esc(w)+' 转账给你';foot=t.st=='pending'?'点击收款':t.st=='accepted'?'已收款':'已退回';done=t.st!='pending'}
  else if(t.st=='ask'){head='向 '+esc(w)+' 索要';foot='已发出索要';done=1}
- else{head='转账给 '+esc(w);foot=t.st=='accepted'?'对方已收款':'等待对方收款';done=t.st=='accepted'}
+ else{head='转账给 '+esc(w);foot=t.st=='accepted'?'对方已收款':t.st=='returned'?(t.exp?'超时已退回':'对方已退回'):'等待对方收款';done=t.st!='sent'}
  return `<div class='bw ${seenC.has(m.id)?'':'fresh'}'><div class='bb tf${done?' done':''}' data-id='${m.id}'><div class='tfh'><i class='tfi'>¥</i><div><b>${mny(t.amt)}</b><span>${t.note?esc(t.note):head}</span></div></div><div class='tff'>${t.note?head+' · ':''}${foot}</div>${bd}</div></div>`}
 function tfOpen(m,w){const t=m.tf,inc=!m.me,pend=inc&&t.st=='pending';
- const stx=inc?{pending:'待收款',accepted:'已收款',returned:'已退回'}[t.st]:t.st=='ask'?'已发出索要':t.st=='accepted'?'对方已收款':'等待对方收款';
+ if(inc&&t.st=='ask'){gsheet(`<h4>${esc(w)} 向你索要</h4><div style='text-align:center;font:600 38px Manrope,sans-serif'>${mny(t.amt)}</div><div style='text-align:center;margin-top:8px'>${esc(t.note||'')}</div><div class='row2' style='margin-top:18px'><button class='btn g' id='tfN'>拒绝</button><button class='btn' id='tfY'>转给TA</button></div>`,o=>{q('#tfY').onclick=()=>{o.remove();tfAnswer(m,w,1)};q('#tfN').onclick=()=>{o.remove();tfAnswer(m,w,0)}});return}
+ const stx=inc?{pending:'待收款',accepted:'已收款',returned:'已退回'}[t.st]:t.st=='ask'?'已发出索要':t.st=='accepted'?'对方已收款':t.st=='returned'?'已退回':'等待对方收款';
  gsheet(`<h4>${inc?esc(w)+' 的转账':t.st=='ask'?'向 '+esc(w)+' 索要':'转账给 '+esc(w)}</h4><div style='text-align:center;padding:8px 0 2px'><div style='font:600 38px Manrope,sans-serif'>${mny(t.amt)}</div><div style='color:var(--sub);font-size:13px;margin-top:8px'>${stx} · ${new Date(m.ts).toLocaleString()}</div>${t.note?`<div style='margin-top:10px;font-size:14px'>备注：${esc(t.note)}</div>`:''}</div>${pend?`<div class='row2' style='margin-top:18px'><button class='btn g' id='tfR1'>退回</button><button class='btn' id='tfA1'>收款</button></div>`:`<button class='btn g' id='tfC1' style='margin-top:18px'>知道了</button>`}`,o=>{
   if(pend){q('#tfA1').onclick=()=>{tfAcc(m,w);o.remove()};q('#tfR1').onclick=()=>{tfRet(m);o.remove()}}else q('#tfC1').onclick=()=>o.remove()})}
 function tfRef(){if(q('#chat.on')){rChat()}rNav();if(cht==1)rWal();if(cht==2)rMe();if(cht==1)q('#clSub').textContent='零钱 '+mny(wal().bal)}
@@ -1598,8 +1701,8 @@ function tfRet(m){if(!m.tf||m.tf.st!='pending')return;m.tf.st='returned';save();
 function tfSend(w,amt,note,mode){const c=chS(),W=wal();if(stOf(w).busy){toast('对方还在回复中…');return false}if(!c.h[w])c.h[w]=[];
  const m={id:nid(),me:1,ts:Date.now(),st:'sending'};
  if(mode=='ask'){m.tf={amt,note,st:'ask'};m.t='【我向你索要转账 '+mny(amt)+(note?'，备注“'+note+'”':'')+'。你可以按你的性格决定要不要转给我。】'}
- else{if(amt>W.bal){toast('零钱余额不足，先去充值');return false}W.bal=r2(W.bal-amt);W.log.unshift({id:m.id,ts:m.ts,w,dir:'out',amt,note,k:'tf'});m.tf={amt,note,st:'sent'};m.t='【我向你转账 '+mny(amt)+(note?'，备注“'+note+'”':'')+'，你已收款。】';
-  setTimeout(()=>{if(m.tf.st=='sent'){m.tf.st='accepted';save();if(q('#chat.on')&&chS().who==w)rChat();if(cht==1)rWal()}},1400)}
+ else{if(amt>W.bal){toast('零钱余额不足，先去充值');return false}W.bal=r2(W.bal-amt);W.log.unshift({id:m.id,ts:m.ts,w,dir:'out',amt,note,k:'tf'});m.tf={amt,note,st:'sent',x:1};m.t='【我向你转账 '+mny(amt)+(note?'，备注“'+note+'”':'')+'。你可以收下，也可以按性格退回。】';
+  }
  c.h[w].push(m);c.sel=[];save();if(q('#chat.on')&&c.who==w){rChat();bot()}rNav();if(cht==1)rWal();if(cht==2)rMe();gen(w);return true}
 function tfSheet(to,mode0){const c=chS(),roles=convList().filter(w=>!isG(w));if(to&&isG(to)){toast('群聊暂不支持转账，请进入单聊');return}if(!roles.length){toast('先新建一个角色');return}
  let w=to&&roles.includes(to)?to:(roles.includes(c.who)?c.who:roles[0]),mode=mode0||'out';
@@ -1617,17 +1720,18 @@ function topSheet(){gsheet(`<h4>充值</h4><div style='font-size:12.5px;color:va
   ai.oninput=()=>{let v=ai.value.replace(/[^\d.]/g,'');const p=v.split('.');if(p.length>2)v=p[0]+'.'+p.slice(1).join('');const mt=v.match(/^(\d{0,6})(\.\d{0,2})?/);ai.value=mt?mt[1]+(mt[2]||''):''};
   q('#tpk').onclick=()=>{const a=r2(parseFloat(ai.value));if(!(a>=.01)){toast('请输入金额');return}const W=wal();W.bal=r2(W.bal+a);W.log.unshift({id:nid(),ts:Date.now(),dir:'in',amt:a,k:'top'});save();o.remove();tfRef();if(cht==1)q('#clSub').textContent='零钱 '+mny(W.bal);toast('已充值 '+mny(a))};setTimeout(()=>ai.focus(),120)})}
 function rWal(){const el=q('#clP1');if(!el)return;const W=wal(),pend=pendList(),tf=W.log.filter(x=>x.k!='top'),sum=d=>r2(tf.filter(x=>x.dir==d).reduce((a,x)=>a+x.amt,0));
- const row=x=>{const ttl=x.k=='top'?'充值':x.dir=='out'?'转账给 '+esc(x.w):esc(x.w)+' 的转账',av=x.k=='top'?'<span class="la">¥</span>':favOf(x.w,42);return `<div class='wr'><div class='rav'>${av}</div><div class='tx'><b>${ttl}</b><p>${x.note?esc(x.note)+' · ':''}${tl(x.ts)}</p></div><div class='am'>${x.dir=='out'?'−':'+'}${mny(x.amt).slice(1)}</div></div>`};
+ const row=x=>{const ttl=x.k=='top'?'充值':x.k=='back'?'退回 · '+esc(x.w):x.dir=='out'?'转账给 '+esc(x.w):esc(x.w)+' 的转账',av=x.k=='top'?'<span class="la">¥</span>':favOf(x.w,42);return `<div class='wr'><div class='rav'>${av}</div><div class='tx'><b>${ttl}</b><p>${x.note?esc(x.note)+' · ':''}${tl(x.ts)}</p></div><div class='am'>${x.dir=='out'?'−':'+'}${mny(x.amt).slice(1)}</div></div>`};
  el.innerHTML=`<div class='wc'><small>零钱余额</small><b>${mny(W.bal)}</b><span>虚拟零钱 · 仅用于聊天互动</span><div class='wa'><button class='p' data-a='tf'>转账</button><button data-a='top'>充值</button></div></div>
  <div class='mst' style='margin-top:14px'><div><b>${mny(sum('out'))}</b><span>累计转出</span></div><div><b>${mny(sum('in'))}</b><span>累计收款</span></div></div>
  ${pend.length?`<div class='wsec'><span>待收款</span><small>${pend.length} 笔</small></div>`+pend.map(([w,m])=>`<div class='wr'><div class='rav'>${favOf(w,42)}</div><div class='tx'><b>${esc(w)} 转账给你</b><p>${m.tf.note?esc(m.tf.note):tl(m.ts)}</p></div><div class='am' style='margin-right:2px'>${mny(m.tf.amt).slice(1)}</div><div class='pb'><button data-a='ret' data-w='${esc(w)}' data-id='${m.id}'>退回</button><button class='p' data-a='acc' data-w='${esc(w)}' data-id='${m.id}'>收款</button></div></div>`).join(''):''}
- <div class='wsec'><span>交易明细</span><small>${W.log.length} 笔</small></div>${W.log.length?W.log.slice(0,40).map(row).join(''):`<div style='color:var(--sub);padding:18px 4px;font-size:14px;line-height:1.7'>还没有交易。进入聊天点右上的 ¥，或在这里点“转账”，就可以给角色转账；角色也可能转给你。</div>`}`;
+ ${(()=>{const d=new Date(),mo=W.log.filter(x=>{const t=new Date(x.ts);return x.k!='top'&&t.getMonth()==d.getMonth()&&t.getFullYear()==d.getFullYear()}),f=k=>mny(r2(mo.filter(x=>x.dir==k).reduce((a,x)=>a+x.amt,0)));return `<div class='wsec'><span>本月</span><small>支出 ${f('out')} · 收入（含退回） ${f('in')}</small></div>`})()}
+  <div class='wsec'><span>交易明细</span><small>${[['','全部'],['out','支出'],['in','收入']].map(([k,l])=>`<button class='wfb${(S.wf||'')==k?' on':''}' data-wf='${k}'>${l}</button>`).join('')}</small></div>${W.log.length?W.log.filter(x=>!S.wf||x.dir==S.wf).slice(0,40).map(row).join(''):`<div style='color:var(--sub);padding:18px 4px;font-size:14px;line-height:1.7'>还没有交易。进入聊天点右上的 ¥，或在这里点“转账”，就可以给角色转账；角色也可能转给你。</div>`}`;
  el.onclick=e=>{const b=e.target.closest('button[data-a]');if(!b)return;const a=b.dataset.a;if(a=='tf')tfSheet();else if(a=='top')topSheet();else{const c=chS(),m=(c.h[b.dataset.w]||[]).find(x=>x.id==b.dataset.id);if(!m)return;a=='acc'?tfAcc(m,b.dataset.w):tfRet(m)}}}
 function rMe(){const el=q('#clP2');if(!el)return;const c=chS(),ws=Object.keys(c.h),msgs=ws.reduce((a,w)=>a+(c.h[w]||[]).filter(m=>!m.err).length,0),W=wal();
  const av=S.av?`<img src='${S.av}' alt=''>`:`<svg viewBox='0 0 42 42'><rect width='42' height='42' fill='#d4d4d4'/><circle cx='21' cy='17' r='8' fill='#fafafa'/><path d='M6 42c2-12 8-14 15-14s13 2 15 14z' fill='#555'/></svg>`;
- const rows=[['edit','编辑资料','头像和昵称'],['wal','我的零钱',mny(W.bal)],['fav','我的收藏',''],['mem','角色记忆库',''],['disp','显示模式',{'':'跟随系统',light:'浅色',dark:'深色'}[S.theme||'']],['font','字体库',S.font?S.font.name:'默认'],['set','聊天设置','模型与接口'],['new','新建角色',''],['grp','发起群聊',''],['note','写笔记','']];
+ const rows=[['edit','编辑资料','头像和昵称'],['wal','我的零钱',mny(W.bal)],['fav','我的收藏',''],['mem','角色记忆库',''],['disp','显示模式',{'':'跟随系统',light:'浅色',dark:'深色'}[S.theme||'']],['font','字体库',S.font?S.font.name:'默认'],['set','聊天设置','模型与接口'],['new','新建角色',''],['grp','发起群聊',''],['note','写笔记',''],['wb','世界书',S.wb&&S.wb.length?S.wb.length+' 本':''],['ps','预设与正则',''],['cloud','云端推送',S.cloud&&S.cloud.url?'已连接':'']];
  el.innerHTML=`<div class='mep'><button class='mav' data-a='edit' aria-label='更换头像'>${av}</button><b>${esc(c.me)}</b><span>${esc((S.st&&S.st[1])||'')}</span></div><div class='mst'><div><b>${ws.filter(w=>!isG(w)).length}</b><span>角色</span></div><div><b>${msgs}</b><span>消息</span></div><div><b>${mny(W.bal)}</b><span>零钱</span></div></div><div style='margin-top:18px'>${rows.map(r=>`<button class='it mr' data-a='${r[0]}'><div><b>${r[1]}</b></div><span>${r[2]}</span><svg class='i' viewBox='0 0 24 24' style='font-size:16px;color:var(--sub)'><path d='M9 5l7 7-7 7'/></svg></button>`).join('')}</div>`;
- el.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;({edit:editMe,wal:()=>chTab(1),fav:favPanel,mem:()=>openMem(),disp:dispSheet,font:fontPanel,set:chatSet,new:newRole,grp:grpNew,note:notesPanel})[b.dataset.a]()}}
+ el.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;({edit:editMe,wal:()=>chTab(1),fav:favPanel,mem:()=>openMem(),disp:dispSheet,font:fontPanel,set:chatSet,new:newRole,grp:grpNew,note:notesPanel,cloud:()=>window.cloudPage(),wb:()=>window.wbPage(),ps:()=>window.psPage()})[b.dataset.a]()}}
 qa('#cnav button').forEach(b=>b.onclick=()=>chTab(+b.dataset.t));
 
 
@@ -1767,7 +1871,7 @@ chatCall=async function(L,cs,who){
  const g=isG(who),room=cs===S.chat&&!!cs.h&&cs.h[who]===L&&!g,t=TC(who),last=L.length?L[L.length-1]:null,tools=room&&t.on&&(t.wx||t.web||t.se!='off')&&last&&last.me,
  sys=pr0+(g?'':guard(who,room,pr0))+(tools?toolP(t):''),base=room&&last?String(last.t||''):'',REM=room?'\n\n（回复前请记住：你是'+who+'，保持你的人设与口吻。）':'',res=[];
  const blk=()=>res.length?'\n\n【你刚获取到的资料（对方看不到，别提“查到/搜索/接口”）】\n'+res.map(x=>'· '+x.k+'「'+x.a+'」：\n'+x.r).join('\n')+'\n请现在用你自己的人设口吻回复我上面的话，把有用的信息自然讲给我听，1~3句，不要再输出方括号指令。':'';
- const go=()=>{let L2=L;if(room&&last)L2=L.slice(0,-1).concat([Object.assign({},last,{t:base+REM+blk()})]);return orig(L2,Object.assign({},cs,{pr:Object.assign({},cs.pr,{[who]:sys})}),who)};
+ const go=()=>{let L2=L;if(room&&last)L2=L.slice(0,-1).concat([Object.assign({},last,{t:base+REM+blk()})]);return orig(L2,Object.assign({},cs,{mode:room?((S.off||{})[who]?'long':'short'):'',pr:Object.assign({},cs.pr,{[who]:sys})}),who)};
  if(tools){const au=auto(base,t);if(au.length)toast('正在联网查资料…');for(const [k,a] of au)res.push(await runT(k,a,who))}
  const L0=LIVE;let out='';
  try{for(let i=0;i<3;i++){if(tools&&L0&&i<2)LIVE=x=>{if(!/^\s*\[(搜索|天气|网页)/.test(x))L0(x)};out=await go();const tg=tools?tags(out):[];if(!tg.length||i>=2)break;toast('正在联网查资料…');for(const [k,a] of tg.slice(0,2))res.push(await runT(k,a,who))}}finally{LIVE=L0}
@@ -1808,12 +1912,11 @@ sheet=function(h,b){
  if(typeof h=='string'&&h.includes("id='ctest'")&&q('#chat.on')){
   const w=chS().who,z=Z(),t=z.t,ar=(l,x)=>`<div class='ar'><label>${l}</label>${x}</div>`,sl=(id,v,o)=>`<select id='${id}'>${o.map(x=>`<option value='${x[0]}' ${String(v)==String(x[0])?'selected':''}>${x[1]}</option>`).join('')}</select>`,OO=[[1,'开'],[0,'关']];
   const kr=KEYS.map(x=>x.g?`<div class='sec' style='margin:14px 4px 4px;font-size:13px'>${x.g}</div>`:ar(x[1],`<input id='pk_${x[0]}' ${x[2]?"type='password' ":''}placeholder="${x[3]}" value="${esc(t[x[0]]||'')}">`)).join('');
-  const ui=`<div class='sec'>角色卡 · ${esc(w)}</div><div class='card'><textarea id='pzc' placeholder='身份背景 / 性格 / 说话风格 / 口头禅 / 与我的关系 / 绝不会说的话'>${esc(z.cards[w]||'')}</textarea></div><div class='sec'>说话示范（可选）</div><div class='card'><textarea id='pze' placeholder='我：今天好累&#10;你：（写出你希望ta怎么回）'>${esc(z.ex[w]||'')}</textarea></div><div class='note'>角色卡、示范会附加到该角色的所有 AI 回复里：聊天、写信、日记、以及联网查到资料后的转述。</div>
-<div class='sec'>联网 · 共用接口（默认）</div><div class='card'>${ar('默认总开关',sl('pzo',t.on,OO))}${ar('天气',sl('pzw',t.wx,OO))}${ar('读网页',sl('pzb',t.web,OO))}${ar('天气来源',sl('pzwp',t.wp,WPL))}${ar('搜索来源',sl('pzs',t.se,SEL))}${ar('默认城市',`<input id='pzy' placeholder='没说城市时查哪里' value="${esc(t.city||'')}">`)}</div>
+  const ui=`<div class='sec'>联网 · 共用接口（默认）</div><div class='card'>${ar('默认总开关',sl('pzo',t.on,OO))}${ar('天气',sl('pzw',t.wx,OO))}${ar('读网页',sl('pzb',t.web,OO))}${ar('天气来源',sl('pzwp',t.wp,WPL))}${ar('搜索来源',sl('pzs',t.se,SEL))}${ar('默认城市',`<input id='pzy' placeholder='没说城市时查哪里' value="${esc(t.city||'')}">`)}</div>
 <div class='sec'>各接口的 Key（每个接口单独填）</div><div class='card'>${kr}</div><div class='row2' style='margin-top:10px'><button class='btn g' id='pztest'>测试天气 / 搜索</button></div><div id='pzres' class='note'>这里是所有角色的默认值。想让某个角色用自己的 Key、来源或城市：在聊天页长按发送键 → 联网。</div>`;
   h=h.replace("<div class='row2' style='margin-top:16px'><button class='btn g' id='ctest'>",m=>ui+m);
-  const b0=b;b=o=>{b0(o);const f=()=>{z.cards[w]=q('#pzc').value;z.ex[w]=q('#pze').value;t.on=+q('#pzo').value;t.wx=+q('#pzw').value;t.web=+q('#pzb').value;t.wp=q('#pzwp').value;t.se=q('#pzs').value;t.city=q('#pzy').value.trim();KEYS.forEach(x=>{if(!x.g)t[x[0]]=q('#pk_'+x[0]).value.trim()});sv()};
-   ['pzc','pze','pzy'].concat(KEYS.filter(x=>!x.g).map(x=>'pk_'+x[0])).forEach(i=>q('#'+i).oninput=f);['pzo','pzw','pzb','pzwp','pzs'].forEach(i=>q('#'+i).onchange=f);
+  const b0=b;b=o=>{b0(o);const f=()=>{z.ex[w]=q('#pze').value;t.on=+q('#pzo').value;t.wx=+q('#pzw').value;t.web=+q('#pzb').value;t.wp=q('#pzwp').value;t.se=q('#pzs').value;t.city=q('#pzy').value.trim();KEYS.forEach(x=>{if(!x.g)t[x[0]]=q('#pk_'+x[0]).value.trim()});sv()};
+   ['pze','pzy'].concat(KEYS.filter(x=>!x.g).map(x=>'pk_'+x[0])).forEach(i=>q('#'+i).oninput=f);['pzo','pzw','pzb','pzwp','pzs'].forEach(i=>q('#'+i).onchange=f);
    q('#pztest').onclick=()=>wxTest(undefined,q('#pzres'))}}
  return _sh.call(this,h,b)};
 
@@ -1875,23 +1978,52 @@ const bT=document.createElement('button');bT.className='circ';bT.setAttribute('a
 bM.before(bU);bM.before(bT);
 const tot=(w,n,ar)=>{const L=LT();return L.rec.filter(r=>r.w===w&&r.n===n&&r.ar===ar).reduce((a,r)=>a+r.sec,0)+(L.cur&&L.cur.w===w&&L.cur.n===n?L.cur.sec:0)};
 window.ltCard=(m,w)=>{const t=m.lt;return `<div class='bw ${seenC.has(m.id)?'':'fresh'}'><div class='bb tf lt' data-id='${m.id}'><div class='tfh'><i class='tfi'>♪</i><div><b style='font-size:17px'>${esc(t.n)}</b><span>${esc(t.ar)} · ${t.from?esc(w)+' 邀请你':'一起听'}</span></div></div><div class='tff'>点击进入 · 已一起听 ${fmtT(tot(w,t.n,t.ar))}</div></div></div>`};
+setTimeout(()=>{try{rChat()}catch(e){}},0);
 function send(w){const s=curS();if(s===NONE||!s.n){toast('先选一首歌');return}const c=chS(),m={id:nid(),me:1,t:'【我邀请你一起听歌《'+s.n+'》'+(s.ar&&s.ar!=='—'?' — '+s.ar:'')+'，点开卡片就能一起听】',ts:Date.now(),lt:{n:s.n,ar:s.ar}};
  (c.h[w]=c.h[w]||[]).push(m);save();try{if(c.who==w){rChat();bot()}}catch(e){}gen(w);toast('已发给 '+w)}
 bT.onclick=()=>{if(curS()===NONE){toast('先播放或选一首歌');return}const ws=Object.keys(chS().h).filter(w=>!isG(w));
  sheet(`<h4>和谁一起听《${esc(curS().n)}》</h4>`+ws.map(w=>`<button class="it" data-w="${esc(w)}"><div><b>${esc(w)}</b><span>发送一起听卡片</span></div><span class="d">${ic('play')}</span></button>`).join(''),o=>o.querySelectorAll('.it').forEach(b=>b.onclick=()=>{o.remove();send(b.dataset.w)}))};
-const endS=(say)=>{const L=LT(),c=L.cur;if(!c)return;L.cur=null;if(c.sec>=5){L.rec.unshift({w:c.w,n:c.n,ar:c.ar,ts:c.ts,sec:c.sec});L.rec=L.rec.slice(0,200);
+const endS=(say)=>{const L=LT(),c=L.cur;if(!c)return;L.cur=null;if(c.sec>=5){L.rec.unshift({w:c.w,n:c.n,ar:c.ar,ts:c.ts,sec:c.sec,cm:c.cm||[]});L.rec=L.rec.slice(0,200);
  if(say){const ch=chS();(ch.h[c.w]=ch.h[c.w]||[]).push({id:nid(),me:1,t:'（我们刚一起听完《'+c.n+'》，这次听了 '+fmtT(c.sec)+'）',ts:Date.now()});save();try{if(ch.who==c.w){rChat();bot()}}catch(e){}gen(c.w);return}}save()};
 window.ltOpen=(m,w)=>{const t=m.lt,i=all().findIndex(x=>x.n===t.n&&x.ar===t.ar);if(i<0){toast('这首歌不在你的音乐库里');return}
  const L=LT();if(L.cur&&(L.cur.w!==w||L.cur.n!==t.n))endS(false);if(!LT().cur)LT().cur={w,n:t.n,ar:t.ar,ts:Date.now(),sec:0};
  if(curS().n!==t.n||!on)play(i);
  sheet(`<h4>和 ${esc(w)} 一起听</h4><div style="text-align:center;padding:6px 0 2px"><div style="font-size:18px;font-weight:500">${esc(t.n)}</div><div style="color:var(--sub);font-size:13px;margin-top:4px">${esc(t.ar)}</div><div id="lt_t" style="font:600 40px Manrope,sans-serif;margin:14px 0 2px"></div><div id="lt_s" style="font-size:12px;color:var(--sub)"></div></div>
- <div class="row2"><button class="btn g" id="lt_p"></button><button class="btn" id="lt_e">结束并告诉 ${esc(w)}</button></div>
+ <div id="lt_c" class="ltc"></div><div class="ltin"><input id="lt_i" placeholder="边听边聊两句"><button class="btn g" id="lt_go">发送</button></div>
+  <label class="ltau"><input type="checkbox" id="lt_a"> TA 边听边评论（约每分钟一次，会调用模型）</label>
+  <div class="row2"><button class="btn g" id="lt_p"></button><button class="btn" id="lt_e">结束并告诉 ${esc(w)}</button></div>
  <div style="font-size:13px;color:var(--sub);margin:14px 0 4px">一起听的记录</div><div id="lt_r"></div>`,o=>{
   const R=LT().rec.filter(r=>r.w===w).slice(0,8);o.querySelector('#lt_r').innerHTML=R.length?R.map(r=>`<div style="display:flex;justify-content:space-between;font-size:14px;padding:6px 0"><span>${esc(r.n)}</span><span style="color:var(--sub)">${fmtT(r.sec)} · ${tl(r.ts)}</span></div>`).join(''):'<div style="font-size:13px;color:var(--sub)">还没有记录</div>';
   let iv;const up=()=>{if(!o.isConnected){clearInterval(iv);return}const c=LT().cur;o.querySelector('#lt_t').textContent=fmtT(c?c.sec:0);o.querySelector('#lt_s').textContent='本次已听 · 累计 '+fmtT(tot(w,t.n,t.ar));o.querySelector('#lt_p').innerHTML=ic(on?'pause':'play')+(on?' 暂停':' 播放')};iv=setInterval(up,1000);up();
-  o.querySelector('#lt_p').onclick=()=>{tog();setTimeout(up,50)};
+  const a=o.querySelector('#lt_a');a.checked=!S.ltMute;a.onchange=()=>{S.ltMute=a.checked?0:1;save()};
+   const go=()=>{const i=o.querySelector('#lt_i'),v=i.value.trim();if(!v||!LT().cur)return;i.value='';say(v)};o.querySelector('#lt_go').onclick=go;o.querySelector('#lt_i').onkeydown=e=>{if(e.key==='Enter')go()};drawC();
+   o.querySelector('#lt_p').onclick=()=>{tog();setTimeout(up,50)};
   o.querySelector('#lt_e').onclick=()=>{o.remove();endS(true);toast('已结束并记录')}})};
-let k=0;setInterval(()=>{if(!on)return;const h=S.hist[0];if(h)h.sec=(h.sec||0)+1;const c=LT().cur;if(c)c.sec++;if(++k%10==0)save()},1000);
+const drawC=()=>{const el=document.getElementById('lt_c');if(!el)return;const c=LT().cur,m=c&&c.cm||[];
+ el.innerHTML=m.length?m.map(x=>`<div class="${x.me?'me':''}"><small>${x.me?'我':esc(c.w)} · ${fmtT(x.at)}</small>${esc(x.x)}</div>`).join(''):'<div class="nil">听一会儿，TA 会说点什么</div>';el.scrollTop=el.scrollHeight};
+let busy=0;
+async function say(mine){const c=LT().cur;if(!c||(busy&&!mine))return;c.cm=c.cm||[];if(mine){c.cm.push({me:1,x:mine,at:c.sec});drawC()}if(busy)return;busy=1;c.last=c.sec;
+ try{const cs=chS(),s=curS(),t=typeof au!=='undefined'?au.currentTime:0,ly=s.lrc?s.lrc.filter(x=>x.t<=t).slice(-3).map(x=>x.l).join(' / '):'';
+  const ask='（系统：我们正在一起听《'+c.n+'》— '+c.ar+'。'+(ly?'刚唱到：'+ly+'。':'')+'刚才的听歌对话：'+(c.cm.slice(-6).map(x=>(x.me?'我':'你')+'：'+x.x).join('；')||'无')+'。'+(mine?'请回应我刚说的话。':'请像坐在我身边一样随口评论一句，不要重复之前说过的。')+'只用你的角色口吻说一两句话，不要任何方括号指令。没有歌词时不要编造歌词。）';
+  const out=await chatCall((cs.h[c.w]||[]).slice(-10).concat({id:nid(),me:1,t:ask,ts:Date.now()}),cs,c.w);
+  const x=String(out||'').replace(/\[[^\]]*\]/g,'').replace(/\n+/g,' ').trim().slice(0,160);
+  if(x&&LT().cur===c){c.cm.push({x,at:c.sec});save();drawC();if(!document.getElementById('lt_c'))toast(c.w+'：'+x.slice(0,40))}
+ }catch(e){if(mine)toast('评论没发出来，请检查模型接口')}busy=0}
+const day=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+const LS=()=>{if(!S.ls){S.ls={d:{},s:{}};(S.hist||[]).forEach(h=>{if(h.sec)add(h.n,h.sec,new Date(h.t))})}return S.ls};
+function add(n,sec,d){const k=day(d);S.ls.d[k]=(S.ls.d[k]||0)+sec;S.ls.s[n]=(S.ls.s[n]||0)+sec}
+let k=0;setInterval(()=>{if(!on)return;LS();const h=S.hist[0];if(h)h.sec=(h.sec||0)+1;const s=curS();if(s.n)add(s.n,1,new Date());
+ let c=LT().cur;if(c&&s.n&&s.n!==c.n){const w=c.w;endS(false);c=LT().cur={w,n:s.n,ar:s.ar,ts:Date.now(),sec:0};drawC()}
+ if(c){c.sec++;if(!S.ltMute&&(c.sec===8||c.sec-(c.last||8)>=60))say()}if(++k%10==0)save()},1000);
+window.lsPage=()=>{const ls=LS(),L=LT(),R=(L.cur?[L.cur]:[]).concat(L.rec),sum=a=>a.reduce((x,y)=>x+y,0),by={};R.forEach(r=>by[r.w]=(by[r.w]||0)+r.sec);
+ const wk=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return{l:'日一二三四五六'[d.getDay()],v:ls.d[day(d)]||0}}),mx=Math.max(1,...wk.map(x=>x.v));
+ const rank=o=>{const a=Object.entries(o).sort((x,y)=>y[1]-x[1]).slice(0,5);return a.length?a.map(([n,v])=>`<div class="rk" style="--p:${v/a[0][1]*100}%"><span>${esc(n)}</span><em>${fmtT(v)}</em></div>`).join(''):'<p>还没有记录</p>'};
+ const p=document.createElement('div');p.className='lsp';
+ p.innerHTML=`<header><button aria-label="返回">‹</button><b>听歌统计</b></header><div class="big">${fmtT(sum(Object.values(ls.s)))}</div><p>累计听歌，其中一起听 ${fmtT(sum(R.map(r=>r.sec)))}</p>
+ <h5>最近七天</h5><div class="wk">${wk.map(x=>`<div title="${fmtT(x.v)}"><i style="height:${x.v/mx*80+2}px"></i>${x.l}</div>`).join('')}</div>
+ <h5>常听的歌</h5>${rank(ls.s)}<h5>陪我听得最久</h5>${rank(by)}<h5>一起听过</h5>`+(R.slice(0,20).map(r=>`<details><summary><span>${esc(r.n)} · ${esc(r.w)}</span><em>${fmtT(r.sec)}</em></summary>${(r.cm||[]).map(x=>`<p>${x.me?'我':esc(r.w)}：${esc(x.x)}</p>`).join('')||'<p>这次没有评论</p>'}</details>`).join('')||'<p>还没有记录</p>');
+ p.querySelector('header button').onclick=()=>p.remove();document.getElementById('app').appendChild(p)};
+document.addEventListener('click',e=>{if(e.target.closest('[data-ls]')){const o=e.target.closest('.ov');if(o)o.remove();lsPage()}});
 })();
 
 /* ===== music v2: chat entry, cover, role-initiated listen invite ===== */
@@ -1910,8 +2042,143 @@ window.__ltRole=(w)=>{const s=(on&&curS().n?curS():all()[Math.floor(Math.random(
 
 /* ===== listening stats ===== */
 window.statLine=()=>{const L=S.lt||{rec:[],cur:null},tot=(S.hist||[]).reduce((a,h)=>a+(h.sec||0),0),tg=L.rec.reduce((a,r)=>a+r.sec,0)+(L.cur?L.cur.sec:0),by={};L.rec.forEach(r=>by[r.w]=(by[r.w]||0)+r.sec);const top=Object.entries(by).sort((x,y)=>y[1]-x[1])[0];
- return `<div style="display:flex;gap:8px;margin:2px 0 12px"><div style="flex:1;padding:10px 12px;border-radius:14px;background:var(--gray)"><div style="font:600 20px Manrope,sans-serif">${fmtT(tot)}</div><div style="font-size:12px;color:var(--sub)">近期听歌</div></div><div style="flex:1;padding:10px 12px;border-radius:14px;background:var(--gray)"><div style="font:600 20px Manrope,sans-serif">${fmtT(tg)}</div><div style="font-size:12px;color:var(--sub)">一起听${top?' · '+esc(top[0])+' 最多':''}</div></div></div>`};
+ return `<button class="btn g" data-ls style="width:100%;margin-bottom:10px">查看听歌统计</button><div style="display:flex;gap:8px;margin:2px 0 12px"><div style="flex:1;padding:10px 12px;border-radius:14px;background:var(--gray)"><div style="font:600 20px Manrope,sans-serif">${fmtT(tot)}</div><div style="font-size:12px;color:var(--sub)">近期听歌</div></div><div style="flex:1;padding:10px 12px;border-radius:14px;background:var(--gray)"><div style="font:600 20px Manrope,sans-serif">${fmtT(tg)}</div><div style="font-size:12px;color:var(--sub)">一起听${top?' · '+esc(top[0])+' 最多':''}</div></div></div>`};
 
+(()=>{
+const C=()=>{if(!S.cloud)S.cloud={token:[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join(''),url:'',every:180,roles:[],quiet:1,notify:''};return S.cloud};
+const apiOf=(cs,w)=>{const ov=(cs.src||{})[w]||{},c=ov.id&&CH.chat.find(x=>x.id==ov.id)||sel('chat');if(c.id==='local')return null;
+ const g=Object.assign({},cg(c),ov.model?{model:ov.model}:{}),model=g.model||(c.id==='pollinations'?'openai':c.m),base=(g.base||c.b||'').replace(/\/$/,''),end=p=>base.endsWith(p)?base:base+p;
+ if(c.id==='anth'||c.id==='anthc')return{type:'anthropic',url:base?end('/messages'):'https://api.anthropic.com/v1/messages',key:g.key,model};
+ if(c.id==='gem')return{type:'gemini',url:'https://generativelanguage.googleapis.com/v1beta/models',key:g.key,model};
+ if(c.id==='pollinations')return{type:'openai',url:'https://text.pollinations.ai/openai',model};
+ return base?{type:c.id==='azure'?'azure':'openai',url:end('/chat/completions'),key:g.key,model}:null};
+const call=async(path,body)=>{const c=C();if(!c.url)throw new Error('先填 Worker 网址');const r=await fetch(c.url+path,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+c.token,'Content-Type':'application/json'},body:body&&JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'HTTP '+r.status);return j};
+const sync=()=>{const c=C(),cs=chS(),roles=c.roles.filter(w=>cs.h[w]).map(w=>{const h=cs.h[w].filter(m=>!m.err&&m.t),api=apiOf(cs,w);return api&&{name:w,api,sys:psText(w,0)+(cs.pr[w]||defPr(w))+wbText(w,h)+psText(w,1),history:h.slice(-12).map(m=>({role:m.me?'user':'assistant',content:String(m.t).slice(0,500)})),last:h.length?h[h.length-1].ts:Date.now(),lastUser:Math.max(0,...h.filter(m=>m.me).map(m=>m.ts))}}).filter(Boolean);
+ return call('/sync',{roles,every:c.every,max:c.max??3,quiet:c.quiet,notify:c.notify,tz:new Date().getTimezoneOffset()}).then(()=>roles.length)};
+let pulling=0;
+const pull=async()=>{if(pulling)return 0;pulling=1;try{const a=await call('/inbox'),cs=chS();let n=0;
+ a.forEach(x=>{const h=cs.h[x.who];if(h&&!h.some(m=>m.id===x.id)){h.push({id:x.id,me:0,t:x.t,ts:x.ts});h.sort((p,q)=>p.ts-q.ts);n++}});
+ if(a.length){save();await call('/ack',{ids:a.map(x=>x.id)})}if(n){try{rChat();bot();renderRoles()}catch(e){}toast('收到 '+n+' 条云端消息')}return n}finally{pulling=0}};
+const copy=async t=>{try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}toast('已复制')};
+window.cloudPage=()=>{const c=C(),cs=chS();save();const p=document.createElement('div');p.className='lsp cld';
+ const step=(t,d,x='')=>`<li><b>${t}</b><p>${d}</p>${x}</li>`;
+ p.innerHTML=`<header><button id="cb" aria-label="返回">‹</button><b>云端推送</b></header><p>关掉小手机后，角色也能通过你自己的 Cloudflare 给你发消息。建议用电脑做前面几步。</p><ol>
+ ${step('建 KV','Storage & databases → Workers KV → Create a KV namespace，名字填 BUZZY_KV。','<button class="btn g" data-c="BUZZY_KV">复制名字</button>')}
+ ${step('建 Worker','Compute → Workers & Pages → Create application → Start with Hello World!，随便起名后点 Deploy。记下 workers.dev 网址。')}
+ ${step('贴代码','点 Edit code，删掉原有代码，粘贴下面这份，再点 Deploy。代码里带你的专属口令，不要发给别人。','<button class="btn g" data-c="code">一键复制代码</button>')}
+ ${step('绑定 KV','Settings → Bindings → Add binding → KV namespace。Variable name 填 BUZZY_KV，下面选同名空间。')}
+ ${step('定时触发','Settings → Trigger events → Cron triggers → Add → Cron expression。','<button class="btn g" data-c="* * * * *">复制 * * * * *</button>')}</ol>
+ <h5>Worker 网址</h5><div class="ltin"><input id="cu" placeholder="https://xxx.workers.dev" value="${esc(c.url)}"></div>
+ <h5>谁可以主动找你</h5>${Object.keys(cs.h).filter(w=>!isG(w)).map(w=>`<label class="ltau"><input type="checkbox" data-w="${esc(w)}" ${c.roles.includes(w)?'checked':''}> ${esc(w)}</label>`).join('')}
+ <h5>间隔多少分钟（最少 30）</h5><div class="ltin"><input id="ce" type="number" min="30" value="${c.every}"></div>
+ <h5>不回复时最多连发几条（0 为不限）</h5><div class="ltin"><input id="cm" type="number" min="0" value="${c.max??3}"></div>
+ <label class="ltau"><input type="checkbox" id="cq" ${c.quiet?'checked':''}> 23 点到 8 点不打扰</label>
+ <h5>手机通知（可不填）</h5><div class="ltin"><input id="cn" placeholder="Bark 链接或 https://ntfy.sh/你的频道" value="${esc(c.notify)}"></div>
+ <p>同步会把所选角色的设定、最近 12 条聊天和模型密钥存进你自己的 KV。每条消息都会调用模型；</p>
+ <button class="btn" id="cs">保存并同步</button><div class="row2"><button class="btn g" id="ct">发一条测试</button><button class="btn g" id="cp">拉取消息</button></div>`;
+ const $$=s=>p.querySelector(s);
+ const keep=()=>{let u=$$('#cu').value.trim().replace(/\/+$/,'');if(u&&!/^https?:/.test(u))u='https://'+u;c.url=u;c.every=Math.max(30,+$$('#ce').value||180);c.quiet=$$('#cq').checked?1:0;c.max=Math.max(0,+$$('#cm').value||0);c.notify=$$('#cn').value.trim();c.roles=[...p.querySelectorAll('[data-w]:checked')].map(x=>x.dataset.w);save()};
+ const run=f=>async()=>{keep();try{await f()}catch(e){toast(e.message==='Failed to fetch'?'连不上，请检查网址和部署':e.message)}};
+ p.onchange=keep;$$('#cb').onclick=()=>{keep();p.remove()};
+ p.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>copy(b.dataset.c==='code'?document.getElementById('wkSrc').textContent.replace('__TOKEN__',c.token):b.dataset.c));
+ $$('#cs').onclick=run(async()=>{const n=await sync();toast(n?'已同步 '+n+' 个角色':'没有可同步的角色：请勾选角色并配置模型')});
+ $$('#ct').onclick=run(async()=>{if(!await sync())throw new Error('请先勾选角色并配置模型');toast('正在生成…');await call('/test',{});if(!await pull())toast('已发送，稍后再拉取一次')});
+ $$('#cp').onclick=run(async()=>{if(!await pull())toast('暂时没有新消息')});
+ document.getElementById('app').appendChild(p)};
+const auto=()=>{if(!S.cloud||!S.cloud.url)return;const f=document.visibilityState==='hidden'?sync():pull().then(sync);f.catch(()=>{})};
+document.addEventListener('visibilitychange',auto);setTimeout(auto,1500);
+})();
+/* ===== 世界书 ===== */
+const WB=()=>S.wb||(S.wb=[]),wbId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const wbHit=(k,text)=>{const r=k.match(/^\/(.+)\/([a-z]*)$/);if(r)try{return new RegExp(r[1],r[2].replace('g','')).test(text)}catch(e){}return text.toLowerCase().includes(k.toLowerCase())};
+const WBO=()=>S.wbo||(S.wbo={depth:6,max:0,rec:1});
+const wbText=(w,L,pos)=>{const o=WBO();const text=(L||[]).filter(m=>!m.err).slice(-Math.max(1,o.depth)).map(m=>m.t).join('\n');
+ let pool=[];WB().filter(b=>b.on&&(!b.who.length||b.who.includes(w))).forEach(b=>b.entries.forEach(e=>{if(e.on&&e.content)pool.push(e)}));
+ const hit=[];let scan=text;for(let r=0;r<(o.rec?4:1);r++){const got=pool.filter(e=>e.constant||e.keys.some(k=>wbHit(k,scan))&&(!e.sec.length||e.sec.some(k=>wbHit(k,scan))));if(!got.length)break;pool=pool.filter(e=>!got.includes(e));got.forEach(e=>{if(Math.random()*100<(e.prob??100))hit.push(e)});scan=text+'\n'+hit.map(e=>e.content).join('\n')}
+ let n=0;const out=hit.sort((a,b)=>a.order-b.order).filter(e=>pos===undefined||(e.pos||0)===pos).filter(e=>!o.max||(n+=e.content.length)<=o.max).map(e=>e.content.replace(/\{\{char\}\}/gi,()=>w).replace(/\{\{user\}\}/gi,()=>chS().me||'我'));
+ return out.length?'\n\n【世界书设定】以下是这个世界里的事实，请自然遵循，不要直接复述：\n'+out.join('\n'):''};
+const wbMem=memP;memP=function(who,L){return wbMem.apply(this,arguments)+(memP.skip?'':wbText(who,L,1))};
+const wbList=v=>Array.isArray(v)?v.filter(Boolean).map(String):String(v||'').split(/[,，]/).map(x=>x.trim()).filter(Boolean);
+const wbImport=(j,file)=>{const src=j.data&&j.data.character_book||j.character_book||j,raw=src&&src.entries;if(!raw)throw 0;
+ const entries=Object.values(raw).map((e,i)=>({id:wbId()+i,name:e.comment||e.name||'',keys:wbList(e.key||e.keys),sec:e.selective===false?[]:wbList(e.keysecondary||e.secondary_keys),content:String(e.content||''),constant:!!e.constant,on:e.disable!==true&&e.enabled!==false,order:+(e.order??e.insertion_order??100),prob:e.useProbability===false?100:+(e.probability??e.extensions?.probability??100),pos:e.position===0||e.position==='before_char'?0:1,raw:e}));
+ WB().push({id:wbId(),name:src.name||file.replace(/\.json$/i,''),on:1,who:[],entries});save();return entries.length};
+const wbPng=async f=>{const b=new Uint8Array(await f.arrayBuffer()),dv=new DataView(b.buffer),td=new TextDecoder(),found={};for(let i=8;i+12<=b.length;){const n=dv.getUint32(i);if(td.decode(b.subarray(i+4,i+8))==='tEXt'){const d=b.subarray(i+8,i+8+n),z=d.indexOf(0);found[td.decode(d.subarray(0,z))]=td.decode(d.subarray(z+1))}i+=12+n}
+ const v=found.ccv3||found.chara;if(!v)throw 0;return JSON.parse(td.decode(Uint8Array.from(atob(v),c=>c.charCodeAt(0))))};
+window.wbPage=()=>{const p=document.createElement('div');p.className='lsp wbp';let book=null,entry=null;
+ const $$=s=>p.querySelector(s),head=t=>`<header><button data-x="back" aria-label="返回">‹</button><b>${t}</b></header>`;
+ const row=(x,title,sub)=>`<div class="wbr"><button data-open="${x.id}"><b>${esc(title)}</b><span>${esc(sub)}</span></button><input type="checkbox" data-on="${x.id}" aria-label="启用" ${x.on?'checked':''}></div>`;
+ const draw=()=>{
+  if(entry){const e=entry;p.innerHTML=head('编辑条目')+`<label>标题<input id="en" value="${esc(e.name)}"></label><label>关键词（逗号分隔）<input id="ek" value="${esc(e.keys.join('，'))}"></label><label>次要关键词（可空，填了要同时命中一个）<input id="es" value="${esc(e.sec.join('，'))}"></label><label>内容<textarea id="ec" rows="9">${esc(e.content)}</textarea></label><label>顺序（小的排前面）<input id="eo" type="number" value="${e.order}"></label><label>触发概率 %<input id="ep" type="number" min="0" max="100" value="${e.prob??100}"></label><label class="ltau"><input type="checkbox" id="eb" ${e.pos===0?'checked':''}> 放在角色设定前面</label><label class="ltau"><input type="checkbox" id="ea" ${e.constant?'checked':''}> 常驻（不需要关键词）</label><button class="btn" data-x="saveE">保存条目</button><button class="btn g" data-x="delE">删除条目</button>`}
+  else if(book){const b=book,roles=Object.keys(chS().h).filter(w=>!isG(w));p.innerHTML=head('世界书')+`<label>名称<input id="bn" value="${esc(b.name)}"></label><h5>给谁用（都不选就是所有角色）</h5>${roles.map(w=>`<label class="ltau"><input type="checkbox" data-w="${esc(w)}" ${b.who.includes(w)?'checked':''}> ${esc(w)}</label>`).join('')}<h5>条目</h5>${b.entries.map(e=>row(e,e.name||e.keys[0]||'未命名条目',e.constant?'常驻':e.keys.join('、')||'没有关键词，不会触发')).join('')}<button class="btn" data-x="addE">新建条目</button><div class="row2"><button class="btn g" data-x="exp">导出</button><button class="btn g" data-x="delB">删除世界书</button></div>`}
+  else p.innerHTML=head('世界书')+(WB().map(b=>row(b,b.name,b.entries.length+' 条 · '+(b.who.join('、')||'所有角色'))).join('')||'<p>还没有世界书。新建一本，或导入酒馆的 JSON 文件。</p>')+`<button class="btn" data-x="addB">新建世界书</button><button class="btn g" data-x="imp">导入 JSON 或 PNG 角色卡</button><h5>扫描设置</h5><label>扫描最近几条消息<input type="number" data-o="depth" value="${WBO().depth}"></label><label>总字数上限（0 为不限）<input type="number" data-o="max" value="${WBO().max}"></label><label class="ltau"><input type="checkbox" data-o="rec" ${WBO().rec?'checked':''}> 递归触发（条目内容可以带出其他条目）</label><input type="file" id="wf" accept=".json,.png,application/json,image/png" hidden>`};
+ let armed='';
+ p.onclick=ev=>{const t=ev.target.closest('[data-x],[data-open]');if(!t)return;const x=t.dataset.x,id=t.dataset.open;
+  if(id){if(book)entry=book.entries.find(e=>e.id===id);else book=WB().find(b=>b.id===id)}
+  else if(x==='back'){if(entry)entry=null;else if(book)book=null;else return p.remove()}
+  else if(x==='addB'){book={id:wbId(),name:'新世界书',on:1,who:[],entries:[]};WB().push(book)}
+  else if(x==='addE'){entry={id:wbId(),name:'',keys:[],sec:[],content:'',constant:false,on:true,order:100,prob:100,pos:1};book.entries.push(entry)}
+  else if(x==='saveE'){Object.assign(entry,{name:$$('#en').value.trim(),keys:wbList($$('#ek').value),sec:wbList($$('#es').value),content:$$('#ec').value,order:+$$('#eo').value||0,constant:$$('#ea').checked,prob:Math.min(100,Math.max(0,+$$('#ep').value)),pos:$$('#eb').checked?0:1});entry=null;toast('已保存')}
+  else if(x==='delE'||x==='delB'){if(armed!==x){armed=x;t.textContent='再点一次确认删除';return}if(x==='delE'){book.entries=book.entries.filter(e=>e!==entry);entry=null}else{S.wb=WB().filter(b=>b!==book);book=null}}
+  else if(x==='imp')return $$('#wf').click();
+  else if(x==='exp'){const entries={};book.entries.forEach((e,i)=>entries[i]={...e.raw,uid:i,comment:e.name,key:e.keys,keysecondary:e.sec,selective:true,content:e.content,constant:e.constant,disable:!e.on,order:e.order,position:e.pos?1:0,probability:e.prob??100,useProbability:true});const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({name:book.name,entries},null,2)],{type:'application/json'}));a.download=book.name+'.json';a.click();return}
+  armed='';save();draw()};
+ p.onchange=async ev=>{const t=ev.target;
+  if(t.dataset.o){WBO()[t.dataset.o]=t.type==='checkbox'?+t.checked:Math.max(0,+t.value||0);save();return}
+  if(t.id==='wf'){try{const f=t.files[0],j=/\.png$/i.test(f.name)?await wbPng(f):JSON.parse(await f.text());toast('已导入 '+wbImport(j,f.name.replace(/\.png$/i,''))+' 条')}catch(e){toast('导入失败：文件里没有找到世界书')}draw();return}
+  if(t.dataset.on)(book?book.entries:WB()).find(i=>i.id===t.dataset.on).on=t.checked;
+  else if(t.dataset.w!==undefined)book.who=[...p.querySelectorAll('[data-w]:checked')].map(i=>i.dataset.w);
+  else if(t.id==='bn')book.name=t.value.trim()||'新世界书';else return;save()};
+ draw();document.getElementById('app').appendChild(p)};
+/* ===== 预设与正则 ===== */
+function PS(){return S.ps||(S.ps={list:[],cur:'',rx:[]})}
+const psText=(w,pos)=>{const P=PS(),p=P.list.find(x=>x.id===P.cur);if(!p)return'';const t=p.items.filter(i=>i.on&&i.content&&(pos===undefined||i.pos===pos)).map(i=>i.content.replace(/\{\{char\}\}/gi,()=>w).replace(/\{\{user\}\}/gi,()=>chS().me||'我').replace(/\{\{\/\/[\s\S]*?\}\}/g,'')).join('\n').trim();return t?(pos?'\n\n':'')+t+(pos===0?'\n\n':''):''};
+/* where: save 写入聊天记录，view 只改显示，send 只改发给模型的内容 */
+function rxRun(text,from,where){let out=String(text??'');PS().rx.forEach(r=>{if(!r.on||!r.place.includes(from))return;
+ const ok=where==='view'?r.view||(from===1&&!r.view&&!r.send):where==='send'?r.send||(from===1&&!r.view&&!r.send):from===2&&!r.view&&!r.send;if(!ok)return;
+ try{const m=r.find.match(/^\/([\s\S]+)\/([a-z]*)$/),re=m?new RegExp(m[1],m[2]):new RegExp(r.find,'g');out=out.replace(re,(...a)=>r.rep.replace(/\{\{match\}\}/gi,'$0').replace(/\$(\d+)/g,(_,n)=>{let v=a[+n]??'';if(typeof v!=='string')v='';(r.trim||[]).forEach(t=>v=v.split(t).join(''));return v}))}catch(e){}});return out}
+const psImport=(j,file)=>{const name=file.replace(/\.json$/i,''),one=Array.isArray(j)?j:[j];
+ const rx=one.filter(x=>x&&x.findRegex!==undefined).concat(j.extensions?.regex_scripts||[]);
+ rx.forEach(x=>PS().rx.push({id:wbId(),name:x.scriptName||name,find:x.findRegex,rep:x.replaceString||'',place:x.placement||[2],on:!x.disabled,view:!!x.markdownOnly,send:!!x.promptOnly,trim:x.trimStrings||[]}));
+ let n=0;if(Array.isArray(j.prompts)){const all=j.prompt_order||[],ord=(all.find(o=>o.character_id===100001)||all[0]||{}).order||j.prompts.map(p=>({identifier:p.identifier,enabled:p.enabled!==false}));
+  let pos=0;const items=[];ord.forEach(o=>{if(o.identifier==='charDescription'||o.identifier==='chatHistory')pos=1;const p=j.prompts.find(x=>x.identifier===o.identifier);if(p&&!p.marker&&p.content)items.push({id:wbId(),name:p.name||o.identifier,content:p.content,on:!!o.enabled,pos})});
+  const id=wbId();PS().list.push({id,name,items});PS().cur=id;n=items.length}
+ if(!n&&!rx.length)throw 0;save();return `${n} 条提示词，${rx.length} 条正则`};
+window.psPage=()=>{const p=document.createElement('div');p.className='lsp wbp';let ed=null,kind='';
+ const $$=s=>p.querySelector(s),cur=()=>PS().list.find(x=>x.id===PS().cur);
+ const row=(k,x,sub)=>`<div class="wbr"><button data-k="${k}" data-open="${x.id}"><b>${esc(x.name||'未命名')}</b><span>${esc(sub)}</span></button><input type="checkbox" data-k="${k}" data-on="${x.id}" aria-label="启用" ${x.on?'checked':''}></div>`;
+ const head=t=>`<header><button data-x="back" aria-label="返回">‹</button><b>${t}</b></header>`;
+ const draw=()=>{if(ed){const i=kind==='i';p.innerHTML=head(i?'编辑提示词':'编辑正则')+`<label>名称<input id="a" value="${esc(ed.name)}"></label>`+(i?`<label>内容<textarea id="b" rows="12">${esc(ed.content)}</textarea></label><label class="ltau"><input type="checkbox" id="c" ${ed.pos===0?'checked':''}> 放在角色设定前面</label>`:`<label>查找（/表达式/g）<input id="b" value="${esc(ed.find)}"></label><label>替换为<textarea id="d" rows="4">${esc(ed.rep)}</textarea></label>`+[['u','作用于我的消息',ed.place.includes(1)],['c','作用于角色回复',ed.place.includes(2)],['v','只改显示',ed.view],['s','只改发给模型的内容',ed.send]].map(([k,l,v])=>`<label class="ltau"><input type="checkbox" id="${k}" ${v?'checked':''}> ${l}</label>`).join(''))+`<button class="btn" data-x="save">保存</button><button class="btn g" data-x="del">删除</button>`;return}
+  const c=cur();p.innerHTML=head('预设与正则')+`<h5>当前预设</h5><label><select id="sel" class="in"><option value="">不使用</option>${PS().list.map(x=>`<option value="${x.id}" ${x.id===PS().cur?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>${c?c.items.map(i=>row('i',i,i.content.slice(0,40))).join(''):''}<div class="row2"><button class="btn g" data-x="addI">新建提示词</button><button class="btn g" data-x="delP">删除当前预设</button></div>
+  <h5>正则</h5>${PS().rx.map(r=>row('r',r,r.find)).join('')||'<p>还没有正则</p>'}<button class="btn g" data-x="addR">新建正则</button><button class="btn" data-x="imp">导入酒馆预设或正则 JSON</button><input type="file" id="f" accept=".json,application/json" hidden>`};
+ let armed='';
+ p.onclick=ev=>{const t=ev.target.closest('[data-x],[data-open]');if(!t)return;const x=t.dataset.x;
+  if(t.dataset.open){kind=t.dataset.k;ed=(kind==='i'?cur().items:PS().rx).find(i=>i.id===t.dataset.open)}
+  else if(x==='back'){if(!ed)return p.remove();ed=null}
+  else if(x==='addI'){let c=cur();if(!c){c={id:wbId(),name:'我的预设',items:[]};PS().list.push(c);PS().cur=c.id}kind='i';ed={id:wbId(),name:'',content:'',on:true,pos:1};c.items.push(ed)}
+  else if(x==='addR'){kind='r';ed={id:wbId(),name:'',find:'',rep:'',place:[2],on:true,view:false,send:false};PS().rx.push(ed)}
+  else if(x==='save'){ed.name=$$('#a').value.trim();if(kind==='i'){ed.content=$$('#b').value;ed.pos=$$('#c').checked?0:1}else Object.assign(ed,{find:$$('#b').value,rep:$$('#d').value,place:[$$('#u').checked&&1,$$('#c').checked&&2].filter(Boolean),view:$$('#v').checked,send:$$('#s').checked});ed=null;toast('已保存')}
+  else if(x==='del'||x==='delP'){if(x==='delP'&&!cur())return;if(armed!==x){armed=x;t.textContent='再点一次确认删除';return}if(x==='delP'){PS().list=PS().list.filter(i=>i!==cur());PS().cur=''}else{if(kind==='i')cur().items=cur().items.filter(i=>i!==ed);else PS().rx=PS().rx.filter(i=>i!==ed);ed=null}}
+  else if(x==='imp')return $$('#f').click();
+  armed='';save();draw();try{rChat()}catch(e){}};
+ p.onchange=async ev=>{const t=ev.target;if(t.id==='sel')PS().cur=t.value;else if(t.dataset.on)(t.dataset.k==='i'?cur().items:PS().rx).find(i=>i.id===t.dataset.on).on=t.checked;
+  else if(t.id==='f'){try{toast('已导入 '+psImport(JSON.parse(await t.files[0].text()),t.files[0].name))}catch(e){toast('导入失败：不是酒馆预设或正则 JSON')}}else return;save();draw();try{rChat()}catch(e){}};
+ draw();document.getElementById('app').appendChild(p)};
+/* ===== 回复开关与线下模式 ===== */
+function OFF(){return S.off||(S.off={})}
+var frameH;
+function longBody(m){frameH=frameH||{};const v=rxRun(m.t,2,'view').replace(/```(?:html)?\s*\n?/gi,'');
+ if(!/<(!doctype|html|body|div|details|style|table|span|p|section|font|center|svg|ul|ol|h[1-6]|br|b|i|img)\b[^>]*>/i.test(v))return `<span class='u lt-x'>${esc(v)}</span>`;
+ const doc=`<meta charset="utf-8"><body style="margin:0;display:flow-root;font:15px/1.7 system-ui;white-space:pre-line;word-break:break-word;color:${getComputedStyle(q('#app')).color}">${v.replace(/>\s*\n\s*</g,'><')}<script>new ResizeObserver(()=>parent.postMessage({dzh:document.body.scrollHeight,id:${+m.id||0}},'*')).observe(document.body)<\/script>`;
+ return `<iframe class='hm' data-h='${+m.id||0}' sandbox='allow-scripts' style='height:${frameH[m.id]||80}px' srcdoc="${doc.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}"></iframe>`}
+window.addEventListener('message',e=>{const d=e.data;if(!d||!d.dzh)return;const f=[...document.querySelectorAll('iframe.hm')].find(x=>x.contentWindow===e.source);if(f){const h=+d.dzh+4;(frameH=frameH||{})[f.dataset.h]=h;f.style.height=h+'px'}});
+const askReply=async()=>{const c=chS(),who=c.who,L=c.h[who]||[];if(stOf(who).busy)return toast('对方还在回复中…');if(!L.length||!L[L.length-1].me)return toast('先发一条消息');try{await mvPre(who)}catch(e){}await gen(who)};
+{let lt=0;const tap=e=>{const a=e.target.closest('#chPa,#msgs .gr.th .av');if(!a||isG(chS().who))return;const n=Date.now();if(n-lt<420){lt=0;askReply()}else lt=n};
+ q('#chPa').addEventListener('click',tap);q('#msgs').addEventListener('click',tap)}
+(()=>{const box=q('.ch-in'),bar=document.createElement('div');bar.className='mdbar';
+ bar.innerHTML='<button data-t="go">让TA回复</button><button data-t="off">线下模式</button><button data-t="auto">发完即回</button>';
+ const upd=()=>{const w=chS().who;bar.children[1].classList.toggle('on',!!OFF()[w]);bar.children[1].hidden=isG(w);bar.children[2].classList.toggle('on',!!S.autoReply)};
+ bar.onclick=e=>{const t=e.target.dataset.t;if(!t)return;if(t==='go')return askReply();if(t==='off'){const w=chS().who;OFF()[w]=OFF()[w]?0:1;toast(OFF()[w]?'线下模式：长文回复':'线上模式：像发消息一样连发')}else S.autoReply=S.autoReply?0:1;save();upd()};
+ box.insertBefore(bar,box.querySelector('.ib'));new MutationObserver(upd).observe(q('#msgs'),{childList:true});upd()})();
 })();
 </script>
 <script>
@@ -2096,5 +2363,94 @@ L.addEventListener('scroll',()=>bar.classList.toggle('stuck',L.scrollTop>4),{pas
 
 </script>
 
+<script type="text/plain" id="wkSrc">const TOKEN = "__TOKEN__";
+const H = {"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"Authorization,Content-Type","Access-Control-Allow-Methods":"GET,POST,OPTIONS"};
+const out = (d, s = 200) => new Response(JSON.stringify(d), {status: s, headers: {...H, "Content-Type":"application/json"}});
+const read = async (env, k, d) => JSON.parse((await env.BUZZY_KV.get(k)) || "null") || d;
+
+async function ask(api, sys, msgs) {
+  let url = api.url, headers = {"Content-Type":"application/json"}, body;
+  if (api.type === "anthropic") {
+    headers["x-api-key"] = api.key; headers["anthropic-version"] = "2023-06-01";
+    body = {model: api.model, max_tokens: 400, system: sys, messages: msgs};
+  } else if (api.type === "gemini") {
+    url += "/" + api.model + ":generateContent?key=" + api.key;
+    body = {systemInstruction:{parts:[{text:sys}]}, contents: msgs.map(m => ({role: m.role === "user" ? "user" : "model", parts:[{text:m.content}]}))};
+  } else {
+    if (api.type === "azure") headers["api-key"] = api.key; else if (api.key) headers.Authorization = "Bearer " + api.key;
+    body = {model: api.model, max_tokens: 400, messages: [{role:"system",content:sys}, ...msgs]};
+  }
+  const r = await fetch(url, {method:"POST", headers, body: JSON.stringify(body)});
+  if (!r.ok) throw new Error("模型接口返回 " + r.status);
+  const j = await r.json();
+  if (api.type === "anthropic") return j.content.map(c => c.text || "").join("");
+  if (api.type === "gemini") return j.candidates[0].content.parts.map(p => p.text || "").join("");
+  return j.choices[0].message.content;
+}
+
+async function send(env, state, role) {
+  const inbox = await read(env, "CLOUD_INBOX", []);
+  const msgs = role.history.concat(inbox.filter(x => x.who === role.name).map(x => ({role:"assistant", content:x.t})));
+  const now = new Date(Date.now() - state.tz * 60000).toISOString().slice(0, 16).replace("T", " ");
+  msgs.push({role:"user", content:"（系统：现在是 " + now + "，我暂时没有找你。请按你的角色主动给我发一两句消息，不要提到系统提示，不要用方括号指令。）"});
+  while (msgs.length && msgs[0].role !== "user") msgs.shift();
+  const merged = [];
+  for (const m of msgs) { const p = merged[merged.length - 1]; if (p && p.role === m.role) p.content += "\n" + m.content; else merged.push({...m}); }
+  const t = String(await ask(role.api, role.sys, merged)).replace(/\[[^\]]*\]/g, "").trim();
+  if (!t) return;
+  inbox.push({id: crypto.randomUUID(), who: role.name, t, ts: Date.now()});
+  await env.BUZZY_KV.put("CLOUD_INBOX", JSON.stringify(inbox.slice(-100)));
+  const n = state.notify || "";
+  try {
+    const u = new URL(n);
+    if (u.hostname === "ntfy.sh") await fetch("https://ntfy.sh", {method:"POST", body: JSON.stringify({topic: u.pathname.slice(1), title: role.name, message: t})});
+    else await fetch(n.replace(/\/$/, ""), {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({title: role.name, body: t})});
+  } catch (e) {}
+}
+
+export default {
+  async fetch(req, env) {
+    if (req.method === "OPTIONS") return new Response(null, {headers: H});
+    if (req.headers.get("Authorization") !== "Bearer " + TOKEN) return out({error:"口令不对"}, 401);
+    if (!env.BUZZY_KV) return out({error:"还没绑定 BUZZY_KV"}, 500);
+    const path = new URL(req.url).pathname;
+    try {
+      if (path === "/sync") { await env.BUZZY_KV.put("CLOUD_STATE", await req.text()); return out({ok:1}); }
+      if (path === "/inbox") return out(await read(env, "CLOUD_INBOX", []));
+      if (path === "/ack") {
+        const {ids} = await req.json();
+        const left = (await read(env, "CLOUD_INBOX", [])).filter(x => !ids.includes(x.id));
+        await env.BUZZY_KV.put("CLOUD_INBOX", JSON.stringify(left)); return out({ok:1});
+      }
+      if (path === "/test") {
+        const s = await read(env, "CLOUD_STATE", null);
+        if (!s || !s.roles.length) return out({error:"先在小手机里同步一次"}, 400);
+        await send(env, s, s.roles[0]); return out({ok:1});
+      }
+      return out({ok:1});
+    } catch (e) { return out({error: e.message}, 500); }
+  },
+  async scheduled(event, env) {
+    const s = await read(env, "CLOUD_STATE", null);
+    if (!s) return;
+    const hour = new Date(Date.now() - s.tz * 60000).getUTCHours();
+    if (s.quiet && (hour >= 23 || hour < 8)) return;
+    const next = await read(env, "CLOUD_NEXT", {});
+    for (const r of s.roles) {
+      const p = next[r.name] || {t:0, n:0, j:1};
+      const count = p.t > r.lastUser ? p.n : 0;
+      if ((s.max ?? 3) > 0 && count >= (s.max ?? 3) || Date.now() - Math.max(p.t, r.last) < s.every * 60000 * p.j) continue;
+      next[r.name] = {t: Date.now(), n: count + 1, j: 1 + Math.random() / 2};
+      await env.BUZZY_KV.put("CLOUD_NEXT", JSON.stringify(next));
+      await send(env, s, r);
+      return;
+    }
+  }
+};
+</script>
+<style>.cld ol{padding-left:20px}.cld li{margin:18px 0}.cld .ltin input{height:44px}.cld .btn{margin-top:6px}</style>
+<style>.wfb{border:0;background:none;color:var(--sub);padding:4px 10px;border-radius:10px}.wfb.on{background:var(--gray);color:var(--ink)}</style>
+<style>.wbp label{display:block;font-size:13px;color:var(--sub);margin:12px 0}.wbp input:not([type=checkbox]):not([type=file]),.wbp textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:none;color:var(--ink);font:inherit;font-size:15px}.wbp .btn{margin-top:10px}.wbr{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}.wbr button{flex:1;min-width:0;text-align:left;border:0;background:none;color:inherit;padding:12px 0}.wbr span{display:block;font-size:12px;color:var(--sub);margin-top:3px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}</style>
+<style>.mdbar{display:flex;gap:8px;padding:0 0 6px}.mdbar button{border:1px solid var(--line);background:none;color:var(--sub);border-radius:14px;padding:5px 12px;font-size:12.5px}.mdbar button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.bb.lg{max-width:92%}.lt-x{white-space:pre-wrap}.bb.lg:has(iframe){width:92%;padding:10px}iframe.hm{display:block;width:100%;border:0;background:transparent}</style>
 </body>
 </html>
