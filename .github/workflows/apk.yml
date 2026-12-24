@@ -14,12 +14,241 @@ jobs:
         with: { path: ~/.android/debug.keystore, key: debug-keystore-v1 }
       - run: |
           mkdir -p www ~/.android && cp index.html www/
+          curl -fsSL -o www/silent.mp3 'https://imgbed.heliar.top/i/93zdMSNlbJNb3T6R_93zdMSNlbJNb3T6R_%E9%9D%99%E9%9F%B330min.mp3' || echo "静音文件下载失败"
           npm init -y
-          npm i @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/local-notifications@7
+          npm i @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/local-notifications@7 @capacitor/app@7 @capacitor-community/keep-awake@7 @capawesome/capacitor-torch@7
+          npm i @capacitor-community/screen-brightness@7 || echo "亮度插件安装失败，跳过"
           test -f ~/.android/debug.keystore || keytool -genkeypair -keystore ~/.android/debug.keystore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug"
           npx cap init weizhie app.weizhie.home --web-dir www
+          node -e "const f=require('fs'),c=JSON.parse(f.readFileSync('capacitor.config.json'));c.server={allowNavigation:['discord.com','*.discord.com']};f.writeFileSync('capacitor.config.json',JSON.stringify(c))"
           npx cap add android
           sed -i 's|<string name="app_name">.*</string>|<string name="app_name">未知噩</string>|;s|<string name="title_activity_main">.*</string>|<string name="title_activity_main">未知噩</string>|' android/app/src/main/res/values/strings.xml
+          sed -i 's|<application|<uses-permission android:name="android.permission.VIBRATE" />\n    <uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />\n    <uses-permission android:name="android.permission.FLASHLIGHT" />\n    <application|' android/app/src/main/AndroidManifest.xml
+          J=android/app/src/main/java/app/weizhie/home
+          cat > $J/MainActivity.java <<'EOF'
+          package app.weizhie.home;
+          import android.os.Bundle;
+          import com.getcapacitor.BridgeActivity;
+          public class MainActivity extends BridgeActivity {
+            @Override public void onCreate(Bundle b) { registerPlugin(ScreenPlugin.class); super.onCreate(b); }
+          }
+          EOF
+          cat > $J/ScreenPlugin.java <<'EOF'
+          package app.weizhie.home;
+          import android.content.Intent;
+          import android.os.*;
+          import android.provider.Settings;
+          import com.getcapacitor.*;
+          import com.getcapacitor.annotation.CapacitorPlugin;
+          @CapacitorPlugin(name = "Screen")
+          public class ScreenPlugin extends Plugin {
+            private void run(PluginCall c, boolean act) {
+              new Handler(Looper.getMainLooper()).post(() -> {
+                if (ScreenService.me == null) { c.reject("无障碍权限没有开启"); return; }
+                try { if (act) ScreenService.me.act(c); else ScreenService.me.read(c); }
+                catch (Exception e) { c.reject("操作失败"); }
+              });
+            }
+            static ScreenPlugin self;
+            @Override public void load() { self = this; }
+            void emit(String action, String text) { notifyListeners("bubble", new JSObject().put("action", action).put("text", text)); }
+            @PluginMethod public void apps(PluginCall c) {
+              android.content.pm.PackageManager pm = getContext().getPackageManager();
+              JSArray list = new JSArray();
+              for (android.content.pm.ResolveInfo r : pm.queryIntentActivities(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0))
+                list.put(new JSObject().put("pkg", r.activityInfo.packageName).put("name", r.loadLabel(pm).toString()));
+              c.resolve(new JSObject().put("list", list));
+            }
+            @PluginMethod public void launch(PluginCall c) {
+              Intent i = getContext().getPackageManager().getLaunchIntentForPackage(c.getString("pkg", ""));
+              if (i == null || ScreenService.me == null) { c.reject("打不开这个应用"); return; }
+              ScreenService.me.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); c.resolve();
+            }
+            @PluginMethod public void bubble(PluginCall c) { ui(c, () -> ScreenService.me.bubble(c.getString("who", ""))); }
+            @PluginMethod public void say(PluginCall c) { ui(c, () -> ScreenService.me.say(c.getString("text", ""))); }
+            private void ui(PluginCall c, Runnable r) {
+              new Handler(Looper.getMainLooper()).post(() -> {
+                if (ScreenService.me == null) { c.reject("无障碍权限没有开启"); return; }
+                if (r == null) ScreenService.me.shot(c); else { r.run(); c.resolve(); }
+              });
+            }
+            @PluginMethod public void status(PluginCall c) { c.resolve(new JSObject().put("on", ScreenService.me != null)); }
+            @PluginMethod public void settings(PluginCall c) {
+              getContext().startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+              c.resolve();
+            }
+            @PluginMethod public void read(PluginCall c) { run(c, false); }
+            @PluginMethod public void shot(PluginCall c) { ui(c, null); }
+            @PluginMethod public void act(PluginCall c) { run(c, true); }
+          }
+          EOF
+          cat > $J/ScreenService.java <<'EOF'
+          package app.weizhie.home;
+          import android.accessibilityservice.*;
+          import android.app.AlertDialog;
+          import android.graphics.Path;
+          import android.os.*;
+          import android.view.*;
+          import android.view.accessibility.*;
+          import com.getcapacitor.*;
+          import java.util.*;
+          public class ScreenService extends AccessibilityService {
+            static ScreenService me;
+            private final List<AccessibilityNodeInfo> nodes = new ArrayList<>();
+            private boolean secret;
+            @Override protected void onServiceConnected() { me = this; }
+            @Override public boolean onUnbind(android.content.Intent i) { me = null; return false; }
+            @Override public void onAccessibilityEvent(AccessibilityEvent e) {}
+            @Override public void onInterrupt() {}
+            private android.widget.LinearLayout panel, box;
+            private android.widget.TextView dot, log;
+            private final StringBuilder chat = new StringBuilder();
+            private WindowManager.LayoutParams lp;
+            private void open(boolean on) {
+              panel.setVisibility(on ? View.VISIBLE : View.GONE);
+              dot.setVisibility(on ? View.GONE : View.VISIBLE);
+              lp.width = on ? (int) (getResources().getDisplayMetrics().widthPixels * .8f) : -2;
+              lp.flags = on ? WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL : WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE;
+              getSystemService(WindowManager.class).updateViewLayout(box, lp);
+            }
+            private android.widget.Button key(android.widget.LinearLayout row, String name, Runnable r) {
+              android.widget.Button b = new android.widget.Button(this);
+              b.setText(name); b.setOnClickListener(v -> r.run());
+              row.addView(b, new android.widget.LinearLayout.LayoutParams(0, -2, 1));
+              return b;
+            }
+            private void emit(String a, String x) { if (ScreenPlugin.self != null) ScreenPlugin.self.emit(a, x); }
+            void bubble(String who) {
+              WindowManager wm = getSystemService(WindowManager.class);
+              if (box != null) { wm.removeView(box); box = null; emit("stop", ""); return; }
+              android.content.Context c = new ContextThemeWrapper(this, android.R.style.Theme_DeviceDefault_Light);
+              box = new android.widget.LinearLayout(c); box.setOrientation(1);
+              dot = new android.widget.TextView(c); dot.setText(who.isEmpty() ? "聊" : who.substring(0, who.offsetByCodePoints(0, 1)));
+              dot.setTextColor(-1); dot.setTextSize(20); dot.setGravity(17); dot.setMinWidth(150); dot.setMinHeight(150);
+              android.graphics.drawable.GradientDrawable o = new android.graphics.drawable.GradientDrawable();
+              o.setShape(1); o.setColor(0xff111111); dot.setBackground(o); box.addView(dot);
+              panel = new android.widget.LinearLayout(c); panel.setOrientation(1); panel.setPadding(32, 24, 32, 24);
+              android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
+              g.setColor(0xfffcfcfc); g.setCornerRadius(56); panel.setBackground(g);
+              android.widget.TextView title = new android.widget.TextView(c); title.setText(who + "（点这里收起）"); title.setOnClickListener(v -> open(false)); panel.addView(title);
+              android.widget.ScrollView sc = new android.widget.ScrollView(c);
+              log = new android.widget.TextView(c); log.setTextSize(15); log.setText(chat); sc.addView(log);
+              panel.addView(sc, new android.widget.LinearLayout.LayoutParams(-1, 500));
+              android.widget.EditText in = new android.widget.EditText(c); in.setHint("私聊或交代任务"); panel.addView(in);
+              android.widget.LinearLayout row = new android.widget.LinearLayout(c); panel.addView(row);
+              key(row, "发送", () -> { String x = in.getText().toString().trim(); if (x.isEmpty()) return; in.setText(""); say("我：" + x); emit("send", x); });
+              key(row, "帮我做", () -> { String x = in.getText().toString().trim(); in.setText(""); open(false); emit("help", x); });
+              key(row, "共享", () -> { open(false); emit("share", ""); });
+              key(row, "停", () -> emit("stop", ""));
+            android.widget.LinearLayout row2 = new android.widget.LinearLayout(c); panel.addView(row2);
+            key(row2, "看画面", () -> { open(false); emit("look", ""); });
+            key(row2, "看视频", () -> { open(false); emit("watch", ""); });
+              box.addView(panel);
+              lp = new WindowManager.LayoutParams(-2, -2, WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY, WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE, -3);
+              lp.gravity = Gravity.TOP | Gravity.END; lp.y = 300;
+              final float[] p = new float[3];
+              dot.setOnTouchListener((v, e) -> {
+                if (e.getAction() == 0) { p[0] = e.getRawY(); p[1] = lp.y; p[2] = 0; }
+                else if (e.getAction() == 2 && Math.abs(e.getRawY() - p[0]) > 20) { p[2] = 1; lp.y = (int) (p[1] + e.getRawY() - p[0]); wm.updateViewLayout(box, lp); }
+                else if (e.getAction() == 1 && p[2] == 0) open(true);
+                return true;
+              });
+              panel.setVisibility(View.GONE); wm.addView(box, lp);
+            }
+            void say(String x) {
+              chat.append(x).append("\n\n");
+              if (chat.length() > 3000) chat.delete(0, chat.length() - 3000);
+              if (box == null) return;
+              log.setText(chat);
+              if (panel.getVisibility() != View.VISIBLE && !x.startsWith("我：")) android.widget.Toast.makeText(this, x, 1).show();
+            }
+            private String pkg() {
+              AccessibilityNodeInfo r = getRootInActiveWindow();
+              return r == null || r.getPackageName() == null ? "" : r.getPackageName().toString();
+            }
+            private void walk(AccessibilityNodeInfo n, StringBuilder out) {
+              if (n == null) return;
+              if (n.isPassword()) secret = true;
+              CharSequence t = n.getText() != null ? n.getText() : n.getContentDescription();
+              if (n.isVisibleToUser() && nodes.size() < 120 && (t != null || n.isClickable() || n.isEditable())) {
+                nodes.add(n);
+                out.append(nodes.size()).append(n.isEditable() ? " [输入框] " : n.isClickable() ? " [可点] " : " ").append(t == null ? "" : t).append('\n');
+              }
+              for (int i = 0; i < n.getChildCount(); i++) walk(n.getChild(i), out);
+            }
+            void shot(PluginCall c) {
+            if (Build.VERSION.SDK_INT < 30) { c.reject("截屏需要安卓 11 以上"); return; }
+            String p = pkg(), low = p.toLowerCase();
+            if (p.isEmpty() || p.equals(getPackageName()) || low.matches(".*(bank|wallet|alipay|pay|settings|packageinstaller).*")) { c.reject("这个页面不截屏"); return; }
+            nodes.clear(); secret = false; walk(getRootInActiveWindow(), new StringBuilder()); nodes.clear();
+            if (secret) { c.reject("屏幕上有密码框，不截屏"); return; }
+            takeScreenshot(Display.DEFAULT_DISPLAY, getMainExecutor(), new TakeScreenshotCallback() {
+              @Override public void onSuccess(ScreenshotResult r) {
+                android.graphics.Bitmap bm = android.graphics.Bitmap.wrapHardwareBuffer(r.getHardwareBuffer(), r.getColorSpace()).copy(android.graphics.Bitmap.Config.ARGB_8888, false);
+                r.getHardwareBuffer().close();
+                java.io.ByteArrayOutputStream o = new java.io.ByteArrayOutputStream();
+                bm.compress(android.graphics.Bitmap.CompressFormat.JPEG, 92, o);
+                c.resolve(new JSObject().put("data", android.util.Base64.encodeToString(o.toByteArray(), android.util.Base64.NO_WRAP)));
+              }
+              @Override public void onFailure(int code) { c.reject("截屏失败，稍后再试"); }
+            });
+          }
+          void read(PluginCall c) {
+              String p = pkg(), low = p.toLowerCase();
+              if (p.isEmpty() || p.equals(getPackageName())) { c.reject("请先切到别的应用"); return; }
+              if (low.matches(".*(bank|wallet|alipay|pay|settings|packageinstaller).*")) { c.reject("支付、银行和设置类应用不读取"); return; }
+              nodes.clear(); secret = false;
+              StringBuilder out = new StringBuilder();
+              walk(getRootInActiveWindow(), out);
+              if (secret) { nodes.clear(); c.reject("屏幕上有密码框，不读取"); return; }
+              c.resolve(new JSObject().put("pkg", p).put("text", out.toString()));
+            }
+            private void done(PluginCall c, boolean ok) { c.resolve(new JSObject().put("ok", ok)); }
+            void act(PluginCall c) {
+              String type = c.getString("type", ""), text = c.getString("text", ""), from = c.getString("pkg", "");
+              if (!pkg().equals(from)) { c.reject("屏幕已经换了"); return; }
+              if (type.equals("返回")) { done(c, performGlobalAction(GLOBAL_ACTION_BACK)); return; }
+              if (type.endsWith("滑")) {
+                android.util.DisplayMetrics d = getResources().getDisplayMetrics();
+                float x = d.widthPixels / 2f, a = d.heightPixels * .7f, b = d.heightPixels * .3f;
+                Path path = new Path(); path.moveTo(x, type.equals("上滑") ? a : b); path.lineTo(x, type.equals("上滑") ? b : a);
+                done(c, dispatchGesture(new GestureDescription.Builder().addStroke(new GestureDescription.StrokeDescription(path, 0, 300)).build(), null, null));
+                return;
+              }
+              int n = c.getInt("n", 0) - 1;
+              if (n < 0 || n >= nodes.size()) { c.reject("找不到那个控件"); return; }
+              AccessibilityNodeInfo node = nodes.get(n);
+              CharSequence label = node.getText() != null ? node.getText() : node.getContentDescription();
+              AlertDialog dlg = new AlertDialog.Builder(new ContextThemeWrapper(this, android.R.style.Theme_DeviceDefault_Light_Dialog_Alert))
+                .setTitle(c.getString("who", "角色") + (type.equals("输入") ? " 想输入文字" : " 想点击"))
+                .setMessage(type.equals("输入") ? text : String.valueOf(label == null ? "第 " + (n + 1) + " 个控件" : label))
+                .setCancelable(false)
+                .setNegativeButton("停止", (d, w) -> done(c, false))
+                .setPositiveButton("允许", (d, w) -> new Handler(Looper.getMainLooper()).postDelayed(() -> {
+                  if (!pkg().equals(from) || !node.refresh()) { c.reject("屏幕已经换了"); return; }
+                  if (type.equals("输入")) {
+                    Bundle b = new Bundle(); b.putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, text);
+                    done(c, node.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, b));
+                  } else {
+                    AccessibilityNodeInfo x = node;
+                    while (x != null && !x.isClickable()) x = x.getParent();
+                    done(c, x != null && x.performAction(AccessibilityNodeInfo.ACTION_CLICK));
+                  }
+                }, 400)).create();
+              dlg.getWindow().setType(WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY);
+              dlg.show();
+            }
+          }
+          EOF
+          mkdir -p android/app/src/main/res/xml
+          cat > android/app/src/main/res/xml/screen_service.xml <<'EOF'
+          <accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+            android:accessibilityEventTypes="typeWindowStateChanged" android:accessibilityFeedbackType="feedbackGeneric"
+            android:canRetrieveWindowContent="true" android:canPerformGestures="true" android:canTakeScreenshot="true" android:description="@string/screen_desc"/>
+          EOF
+          sed -i 's|</resources>|<string name="screen_desc">让角色在你发起任务时读取屏幕，点击和输入前会先问你</string></resources>|' android/app/src/main/res/values/strings.xml
+          sed -i 's|<application|<queries><intent><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent></queries>\n    <application|' android/app/src/main/AndroidManifest.xml
+          sed -i 's|</application>|<service android:name=".ScreenService" android:exported="false" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"><intent-filter><action android:name="android.accessibilityservice.AccessibilityService"/></intent-filter><meta-data android:name="android.accessibilityservice" android:resource="@xml/screen_service"/></service></application>|' android/app/src/main/AndroidManifest.xml
           cd android && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with: { name: weizhie-apk, path: android/app/build/outputs/apk/debug/app-debug.apk }
