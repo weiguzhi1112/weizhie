@@ -249,6 +249,27 @@ jobs:
           sed -i 's|</resources>|<string name="screen_desc">让角色在你发起任务时读取屏幕，点击和输入前会先问你</string></resources>|' android/app/src/main/res/values/strings.xml
           sed -i 's|<application|<queries><intent><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent></queries>\n    <application|' android/app/src/main/AndroidManifest.xml
           sed -i 's|</application>|<service android:name=".ScreenService" android:exported="false" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"><intent-filter><action android:name="android.accessibilityservice.AccessibilityService"/></intent-filter><meta-data android:name="android.accessibilityservice" android:resource="@xml/screen_service"/></service></application>|' android/app/src/main/AndroidManifest.xml
+          # 应用图标：黑色渐变底 + 白色“噩”（和网页图标一致）
+          R=android/app/src/main/res
+          mkdir -p $R/drawable $R/mipmap-anydpi-v26
+          cat > $R/drawable/wz_fg.xml <<'EOF'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+            <path android:fillColor="#FFFFFF" android:pathData="M64.8 50.6V49.6H69.3V51.4H70.2C71.1 51.4 72.1 51.2 73 51L70.1 54.5H56.6V33.9H77.8C78.6 33.9 79.2 33.6 79.3 33C76.9 30.8 72.8 27.8 72.8 27.8L69.3 32.3H28L28.4 33.9H49.8V54.5H27.7L28.2 56.2H49.8V78.6H27L27.5 80.2H79.4C80.2 80.2 80.8 79.9 81 79.3C78.8 77.3 75.3 74.7 74.5 74C74.9 73.8 75.2 73.7 75.2 73.6V63.2C76.2 63 76.9 62.6 77.3 62.2L71.5 57.8L68.8 60.7H65.1L59 58.3V75.8H59.8C62.3 75.8 64.8 74.5 64.8 74V72.9H69.3V75H70.3C71.5 75 73 74.6 74 74.2L70.6 78.6H56.6V56.2H78.1C78.9 56.2 79.5 55.9 79.7 55.3C77.7 53.6 74.7 51.4 73.8 50.7C74.6 50.5 75.1 50.2 75.1 50V41.2C76.2 40.9 77 40.5 77.3 40.1L71.5 35.8L68.8 38.7H65.1L59 36.3V52.4H59.8C62.3 52.4 64.8 51.1 64.8 50.6ZM69.3 62.4V71.3H64.8V62.4ZM37.5 74.4V72.9H41.7V75.3H42.8C44.6 75.3 47.5 74.3 47.6 73.8V63C48.5 62.9 49.2 62.5 49.5 62.1L43.9 58L41.3 60.7H37.7L31.7 58.4V76.2H32.5C34.9 76.2 37.5 75 37.5 74.4ZM41.7 62.4V71.3H37.5V62.4ZM69.3 40.3V48H64.8V40.3ZM37.5 50.5V49.6H41.7V51.6H42.8C44.6 51.6 47.5 50.7 47.6 50.3V41C48.5 40.9 49.2 40.4 49.5 40.1L43.9 35.9L41.3 38.7H37.7L31.7 36.3V52.3H32.5C34.9 52.3 37.5 51 37.5 50.5ZM41.7 40.3V48H37.5V40.3Z"/>
+          </vector>
+          EOF
+          cat > $R/drawable/wz_bg.xml <<'EOF'
+          <shape xmlns:android="http://schemas.android.com/apk/res/android">
+            <gradient android:type="radial" android:centerX="0.8" android:centerY="0.15" android:gradientRadius="90dp" android:startColor="#7A7A7A" android:centerColor="#2A2A2A" android:endColor="#000000"/>
+          </shape>
+          EOF
+          for n in ic_launcher ic_launcher_round; do
+          cat > $R/mipmap-anydpi-v26/$n.xml <<'EOF'
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+            <background android:drawable="@drawable/wz_bg"/>
+            <foreground android:drawable="@drawable/wz_fg"/>
+          </adaptive-icon>
+          EOF
+          done
           cd android && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with: { name: weizhie-apk, path: android/app/build/outputs/apk/debug/app-debug.apk }
