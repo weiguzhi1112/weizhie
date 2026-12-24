@@ -1,1 +1,25 @@
-
+name: build-apk
+on: [push, workflow_dispatch]
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      # 尽量复用同一个签名，新版才能覆盖安装
+      - uses: actions/cache@v4
+        with: { path: ~/.android/debug.keystore, key: debug-keystore-v1 }
+      - run: |
+          mkdir -p www ~/.android && cp index.html www/
+          npm init -y
+          npm i @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/local-notifications@7
+          test -f ~/.android/debug.keystore || keytool -genkeypair -keystore ~/.android/debug.keystore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug"
+          npx cap init weizhie app.weizhie.home --web-dir www
+          npx cap add android
+          sed -i 's|<string name="app_name">.*</string>|<string name="app_name">未知噩</string>|;s|<string name="title_activity_main">.*</string>|<string name="title_activity_main">未知噩</string>|' android/app/src/main/res/values/strings.xml
+          cd android && ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        with: { name: weizhie-apk, path: android/app/build/outputs/apk/debug/app-debug.apk }
