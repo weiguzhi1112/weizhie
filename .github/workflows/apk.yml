@@ -12,12 +12,16 @@ jobs:
       # 尽量复用同一个签名，新版才能覆盖安装
       - uses: actions/cache@v4
         with: { path: ~/.android/debug.keystore, key: debug-keystore-v1 }
-      - run: |
+      - env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+        run: |
           mkdir -p www ~/.android && cp index.html www/
           curl -fsSL -o www/silent.mp3 'https://imgbed.heliar.top/i/93zdMSNlbJNb3T6R_93zdMSNlbJNb3T6R_%E9%9D%99%E9%9F%B330min.mp3' || echo "静音文件下载失败"
           npm init -y
-          npm i @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/local-notifications@7 @capacitor/app@7 @capacitor-community/keep-awake@7 @capawesome/capacitor-torch@7
+          npm i @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/local-notifications@7 @capacitor/app@7 @capacitor-community/keep-awake@7 @capawesome/capacitor-torch@7 @capacitor/filesystem@7 @capacitor/share@7
           npm i @capacitor-community/screen-brightness@7 || echo "亮度插件安装失败，跳过"
+          # 固定签名：设置了仓库密钥 KEYSTORE_B64 就用它
+          if [ -n "$KEYSTORE_B64" ]; then echo "$KEYSTORE_B64" | base64 -d > ~/.android/debug.keystore; echo "使用固定签名"; else echo "::warning::没有设置 KEYSTORE_B64，签名只靠缓存，可能变化"; fi
           test -f ~/.android/debug.keystore || keytool -genkeypair -keystore ~/.android/debug.keystore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug"
           npx cap init weizhie app.weizhie.home --web-dir www
           node -e "const f=require('fs'),c=JSON.parse(f.readFileSync('capacitor.config.json'));c.server={allowNavigation:['discord.com','*.discord.com']};f.writeFileSync('capacitor.config.json',JSON.stringify(c))"
