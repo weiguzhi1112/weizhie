@@ -1878,6 +1878,7 @@ P(/^(.+) · ((?:Sun|Mon|Tue|Wed|Thu|Fri|Sat) .+)$/,'$1 · $2','$1 · $2','$1 · 
 function tr(s,x){if(LANG==='en'||!s)return s;const d=DX[LANG];if(d[s]!=null)return d[s];if(x)return s;if(s.length>=20)for(const k in d)if(k.length>s.length&&k.startsWith(s))return d[k];for(const[re,t]of PT){const m=s.match(re);if(m)return t[LANG].replace(/\$(\d)/g,(x,i)=>tr(m[i]))}return s}
 const TSRC=new WeakMap(),AT=['placeholder','aria-label','title'];
 function tnode(n){const raw=n.nodeValue,v=raw.trim();if(!v)return;const r=TSRC.get(n),src=r&&raw===r.out?r.src:raw,sv=src.trim(),o=LANG==='en'?src:src.replace(sv,()=>tr(sv,n.parentNode&&n.parentNode.className=='u'));TSRC.set(n,{src,out:o});if(o!==raw)n.nodeValue=o}
+window.__i18n={get tr(){return tr},set tr(f){tr=f},get tnode(){return tnode},set tnode(f){tnode=f},get tattr(){return tattr},set tattr(f){tattr=f},get LANG(){return LANG},get TSRC(){return TSRC},get twalk(){return twalk}};
 function tattr(e){AT.forEach(a=>{if(!e.hasAttribute(a))return;const k=TSRC.get(e)||{},raw=e.getAttribute(a),r=k[a],src=r&&raw===r.out?r.src:raw,o=LANG==='en'?src:tr(src);k[a]={src,out:o};TSRC.set(e,k);if(o!==raw)e.setAttribute(a,o)})}
 function twalk(r){if(r.nodeType==3){tnode(r);return}if(r.nodeType!=1)return;tattr(r);r.childNodes.forEach(twalk)}
 const MOB=new MutationObserver(ms=>ms.forEach(m=>{if(m.type=='characterData')tnode(m.target);else if(m.type=='attributes')tattr(m.target);else m.addedNodes.forEach(twalk)}));
@@ -3084,7 +3085,7 @@ const cover=async f=>{try{const b=new Uint8Array(await f.slice(0,1<<20).arrayBuf
  while(p+10<end){const id=String.fromCharCode(b[p],b[p+1],b[p+2],b[p+3]);const fs=v==4?((b[p+4]&127)<<21)|((b[p+5]&127)<<14)|((b[p+6]&127)<<7)|(b[p+7]&127):(b[p+4]<<24|b[p+5]<<16|b[p+6]<<8|b[p+7])>>>0;if(!fs||!/^[A-Z0-9]{4}$/.test(id))break;
   if(id==='APIC'){let q=p+10+1,enc0=b[p+10];while(b[q])q++;q++;q++;if(enc0===1||enc0===2){while(!(b[q]===0&&b[q+1]===0))q+=2;q+=2}else{while(b[q])q++;q++}const mime=/png/i.test(String.fromCharCode(...b.slice(p+11,p+30)))?'image/png':'image/jpeg';return new Blob([b.slice(q,p+10+fs)],{type:mime})}p+=10+fs}}catch(e){}return null};
 const dur=f=>new Promise(ok=>{const a=new Audio(),u=URL.createObjectURL(f);a.preload='metadata';a.onloadedmetadata=()=>{ok(a.duration||0);URL.revokeObjectURL(u)};a.onerror=()=>ok(0);a.src=u});
-const inp=document.createElement('input');inp.type='file';inp.accept='audio/*,.mp3,.m4a,.flac,.wav,.ogg,.aac,.lrc';inp.multiple=true;inp.style.display='none';document.body.appendChild(inp);
+const inp=document.createElement('input');inp.type='file';inp.accept='audio/*,.mp3,.m4a,.flac,.wav,.ogg,.aac,.lrc';inp.multiple=true;inp.style.display='none';document.body.appendChild(inp);window.__imp=()=>inp.click();
 inp.onchange=async()=>{const all0=[...inp.files],fs=all0.filter(f=>!/\.lrc$/i.test(f.name)),LR={};inp.value='';let n=0;
  for(const f of all0.filter(f=>/\.lrc$/i.test(f.name)))LR[f.name.replace(/\.[^.]+$/,'')]=await f.text();
  for(const f of fs){try{const id='f'+Date.now()+n++;await idb('readwrite',o=>o.put(f,id));
@@ -3495,8 +3496,8 @@ async function draw(){const my=++nmv,fn=back[back.length-1];
  const set=h=>{if(my!==nmv)return false;box.innerHTML=`<div class="nh"><button id="nb" aria-label="返回">${back.length>1?'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>':'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'}</button><button id="ns" aria-label="设置" ${fn===setup||fn===toolbox?'hidden':''}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h10M18 8h2M4 16h2M10 16h10M16 6v4M8 14v4"/></svg></button></div>`+h;
   on('#nb',()=>history.back());on('#ns',()=>page(setup));sync();return true};
  try{await fn(set)}catch(e){if(set(`<p class="mut">没有加载成功：${esc(e.message)}。检查 API 地址，或重新登录。</p><button class="btn" id="rt">重试</button>`))on('#rt',draw)}}
-function close(){nmv++;box.remove();mini.remove();box=null;back=[]}
-function open(first){box=document.createElement('div');box.id='nm';q('#app').appendChild(box);q('#app').appendChild(mini);sync();back=[];page(first===toolbox?toolbox:base()&&A.uid?home:setup)}
+function close(){nmv++;box.remove();mini.remove();tb.remove();box=null;back=[]}
+function open(first){box=document.createElement('div');box.id='nm';q('#app').appendChild(box);q('#app').appendChild(mini);q('#app').appendChild(tb);sync();back=[];page(first===toolbox?toolbox:base()&&A.uid?home:setup)}
 
 async function setup(set){
  if(!set(`<div class="hero"><div class="disc"></div><h4>连接网易云</h4><p class="mut">登录后同步歌单，和角色一起听</p></div>
@@ -3540,22 +3541,26 @@ play=function(i){
    const lrc=parseLrc((l.lrc&&l.lrc.lyric)||'');if(lrc.length)s.lrc=lrc;s.tl=parseLrc((l.tlyric&&l.tlyric.lyric)||'');s.got=Date.now()
   }catch(e){s.got=Date.now()}play0(i)})()};
 
+const who=()=>chS().who||'Ta',av=()=>`<span class="pair"><i>我</i><i>${esc([...who()][0])}</i></span>`;
+const sub=(title,load,kind)=>async function f(set){if(!set(`<h4>${title}</h4><div id="bd"><p class="mut">加载中…</p></div>`))return;const my=nmv,bd=$n('#bd'),fill=h=>my===nmv&&(bd.innerHTML=h,true);
+ if(kind=='role')return roleTab(fill,bd);const l=await load();
+ if(kind=='list'){if(!fill(l.map(p=>row(p.coverImgUrl||p.picUrl,p.name,(p.trackCount||0)+' 首').replace('class="it"','class="it pl2"')).join('')))return;on('.pl2',(e,i)=>page(playlist(l[i])))}else if(fill(songsHTML(l)))bindSongs(l)};
+const daily=async()=>(await api('/recommend/songs')).data.dailySongs,tops=async()=>(await api('/toplist')).list;
+const GO={d:()=>sub('每日推荐',daily),fm:()=>sub('私人 FM',async()=>(await api('/personal_fm')).data),re:()=>sub('最近常听',async()=>(await api('/user/record',{uid:A.uid,type:1})).weekData.map(x=>x.song)),top:()=>sub('排行榜',tops,'list'),all:()=>sub('推荐歌单',async()=>(await api('/recommend/resource')).recommend,'list'),role:()=>sub('角色',null,'role')};
+const goBind=()=>on('[data-go]',e=>page(GO[e.dataset.go]()));
+const hd=(t,go,m)=>`<div class="sec"><h5>${t}</h5>${go?`<button data-go="${go}">${m}</button>`:''}</div>`;
 async function home(set){
- const tabs=['我的歌单','每日推荐','私人FM','排行榜','最近常听','搜索','推荐歌单','角色'];let cur=home.tab||0;
- if(!set(`<h4>${esc(A.name||'网易云')}</h4><div class="tabs">${tabs.map((t,i)=>`<button class="${i==cur?'on':''}">${t}</button>`).join('')}</div><div id="bd"><p class="mut">加载中…</p></div>`))return;
- on('.tabs button',(e,i)=>{home.tab=i;draw()});
+ const cur=home.tab||0;
+ if(!set(`<div id="bd"><p class="mut">加载中…</p></div>`))return;
  const my=nmv,bd=$n('#bd'),fill=h=>my===nmv&&(bd.innerHTML=h,true);
- const lists=l=>{if(!fill(l.map(p=>row(p.coverImgUrl||p.picUrl,p.name,(p.trackCount||0)+' 首').replace('class="it"','class="it pl2"')).join('')))return;on('.pl2',(e,i)=>page(playlist(l[i])))};
- const songs=l=>{if(fill(songsHTML(l)))bindSongs(l)};
- if(cur==0){lists((await api('/user/playlist',{uid:A.uid,limit:200})).playlist);if(my!==nmv)return;
-  bd.insertAdjacentHTML('afterbegin','<button class="btn g" id="new">新建歌单</button>');on('#new',()=>ask('新歌单名称','',async name=>{await api('/playlist/create',{name});draw()}))}
- if(cur==7)roleTab(fill,bd);
- if(cur==6)lists((await api('/recommend/resource')).recommend);
- if(cur==1)songs((await api('/recommend/songs')).data.dailySongs);
- if(cur==2)songs((await api('/personal_fm')).data);
- if(cur==3)lists((await api('/toplist')).list);
- if(cur==4)songs((await api('/user/record',{uid:A.uid,type:1})).weekData.map(x=>x.song));
- if(cur==5){const T={单曲:1,歌单:1000,歌手:100,专辑:10};
+ if(cur==0){const h=new Date().getHours(),t=new Date();
+  const [d,r,c]=(await Promise.allSettled([daily(),api('/recommend/resource').then(x=>x.recommend),tops()])).map(x=>x.value||[]);
+  if(!fill(`<h4>${h<5?'夜深了':h<11?'早上好':h<18?'下午好':'晚上好'}</h4><p class="mut">${d.length?'今天给你们挑了 '+d.length+' 首':'和'+esc(who())+'听点什么'}</p><button class="pill" id="gs">搜索歌曲、歌手、歌单</button>
+  <div class="sleeve"><div class="vn"></div><button data-go="d"><em>${t.getMonth()+1}.${String(t.getDate()).padStart(2,'0')}</em><b>每日推荐</b><span>${d[0]?'从《'+esc(d[0].name)+'》开始':'点开看看'}</span></button></div>
+  ${hd('推荐歌单','all','全部')}<div class="rail">${r.slice(0,8).map(p=>`<button class="rc"><img src="${esc(https(p.picUrl||p.coverImgUrl))}?param=300y300" alt=""><span>${esc(p.name)}</span></button>`).join('')}</div>
+  ${hd('排行榜','top','更多')}${c.slice(0,3).map(p=>row(p.coverImgUrl,p.name,p.updateFrequency||'').replace('class="it"','class="it ch"')).join('')}`))return;
+  on('#gs',()=>{home.tab=1;draw()});on('.rc',(e,i)=>page(playlist(r[i])));on('.ch',(e,i)=>page(playlist(c[i])));goBind()}
+ if(cur==1){const T={单曲:1,歌单:1000,歌手:100,专辑:10};
   fill(`<input class="in" id="kw" placeholder="搜索后回车" value="${esc(home.kw||'')}"><div class="tabs" id="ty">${Object.keys(T).map(k=>`<button class="${k==(home.ty||'单曲')?'on':''}">${k}</button>`).join('')}</div><div id="rs"></div>`);
   const run=async()=>{const kw=$n('#kw').value.trim();if(!kw)return;home.kw=kw;const ty=home.ty||'单曲',r=(await api('/cloudsearch',{keywords:kw,type:T[ty],limit:30})).result;if(my!==nmv)return;const rs=$n('#rs');
    if(ty=='单曲'){rs.innerHTML=songsHTML(r.songs||[]);return bindSongs(r.songs||[])}
@@ -3565,8 +3570,16 @@ async function home(set){
   $n('#kw').onkeydown=e=>{if(e.key=='Enter'&&!e.isComposing)run().catch(x=>toast(x.message))};
   on('#ty button',e=>{home.ty=e.textContent;box.querySelectorAll('#ty button').forEach(b=>b.classList.toggle('on',b==e));return run()});
   if(home.kw)await run();
-  else{const h=(await api('/search/hot/detail')).data.slice(0,10);if(my!==nmv)return;$n('#rs').innerHTML='<p class="mut">热搜</p>'+h.map(x=>`<button class="it hot"><div><b>${esc(x.searchWord)}</b></div></button>`).join('');on('.hot',(e,i)=>{$n('#kw').value=h[i].searchWord;return run()})}}}
-
+  else{const h=(await api('/search/hot/detail')).data.slice(0,10);if(my!==nmv)return;$n('#rs').innerHTML='<p class="mut">热搜</p>'+h.map(x=>`<button class="it hot"><div><b>${esc(x.searchWord)}</b></div></button>`).join('');on('.hot',(e,i)=>{$n('#kw').value=h[i].searchWord;return run()})}}
+ if(cur==2){const L=all().map((x,i)=>({x,i})).filter(o=>!o.x.nid);
+  fill(`<h4>本地</h4><button class="btn" id="imp">导入音乐</button>`+(L.map(o=>row('',o.x.n,o.x.ar).replace('class="it"','class="it lc"')).join('')||'<p class="mut">还没有本地歌曲，点上面导入。</p>'));
+  on('#imp',()=>window.__imp&&window.__imp());on('.lc',(e,i)=>play(L[i].i))}
+ if(cur==3){const l=(await api('/user/playlist',{uid:A.uid,limit:200})).playlist;
+  if(!fill(`<h4>${esc(A.name||'网易云')}</h4><p class="mut">已连接网易云</p><div class="quad"><button data-go="d">每日推荐</button><button data-go="fm">私人 FM</button><button data-go="re">最近常听</button><button data-go="top">排行榜</button></div>
+  <button class="together" data-go="role">${av()}<span><b>和${esc(who())}一起听</b><small>角色歌单和记录</small></span></button>
+  <div class="sec"><h5>我的歌单</h5><button id="new">＋ 新建</button></div>${l.map(p=>row(p.coverImgUrl,p.name,(p.trackCount||0)+' 首').replace('class="it"','class="it pl2"')).join('')}`))return;
+  on('.pl2',(e,i)=>page(playlist(l[i])));on('#new',()=>ask('新歌单名称','',async name=>{await api('/playlist/create',{name});draw()}));goBind()}
+}
 const playlist=p=>{let list=[],more=true;return async function f(set){
  const load=async()=>{const l=(await api('/playlist/track/all',{id:p.id,limit:50,offset:list.length})).songs;list=list.concat(l);more=l.length===50};
  if(!list.length)await load();
@@ -3608,10 +3621,13 @@ mini.innerHTML='<div class="t"></div><button class="mp" aria-label="播放或暂
 mini.querySelector('.t').onclick=()=>{if(back[back.length-1]!==player)page(player)};
 mini.querySelector('.mp').onclick=()=>{tog();setTimeout(sync,100)};
 mini.querySelector('.mn').onclick=()=>step2(1);
+const tb=document.createElement('div');tb.id='nmt';tb.innerHTML=['发现','搜索','本地','我的'].map(t=>`<button>${t}</button>`).join('');
+tb.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{home.tab=i;draw()});
 const fmt=t=>(t/60|0)+':'+String(t%60|0).padStart(2,'0');
 let shown='';
 function sync(){const s=curS(),playing=!au.paused;mini.hidden=back[back.length-1]===player||!s.url;
- mini.querySelector('.t').textContent=s.n+' · '+s.ar;mini.querySelector('.mp').innerHTML=ic(playing?'pause':'play');
+ tb.hidden=!box||back[back.length-1]!==home;[...tb.children].forEach((b,i)=>b.classList.toggle('on',i==(home.tab||0)));mini.classList.toggle('up',!tb.hidden);
+ mini.querySelector('.t').innerHTML=`<b>${esc(s.n)}</b><small>和${esc(who())}一起听</small>`;mini.classList.toggle('spin',playing);mini.querySelector('.mp').innerHTML=ic(playing?'pause':'play');
  if(!box||!$n('#ly'))return;
  if(shown!==s.n+(s.lrc||[]).length){draw();return}
  $n('#pl').innerHTML=ic(playing?'pause':'play');
@@ -3628,7 +3644,7 @@ async function player(set){
  shown=s.n+(s.lrc||[]).length;
  const I=d=>`<svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
  const MI=[I('M17 3l4 4-4 4M3 11V9a2 2 0 012-2h16M7 21l-4-4 4-4M21 13v2a2 2 0 01-2 2H3'),I('M3 7h4l10 10h4M3 17h4L17 7h4M18 4l3 3-3 3M18 14l3 3-3 3'),I('M17 3l4 4-4 4M3 11V9a2 2 0 012-2h16M7 21l-4-4 4-4M21 13v2a2 2 0 01-2 2H3M11 10l1.5-1v6')];
- if(!set(`<div id="pw"><div class="art"><div class="cv" style="${s.cv?`background-image:url('${esc(s.cv)}?param=600y600')`:''}"></div></div>
+ if(!set(`<div id="pw"><div class="tg">${av()}<span>和${esc(who())}一起听</span></div><div class="art"><div class="cv" style="${s.cv?`background-image:url('${esc(s.cv)}?param=600y600')`:''}"></div></div>
  <div class="meta"><div><h3>${esc(s.n)}</h3><p id="who">${esc(s.ar)}</p></div>${s.nid?`<button id="lk" class="${liked?'on':''}" aria-label="喜欢">${I('M12 20s-8-4.6-8-10.5A4.5 4.5 0 0112 7a4.5 4.5 0 018 2.5C20 15.400 12 20 12 20z')}</button><button id="co" aria-label="评论与收藏">${I('M4 5h16v11H9l-5 4z')}</button>`:''}</div>
  <div id="ly">${(s.lrc||[]).map(x=>`<p>${esc(x.l)}${tl.get(x.t)?`<small>${esc(tl.get(x.t))}</small>`:''}</p>`).join('')||'<p>暂无歌词</p>'}</div>
  <input type="range" id="sk" max="1000" aria-label="播放进度"><p id="tm"></p>
@@ -4421,6 +4437,30 @@ html.dz-lock #app{visibility:hidden}
 .cmg svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .cmg span{font-size:13px}
 .cmg .nd{position:absolute;top:14px;left:calc(50% + 14px);width:8px;height:8px;border-radius:50%;background:currentColor}
+
+/* 音乐页改版 */
+#nm{padding-bottom:calc(170px + var(--sab))}
+#nm .pill{width:100%;height:46px;border-radius:23px;background:var(--gray);text-align:left;padding:0 20px;color:var(--sub);font-size:13px}
+#nm .sleeve{position:relative;height:140px;margin-top:16px}
+#nm .sleeve button{position:absolute;left:0;top:0;bottom:0;width:78%;border-radius:20px;background:var(--ink);color:var(--bg);text-align:left;padding:16px;display:flex;flex-direction:column;justify-content:center;gap:5px;overflow:hidden}
+#nm .sleeve em{font-style:normal;font-size:38px;font-weight:200;line-height:1}#nm .sleeve span{font-size:12px;opacity:.7;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.vn,#nmb::before{border-radius:50%;background:radial-gradient(circle,#ddd 0 16%,transparent 17%),repeating-radial-gradient(#151515 0 2px,#333 3px 4px)}
+#nm .vn{position:absolute;right:0;top:6px;width:128px;height:128px}
+#nm .sec{display:flex;justify-content:space-between;align-items:center;margin:20px 0 8px}#nm .sec h5{font-size:17px;margin:0}#nm .sec button{font-size:12px;color:var(--sub);min-height:32px}
+#nm .rail{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none}
+#nm .rc{flex:0 0 108px;padding:0;text-align:left}#nm .rc img{width:108px;height:108px;border-radius:16px;object-fit:cover}#nm .rc span{display:block;font-size:12px;overflow:hidden;text-overflow:ellipsis}
+#nm .quad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}#nm .quad button{height:60px;border-radius:16px;background:var(--gray);font-size:12px;padding:0}
+#nm .together{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:14px;border-radius:20px;border:1px solid var(--line);text-align:left}#nm .together b,#nm .together small{display:block}#nm .together small{font-size:12px;color:var(--sub)}
+.pair{display:flex;flex:none}.pair i{width:30px;height:30px;border-radius:50%;background:#555;color:#fff;font:normal 12px/26px sans-serif;text-align:center;border:2px solid var(--bg)}.pair i+i{background:#111;margin-left:-10px}
+#nmt{position:absolute;z-index:46;left:20px;right:20px;bottom:calc(12px + var(--sab));display:flex;padding:4px;border-radius:99px;background:var(--bg);border:1px solid var(--line);color:var(--ink)}
+#nmt[hidden]{display:none}#nmt button{flex:1;height:44px;border-radius:22px;font-size:13px}#nmt button.on{background:var(--ink);color:var(--bg)}
+#nmb.up{bottom:calc(74px + var(--sab))}#nmb::before{content:'';width:44px;height:44px;flex:none;order:-2}
+#nmb.spin::before{animation:nmspin 6s linear infinite}@keyframes nmspin{to{transform:rotate(360deg)}}
+#nmb .t b,#nmb .t small{display:block;overflow:hidden;text-overflow:ellipsis}#nmb .t small{font-size:11px;color:var(--sub)}
+#nmb .mp{order:1}#nmb .mn{order:2}
+#nm #pw .tg{display:flex;justify-content:center;align-items:center;gap:8px;font-size:12px;margin-bottom:8px}
+#nm #pw .cv{border-radius:50%;border:14px solid #181818;box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){#nmb.spin::before{animation:none}}
 </style>
 <script>
 /* 聊天首页底栏：支付、股票、世界书、预设收进“更多” */
@@ -4430,7 +4470,7 @@ html.dz-lock #app{visibility:hidden}
  const more=document.createElement('button');more.id='cmorenav';more.type='button';
  more.innerHTML='<svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></svg><span>更多</span>';
  nav.insertBefore(more,nav.querySelector('[data-t="2"]'));
- more.onclick=()=>gsheet('<h4>更多</h4><div class="cmg">'+fold.map((b,i)=>'<button type="button" data-i="'+i+'" class="'+(b.classList.contains('on')?'on':'')+'">'+b.innerHTML.replace(/ id="cnDot"/,'')+'</button>').join('')+'</div>',o=>{
+ more.onclick=()=>window.__sheet('<h4>更多</h4><div class="cmg">'+fold.map((b,i)=>'<button type="button" data-i="'+i+'" class="'+(b.classList.contains('on')?'on':'')+'">'+b.innerHTML.replace(/ id="cnDot"/,'')+'</button>').join('')+'</div>',o=>{
   o.querySelectorAll('.cmg button').forEach(x=>x.onclick=()=>{o.remove();fold[+x.dataset.i].click()})});
  /* 当前停在收起的页面时点亮“更多”，有支付提醒时显示圆点 */
  const sync=()=>{more.classList.toggle('on',fold.some(b=>b.classList.contains('on')));const d=document.getElementById('cnDot');more.classList.toggle('dot',!!d&&!d.hidden)};
@@ -4585,7 +4625,7 @@ window.bakPanel=()=>{const it=(m,t,s)=>'<button class="it" data-m="'+m+'"><div><
 </script>
 <script>
 /* 中文界面补齐英、日、西三语（只翻界面容器，不动聊天内容和角色名） */
-(()=>{const M={"列表": ["Chats", "一覧", "Lista"], "支付": ["Pay", "支払い", "Pagos"], "股票": ["Stocks", "株式", "Acciones"], "世界书": ["Lorebook", "ワールドブック", "Libro de mundo"], "预设": ["Presets", "プリセット", "Ajustes"], "动态": ["Moments", "タイムライン", "Momentos"], "更多": ["More", "その他", "Más"], "我": ["Me", "自分", "Yo"], "聊天": ["Chat", "チャット", "Chat"], "搜索会话": ["Search chats", "会話を検索", "Buscar chats"], "编辑资料": ["Edit profile", "プロフィール編集", "Editar perfil"], "面具": ["Personas", "ペルソナ", "Máscaras"], "我的零钱": ["Wallet", "ウォレット", "Cartera"], "我的收藏": ["Favorites", "お気に入り", "Favoritos"], "角色记忆库": ["Character memory", "キャラの記憶", "Memoria de personajes"], "显示模式": ["Appearance", "表示モード", "Apariencia"], "字体库": ["Fonts", "フォント", "Fuentes"], "聊天设置": ["Chat settings", "チャット設定", "Ajustes del chat"], "新建角色": ["New character", "新規キャラ", "Nuevo personaje"], "发起群聊": ["New group", "グループ作成", "Nuevo grupo"], "写笔记": ["Write a note", "メモを書く", "Escribir nota"], "云端推送": ["Cloud push", "クラウド通知", "Envío en la nube"], "备份与迁移": ["Backup", "バックアップ", "Copia de seguridad"], "让TA回复": ["Ask to reply", "返信してもらう", "Pedir respuesta"], "线下模式": ["In-person mode", "オフラインモード", "Modo presencial"], "发完即回": ["Auto reply", "自動返信", "Respuesta automática"], "工具箱": ["Toolbox", "ツール", "Herramientas"], "保存": ["Save", "保存", "Guardar"], "确定": ["OK", "OK", "Aceptar"], "关闭": ["Off", "オフ", "No"], "每天": ["Daily", "毎日", "Diario"], "每周": ["Weekly", "毎週", "Semanal"], "恢复": ["Restore", "復元", "Restaurar"], "导出": ["Export", "書き出し", "Exportar"], "导出密钥": ["Export keys", "キーを書き出す", "Exportar claves"], "导出轻量备份": ["Export light backup", "軽量バックアップ", "Copia ligera"], "导出全量备份": ["Export full backup", "完全バックアップ", "Copia completa"], "导入备份": ["Import backup", "バックアップを読み込む", "Importar copia"], "自动备份": ["Auto backup", "自動バックアップ", "Copia automática"], "接口、模型和各类 Key，含音乐登录": ["APIs, models, keys and music login", "API・モデル・各種キーと音楽ログイン", "API, modelos, claves y sesión de música"], "聊天、设置和密钥，不含相册图片、字体、本地音乐": ["Chats, settings and keys; no photos, fonts or local music", "会話・設定・キー（写真、フォント、ローカル音楽は除く）", "Chats, ajustes y claves; sin fotos, fuentes ni música local"], "全部数据和媒体文件，可能比较大": ["All data and media, may be large", "全データとメディア（大きくなる場合あり）", "Todos los datos y archivos, puede ser grande"], "每天或每周，可一键恢复": ["Daily or weekly, one-tap restore", "毎日か毎週、ワンタップで復元", "Diaria o semanal, restauración en un toque"], "自动识别类型，同名内容会被覆盖": ["Type is detected; matching items are overwritten", "種類は自動判別、同名の内容は上書き", "Detecta el tipo; sobrescribe lo que coincida"], "打开应用时检查，保留最近 5 份轻量备份。卸载应用会一起删除，换机或重装前请手动导出。": ["Checked while the app is open; keeps the last 5 light backups. Uninstalling deletes them, so export manually first.", "アプリ使用中に確認し、直近5件の軽量版を保存します。アンインストールで消えるため、事前に書き出してください。", "Se revisa con la app abierta y guarda las 5 últimas. Al desinstalar se borran: exporta antes."], "还没有自动备份": ["No auto backups yet", "自動バックアップはまだありません", "Aún no hay copias"], "设置备份密码": ["Set a backup password", "バックアップのパスワード設定", "Contraseña de la copia"], "输入备份密码": ["Enter backup password", "パスワードを入力", "Introduce la contraseña"], "留空则不加密": ["Leave empty for no encryption", "空欄なら暗号化しません", "Vacío: sin cifrar"], "备份密码": ["Password", "パスワード", "Contraseña"], "在列表里搜歌名或歌手": ["Search this list", "このリストを検索", "Buscar en la lista"]},I={en:0,ja:1,es:2};
+(()=>{with(window.__i18n){const M={"列表": ["Chats", "一覧", "Lista"], "支付": ["Pay", "支払い", "Pagos"], "股票": ["Stocks", "株式", "Acciones"], "世界书": ["Lorebook", "ワールドブック", "Libro de mundo"], "预设": ["Presets", "プリセット", "Ajustes"], "动态": ["Moments", "タイムライン", "Momentos"], "更多": ["More", "その他", "Más"], "我": ["Me", "自分", "Yo"], "聊天": ["Chat", "チャット", "Chat"], "搜索会话": ["Search chats", "会話を検索", "Buscar chats"], "编辑资料": ["Edit profile", "プロフィール編集", "Editar perfil"], "面具": ["Personas", "ペルソナ", "Máscaras"], "我的零钱": ["Wallet", "ウォレット", "Cartera"], "我的收藏": ["Favorites", "お気に入り", "Favoritos"], "角色记忆库": ["Character memory", "キャラの記憶", "Memoria de personajes"], "显示模式": ["Appearance", "表示モード", "Apariencia"], "字体库": ["Fonts", "フォント", "Fuentes"], "聊天设置": ["Chat settings", "チャット設定", "Ajustes del chat"], "新建角色": ["New character", "新規キャラ", "Nuevo personaje"], "发起群聊": ["New group", "グループ作成", "Nuevo grupo"], "写笔记": ["Write a note", "メモを書く", "Escribir nota"], "云端推送": ["Cloud push", "クラウド通知", "Envío en la nube"], "备份与迁移": ["Backup", "バックアップ", "Copia de seguridad"], "让TA回复": ["Ask to reply", "返信してもらう", "Pedir respuesta"], "线下模式": ["In-person mode", "オフラインモード", "Modo presencial"], "发完即回": ["Auto reply", "自動返信", "Respuesta automática"], "工具箱": ["Toolbox", "ツール", "Herramientas"], "保存": ["Save", "保存", "Guardar"], "确定": ["OK", "OK", "Aceptar"], "关闭": ["Off", "オフ", "No"], "每天": ["Daily", "毎日", "Diario"], "每周": ["Weekly", "毎週", "Semanal"], "恢复": ["Restore", "復元", "Restaurar"], "导出": ["Export", "書き出し", "Exportar"], "导出密钥": ["Export keys", "キーを書き出す", "Exportar claves"], "导出轻量备份": ["Export light backup", "軽量バックアップ", "Copia ligera"], "导出全量备份": ["Export full backup", "完全バックアップ", "Copia completa"], "导入备份": ["Import backup", "バックアップを読み込む", "Importar copia"], "自动备份": ["Auto backup", "自動バックアップ", "Copia automática"], "接口、模型和各类 Key，含音乐登录": ["APIs, models, keys and music login", "API・モデル・各種キーと音楽ログイン", "API, modelos, claves y sesión de música"], "聊天、设置和密钥，不含相册图片、字体、本地音乐": ["Chats, settings and keys; no photos, fonts or local music", "会話・設定・キー（写真、フォント、ローカル音楽は除く）", "Chats, ajustes y claves; sin fotos, fuentes ni música local"], "全部数据和媒体文件，可能比较大": ["All data and media, may be large", "全データとメディア（大きくなる場合あり）", "Todos los datos y archivos, puede ser grande"], "每天或每周，可一键恢复": ["Daily or weekly, one-tap restore", "毎日か毎週、ワンタップで復元", "Diaria o semanal, restauración en un toque"], "自动识别类型，同名内容会被覆盖": ["Type is detected; matching items are overwritten", "種類は自動判別、同名の内容は上書き", "Detecta el tipo; sobrescribe lo que coincida"], "打开应用时检查，保留最近 5 份轻量备份。卸载应用会一起删除，换机或重装前请手动导出。": ["Checked while the app is open; keeps the last 5 light backups. Uninstalling deletes them, so export manually first.", "アプリ使用中に確認し、直近5件の軽量版を保存します。アンインストールで消えるため、事前に書き出してください。", "Se revisa con la app abierta y guarda las 5 últimas. Al desinstalar se borran: exporta antes."], "还没有自动备份": ["No auto backups yet", "自動バックアップはまだありません", "Aún no hay copias"], "设置备份密码": ["Set a backup password", "バックアップのパスワード設定", "Contraseña de la copia"], "输入备份密码": ["Enter backup password", "パスワードを入力", "Introduce la contraseña"], "留空则不加密": ["Leave empty for no encryption", "空欄なら暗号化しません", "Vacío: sin cifrar"], "备份密码": ["Password", "パスワード", "Contraseña"], "在列表里搜歌名或歌手": ["Search this list", "このリストを検索", "Buscar en la lista"]},I={en:0,ja:1,es:2};
  const UI='#cnav,#clTitle,.cmg,.mdbar,#clP2 .mr b,#clP0 .srch,.sh h4,.sh .btn,.sh .it[data-m],.sh p,.sh .d,.sh input,#nm .nfind';
  const old=tr;let ui=false;
  tr=function(s,x){const k=M[s];if(ui&&k&&LANG in I)return k[I[LANG]];return old(s,x)};
@@ -4597,7 +4637,7 @@ window.bakPanel=()=>{const it=(m,t,s)=>'<button class="it" data-m="'+m+'"><div><
   if(keep==='en'){const v=e.getAttribute('placeholder'),k=TSRC.get(e)||{},r=k.placeholder,src=r&&v===r.out?r.src:v;if(src&&M[src]){const o=M[src][0];k.placeholder={src,out:o};TSRC.set(e,k);if(o!==v)e.setAttribute('placeholder',o);ui=false;return}}
   a0(e);ui=false};
  twalk(document.getElementById('app'));
-})();
+}})();
 </script>
 </body>
 </html>
