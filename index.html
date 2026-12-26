@@ -2488,8 +2488,9 @@ function theater(){const c=chS(),w=c.who;if(isG(w))return toast('小剧场暂时
     try{let r=String(await chatCall([{id:0,me:1,t:ask,ts:Date.now()}],Object.assign({},c,{mode:'',th:1}),w)||'').replace(/〖([^〗]*)〗/g,'（$1）').trim();if(!r)throw new Error('没有返回结果');
       (S.th=S.th||[]).unshift({id:Date.now(),w,p,r,ts:Date.now()});S.th=S.th.slice(0,50);save();if(o.isConnected){o.remove();theater();const d=document.querySelector('.ov details');if(d)d.open=true}else toast('小剧场写好了')}
     catch(err){toast('生成失败：'+(err&&err.message||err));btn.disabled=false;btn.textContent='开演（用一次额度）'}}})}
-q('[data-a="xjc"]').onclick=e=>{e.stopPropagation();theater()};
 
+
+window.__wz={gsheet:(h,b)=>gsheet(h,b),toast:t=>toast(t),save:()=>save(),flushSave:()=>flushSave(),S:()=>S};
 function msgAct(m){const c=chS(),w=c.who,L=c.h[w],last=!m.me&&!m.err&&L.slice(L.indexOf(m)+1).every(x=>!x.me);
  gsheet(`<h4>Message</h4><div style='font-size:14px;color:var(--sub);margin-bottom:12px;line-height:1.6;max-height:90px;overflow:auto'>${esc(m.t)}</div><div class='row2'><button class='btn g' id='ma1'>Copy</button><button class='btn g' id='ma2'>Edit</button></div><button class='btn g' id='ma11' style='margin-top:10px'>${m.tl?'收起翻译':'翻译'}</button><div class='row2' style='margin-top:10px'><button class='btn g' id='ma12'>在下面加气泡</button><select class='in' id='ma13' aria-label='翻译样式'>${[['','样式：气泡外'],['line','样式：有分割线'],['plain','样式：无分割线'],['shot','样式：外网截图']].map(([k,n])=>`<option value='${k}'${(S.trs||'')==k?' selected':''}>${n}</option>`).join('')}</select></div><div class='row2' style='margin-top:10px'><button class='btn g' id='ma6'>引用回复</button><button class='btn g' id='ma7'>${isFav(m.id)?'取消收藏':'收藏'}</button></div><div class='row2' style='margin-top:10px'><button class='btn g' id='ma8'>转发</button><button class='btn g' id='ma9'>多选</button></div>${last?`<button class='btn g' id='ma4' style='margin-top:10px'>Regenerate reply</button>`:''}<button class='btn g' id='ma5' style='margin-top:10px'>存入笔记</button>${isG(w)?'':`<button class='btn g' id='ma10' style='margin-top:10px'>存入记忆库</button>`}<button class='btn g' id='ma3' style='margin-top:10px'>Delete</button>`,o=>{
   q('#ma12').onclick=()=>{o.remove();addBubble(m,c,w)};q('#ma13').onchange=e=>{S.trs=e.target.value;save();rChat();toast('翻译样式已更换')};
@@ -2935,7 +2936,7 @@ function rMe(){const el=q('#clP2');if(!el)return;const c=chS(),ws=Object.keys(c.
  const rows=[['edit','编辑资料','头像和昵称'],['mask','面具',MK().list.length?MK().list.length+' 个':''],['wal','我的零钱',mny(W.bal)],['fav','我的收藏',''],['mem','角色记忆库',''],['disp','显示模式',{'':'跟随系统',light:'浅色',dark:'深色'}[S.theme||'']],['font','字体库',S.font?(S.font.name||'使用中'):'默认'],['set','聊天设置','模型与接口'],['new','新建角色',''],['grp','发起群聊',''],['note','写笔记',''],['cloud','云端推送',S.cpush&&S.cpush.url?'已连接':''],['bak','备份与迁移','']];
  el.innerHTML=`<div class='mep'><button class='mav' data-a='edit' aria-label='更换头像'>${av}</button><b>${esc(c.me)}</b><span>${esc((S.st&&S.st[1])||'')}</span></div><div class='mst'><div><b>${ws.filter(w=>!isG(w)).length}</b><span>角色</span></div><div><b>${msgs}</b><span>消息</span></div><div><b>${mny(W.bal)}</b><span>零钱</span></div></div><div style='margin-top:18px'>${rows.map(r=>`<button class='it mr' data-a='${r[0]}'><div><b>${r[1]}</b></div><span>${r[2]}</span><svg class='i' viewBox='0 0 24 24' style='font-size:16px;color:var(--sub)'><path d='M9 5l7 7-7 7'/></svg></button>`).join('')}</div>`;
  el.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;({edit:editMe,wal:()=>chTab(1),fav:favPanel,mem:()=>openMem(),disp:dispSheet,font:fontPanel,set:chatSet,new:newRole,grp:grpNew,note:notesPanel,cloud:()=>window.cloudPage(),bak:()=>window.bakPanel(),wb:()=>window.wbPage(),ps:()=>window.psPage(),mask:()=>window.maskPage()})[b.dataset.a]()}}
-qa('#cnav button').forEach(b=>b.onclick=()=>b.dataset.a?({wb:()=>window.wbPage(),ps:()=>window.psPage(),feed:()=>openFeed()})[b.dataset.a]():chTab(+b.dataset.t));
+qa('#cnav button').forEach(b=>b.onclick=()=>b.dataset.a?({wb:()=>window.wbPage(),ps:()=>window.psPage(),feed:()=>openFeed(),xjc:()=>theater()})[b.dataset.a]():chTab(+b.dataset.t));
 
 
 /* ---------- display mode sheet ---------- */
@@ -3611,6 +3612,14 @@ play=function(i){
   }catch(e){s.got=Date.now()}play0(i)})()};
 
 const who=()=>chS().who||'Ta',av=()=>`<span class="pair"><i>我</i><i>${esc([...who()][0])}</i></span>`;
+/* 和角色一起听：统计、TA 点过的歌、播放记录 */
+function roleTab(fill){const H=S.hist||[],D=(S.dj||[]).filter(x=>x.w===who()),day=t=>{const d=new Date(t);return (d.getMonth()+1)+'月'+d.getDate()+'日 '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+  const cnt={};H.forEach(x=>cnt[x.n]=(cnt[x.n]||0)+1);const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
+  const item=(name,info)=>row('',name,info).replace('class="it"',`class="it disc rh" data-n="${esc(name)}"`);
+  if(!fill(`<div class="rhero">${av()}<b>和${esc(who())}一起听</b><div><span><b>${S.plays||0}</b>次播放</span><span><b>${Object.keys(cnt).length}</b>首最近歌曲</span><span><b>${D.length}</b>次点歌</span></div>${top?`<small>最近最常听：${esc(top[0])}</small>`:''}</div>
+  <div class="sec"><h5>TA 点过的歌</h5></div>${D.map(x=>item(x.q,day(x.t))).join('')||'<p class="mut">还没有记录。聊天时 TA 给你点歌后会出现在这里（需要先登录网易云）。</p>'}
+  <div class="sec"><h5>最近一起听过</h5></div>${H.map(x=>item(x.n,day(x.t))).join('')||'<p class="mut">还没有播放记录，先放一首吧。</p>'}`))return;
+  on('.rh',e=>{const n=e.dataset.n,k=all().findIndex(x=>x.n===n||n.startsWith(x.n+' '));if(k<0)return toast('曲库里没有这首了，可以去搜索');play(k)})}
 const sub=(title,load,kind)=>async function f(set){if(!set(`<h4>${title}</h4><div id="bd"><div class="sk"></div></div>`))return;const my=nmv,bd=$n('#bd'),fill=h=>my===nmv&&(bd.innerHTML=h,true);
  if(kind=='role')return roleTab(fill,bd);const l=await load();
  if(kind=='list'){if(!fill(l.map(p=>row(p.coverImgUrl||p.picUrl,p.name,(p.trackCount||0)+' 首').replace('class="it"','class="it pl2"')).join('')))return;on('.pl2',(e,i)=>page(playlist(l[i])))}else if(fill(songsHTML(l)))bindSongs(l)};
@@ -3643,7 +3652,7 @@ async function home(set){
   if(home.kw)await run();
   else{const h=(await api('/search/hot/detail')).data.slice(0,10);if(my!==nmv)return;$n('#rs').innerHTML='<p class="mut">热搜</p>'+h.map(x=>`<button class="it hot"><div><b>${esc(x.searchWord)}</b></div></button>`).join('');on('.hot',(e,i)=>{$n('#kw').value=h[i].searchWord;return run()})}}
  if(cur==2){const L=all().map((x,i)=>({x,i})).filter(o=>!o.x.nid);
-  fill(`<h4>本地</h4><button class="btn" id="imp">导入音乐</button><div class="sec"><h5>收藏与歌单</h5><button id="mk">＋ 新建</button></div>`+row('','本机收藏',(A.fav||[]).length+' 首').replace('class="it"','class="it fvr"')+(A.pls||[]).map(l=>row('',l.name,l.songs.length+' 首').replace('class="it"','class="it lp"')).join('')+(L.map(o=>row('',o.x.n,o.x.ar).replace('class="it"','class="it lc"')).join('')||'<p class="mut">还没有本地歌曲，点上面导入。</p>')+(S.hist.length?'<div class="sec"><h5>最近播放</h5></div>'+[...new Set(S.hist.map(h=>h.n))].slice(0,10).map(n=>row('',n,'').replace('class="it"','class="it rh"')).join(''):''));
+  fill(`<h4>本地</h4><button class="btn" id="imp">导入音乐</button><div class="sec"><h5>收藏与歌单</h5><button id="mk">＋ 新建</button></div>`+row('','本机收藏',(A.fav||[]).length+' 首').replace('class="it"','class="it fvr disc"')+(A.pls||[]).map(l=>row('',l.name,l.songs.length+' 首').replace('class="it"','class="it lp disc"')).join('')+(L.map(o=>row('',o.x.n,o.x.ar).replace('class="it"','class="it lc disc"')).join('')||'<p class="mut">还没有本地歌曲，点上面导入。</p>')+(S.hist.length?'<div class="sec"><h5>最近播放</h5></div>'+[...new Set(S.hist.map(h=>h.n))].slice(0,10).map(n=>row('',n,'').replace('class="it"','class="it rh"')).join(''):''));
    on('.fvr',()=>{A.fav=A.fav||[];openSaved('本机收藏',A.fav)});
    on('.lp',(e,i)=>{const l=A.pls[i];openSaved(l.name,l.songs,()=>A.pls.splice(i,1))});
    on('#mk',()=>ask('新歌单名称','',name=>{A.pls=[...(A.pls||[]),{name,songs:[]}];keep();draw()}));
@@ -3870,7 +3879,7 @@ const mp1=memP;memP=function(w,L){const b=mp1(w,L),s=curS();
   t+=`我在听《${s.n}》${s.ar}`+(l?`，正唱到“${l.l}”`:'')+(n>2?`，今天已经放了${n}遍`:'')+(h<5?'，现在是深夜':'')+'。像熟人一样自然地留意，有感触才提，可以有自己的喜恶，不喜欢也能直说。'}
  return b+t};
 const cc1=chatCall;chatCall=async function(L,cs,w){let out=await cc1(L,cs,w);if(!A.uid||isG(w))return out;let want='';
- out=String(out||'').replace(/[\[【]点歌[:：]\s*([^\]】\n]+)[\]】]/g,(m,k)=>{want=k.trim();return''}).trim();
+ out=String(out||'').replace(/[\[【]点歌[:：]\s*([^\]】\n]+)[\]】]/g,(m,k)=>{want=k.trim();return''}).trim();if(want){S.dj=[{w,q:want,t:Date.now()},...(S.dj||[])].slice(0,50);save()}
  if(want)setTimeout(async()=>{try{const x=((await api('/cloudsearch',{keywords:want,limit:1})).result.songs||[])[0];if(!x)return;
   sheet(`<h4>${esc(w)} 给你点了一首歌</h4>${row((x.al||{}).picUrl,x.name,artists(x))}<button class="btn" id="yes">现在听</button><button class="btn g" id="nxt">下一首播放</button>`,o=>{
    o.querySelector('#yes').onclick=()=>{S.lib.push(toItem(x));save();play(all().length-1);o.remove()};
@@ -4637,7 +4646,8 @@ html.dz-lock #app{visibility:hidden}
 /* 备份与迁移：密钥 / 轻量 / 全量；安装包里用系统分享保存文件 */
 (()=>{
 const cap=()=>window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()?window.Capacitor.Plugins:null;
-const say=t=>{try{toast(t)}catch(e){}};
+const say=t=>{try{window.__wz.toast(t)}catch(e){}};
+const gsheet=(h,b)=>window.__wz.gsheet(h,b),save=()=>window.__wz.save(),flushSave=()=>window.__wz.flushSave();
 /* 写文件：安装包分块写入缓存再分享，浏览器直接下载 */
 async function writer(name){
  const P=cap();
@@ -4687,7 +4697,7 @@ async function exportData(mode,pw){
   let key,n=0;if(pw){const salt=crypto.getRandomValues(new Uint8Array(16));key=await keyOf(pw,salt);await w.add(JSON.stringify({wzenc:1,salt:await b64(new Blob([salt]))})+'\n')}
   const line=async o=>{const t=JSON.stringify(o);if(!key)return w.add(t+'\n');const iv=crypto.getRandomValues(new Uint8Array(12)),c=await crypto.subtle.encrypt(gcm(iv,n++),key,tb.encode(t));await w.add(JSON.stringify(await b64(new Blob([iv,c])))+'\n')};
   await line({wzbak:1,mode});
-  if(mode=='keys'){const s={};KEYF.forEach(k=>{if(S[k]!==undefined)s[k]=S[k]});await line({keys:s,nm:localStorage.getItem('nm_auth')})}
+  if(mode=='keys'){const s={},S=window.__wz.S();KEYF.forEach(k=>{if(S[k]!==undefined)s[k]=S[k]});await line({keys:s,nm:localStorage.getItem('nm_auth')})}
   else await line({local:local()});
   if(mode=='full')for(const n in DBS){const db=await open(n);
    for(const s in DBS[n]){if(!db.objectStoreNames.contains(s))continue;
@@ -4725,7 +4735,7 @@ async function importData(file,pw){
 async function oldImport(file){
  const d=JSON.parse(await file.text());if(!d||typeof d!='object'||Array.isArray(d))throw new Error('不是备份文件');
  if(d.__imgs){const db=await open('didot_imgs');for(const[id,x]of Object.entries(d.__imgs)){const v={...x,o:await(await fetch(x.o)).blob(),t:await(await fetch(x.t)).blob()};await req(db.transaction('i','readwrite').objectStore('i').put(v,id))}delete d.__imgs}
- if(d.cfg)for(const k in d.cfg)if(d.cfg[k]&&!d.cfg[k].key&&S.cfg[k]&&S.cfg[k].key)d.cfg[k].key=S.cfg[k].key;
+ const S=window.__wz.S();if(d.cfg)for(const k in d.cfg)if(d.cfg[k]&&!d.cfg[k].key&&S.cfg[k]&&S.cfg[k].key)d.cfg[k].key=S.cfg[k].key;
  window.__nosave=1;localStorage.setItem('didot_v3',JSON.stringify(d))}
 /* 密码输入框 */
 function askPw(title,opt){return new Promise(ok=>{let done=0;const end=v=>{if(!done){done=1;ok(v)}};
@@ -4797,5 +4807,15 @@ window.bakPanel=()=>{const it=(m,t,s)=>'<button class="it" data-m="'+m+'"><div><
 </script>
 <style>.tri{display:block;margin-top:6px;font-size:.9em;opacity:.72;white-space:pre-wrap}.tri.line,.tri.shot{border-top:1px solid color-mix(in srgb,currentColor 25%,transparent);padding-top:6px}.tri i{display:block;font-style:normal;font-size:11px;opacity:.75;margin-bottom:2px}</style>
 <style>#app:has(#nm #pw) #gtr{display:none!important}</style>
+<style>
+#nm .it.disc::before{content:'♪';flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:20px;background:color-mix(in srgb,var(--ink) 8%,transparent)}
+#nm .it.fvr::before{content:'♥'}#nm .it.lp::before{content:'≡'}
+#nm .it.disc>div{flex:1;min-width:0;text-align:left}
+#nm :is(.it,.together,.quad button,.td){transition:transform .15s}#nm :is(.it,.together,.quad button,.td):active{transform:scale(.97)}
+#nm .rhero{display:flex;flex-direction:column;align-items:center;gap:12px;margin:10px 0;padding:22px 14px;border-radius:24px;background:var(--mc);box-shadow:var(--ms)}
+#nm .rhero>div{display:grid;grid-template-columns:repeat(3,1fr);width:100%;text-align:center;font-size:11px;color:var(--sub)}
+#nm .rhero>div b{display:block;font-size:22px;color:var(--ink)}#nm .rhero small{font-size:12px;color:var(--sub)}
+#nm #pw.full #ly{-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+</style>
 </body>
 </html>
