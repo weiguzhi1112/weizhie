@@ -3091,7 +3091,7 @@ inp.onchange=async()=>{const all0=[...inp.files],fs=all0.filter(f=>!/\.lrc$/i.te
  for(const f of fs){try{const id='f'+Date.now()+n++;await idb('readwrite',o=>o.put(f,id));
   let nm=f.name.replace(/\.[^.]+$/,''),ar='本地音乐';const p=nm.split(/\s+-\s+/);if(p.length>1){ar=p[0];nm=p.slice(1).join(' - ')}
   let h=0;for(const c of nm)h=(h*31+c.charCodeAt(0))%9973;const s={n:nm,ar,s:h,bpm:70,local:id,dur:await dur(f)},lt=LR[f.name.replace(/\.[^.]+$/,'')];if(lt){const L=parseLrc(lt);if(L.length)s.lrc=L}const cv=await cover(f);if(cv){await idb('readwrite',o=>o.put(cv,'c'+id));setCv(s,cv)}setUrl(s,f);S.lib.push(s)}catch(e){toast('「'+f.name+'」导入失败')}}
- save();if(n){toast('已导入 '+n+' 首');play(all().length-1)}};
+ save();if(n){toast('已导入 '+n+' 首');play(all().length-1);window.dispatchEvent(new Event('nm-imported'))}};
 const bM=qa('.bar .circ')[2];const bU=document.createElement('button');bU.className='circ';bU.setAttribute('aria-label','Upload');bU.innerHTML=ic('plus');bU.onclick=()=>inp.click();
 const bT=document.createElement('button');bT.className='circ';bT.setAttribute('aria-label','Listen together');bT.innerHTML=ic('chat');
 bM.before(bU);bM.before(bT);
@@ -3502,13 +3502,15 @@ function open(first){box=document.createElement('div');box.id='nm';q('#app').app
 async function setup(set){
  if(!set(`<div class="hero"><div class="disc"></div><h4>连接网易云</h4><p class="mut">登录后同步歌单，和角色一起听</p></div>
  <input class="in" id="bu" inputmode="url" placeholder="接口地址 https://…" value="${esc(base())}"><button class="btn pri" id="go">扫码登录</button><div id="qa"></div>
+ <button class="btn g" id="skip">先不登录，用本地音乐</button>
  <p class="mut mid">接口要用你自己部署的 api-enhanced，登录凭证会发给它</p>
  <details><summary>扫不了码？用 MUSIC_U 登录</summary><input class="in" id="ck" type="password" placeholder="MUSIC_U 的值"><button class="btn" id="ckb">登录</button></details>
  ${A.uid?'<button class="btn" id="out">退出登录</button>':''}`))return;
+ on('#skip',()=>{home.tab=2;back=[];page(home)});
  const my=nmv;
  const saveBase=()=>{const v=$n('#bu').value.trim().replace(/\/$/,'');if(!v)throw new Error('先填 API 地址');S.cfg=S.cfg||{};S.cfg.netease={...S.cfg.netease,base:v};save()};
  const done=async()=>{const d=await api('/login/status'),p=d.data&&d.data.profile;if(!p)throw new Error('登录没有生效，请重试');A.uid=p.userId;A.name=p.nickname;keep();back=[];page(home)};
- on('#go',async()=>{saveBase();A={};
+ on('#go',async()=>{saveBase();A={fav:A.fav,pls:A.pls,kws:A.kws};
   const key=(await api('/login/qr/key')).data.unikey;
   const img=(await api('/login/qr/create',{key,qrimg:'true'})).data.qrimg;
   $n('#qa').innerHTML=`<img class="qr" style="width:200px;height:200px" src="${img}" alt="登录二维码"><p class="mut" id="st">用网易云音乐 App 扫码</p>`;
@@ -3519,8 +3521,8 @@ async function setup(set){
     if(d.code===803){A.cookie=d.cookie;await done();return}
    }catch(e){$n('#st').textContent=e.message;return}
    setTimeout(poll,2500)};poll()});
- on('#ckb',async()=>{saveBase();const v=$n('#ck').value.trim().replace(/^MUSIC_U=/,'');if(!v)return;A={cookie:'MUSIC_U='+v};await done()});
- on('#out',async()=>{await api('/logout').catch(()=>{});A={};keep();draw()})}
+ on('#ckb',async()=>{saveBase();const v=$n('#ck').value.trim().replace(/^MUSIC_U=/,'');if(!v)return;A={fav:A.fav,pls:A.pls,kws:A.kws,cookie:'MUSIC_U='+v};await done()});
+ on('#out',async()=>{await api('/logout').catch(()=>{});A={fav:A.fav,pls:A.pls,kws:A.kws};keep();draw()})}
 
 const row=(img,title,sub,extra='')=>`<div class="it">${img?`<img src="${esc(https(img))}?param=100y100" alt="">`:''}<div><b>${esc(title)}</b><span>${esc(sub)}</span></div>${extra}</div>`;
 const artists=s=>(s.ar||s.artists||[]).map(a=>a.name).join('/');
@@ -3558,7 +3560,7 @@ async function home(set){
   const [d,r,c]=(await Promise.allSettled([daily(),api('/recommend/resource').then(x=>x.recommend),tops()])).map(x=>x.value||[]);
   const week=['一','二','三','四','五','六','日'].map((w,i)=>{const x=new Date(t);x.setDate(t.getDate()-wd+i);const g=i==wd?'button data-go="d" aria-label="今天的每日推荐"':'span';return `<${g}><small>${w}</small>${x.getDate()}</${g.split(' ')[0]}>`}).join('');
   if(!fill(`<h4>${h<5?'夜深了':h<11?'早上好':h<18?'下午好':'晚上好'}</h4><p class="hi">${d.length?'今天给你们挑了 '+d.length+' 首':'和'+esc(who())+'听点什么'}</p><div class="week">${week}</div>
-   <div class="card"><div class="ch-h"><b>每日推荐</b><button data-go="d">${d.length?d.length+' 首':'查看'} ›</button></div>${d.slice(0,3).map(x=>`<button class="td"><i></i><span>${esc(x.name)}<small>${esc(artists(x))}</small></span></button>`).join('')||'<p class="mut">点右上角查看今天的推荐</p>'}</div>
+   <div class="card"><div class="ch-h"><b>每日推荐</b><button data-go="d">${d.length?d.length+' 首':'查看'} ›</button></div>${d.slice(0,3).map(x=>`<button class="td"><img src="${esc(https((x.al||x.album||{}).picUrl||''))}?param=100y100" alt=""><span>${esc(x.name)}<small>${esc(artists(x))}</small></span></button>`).join('')||'<p class="mut">点右上角查看今天的推荐</p>'}</div>
    ${hd('推荐歌单','all','全部')}<div class="rail">${r.slice(0,8).map(p=>`<button class="rc"><img src="${esc(https(p.picUrl||p.coverImgUrl))}?param=300y300" alt=""><span>${esc(p.name)}</span></button>`).join('')}</div>
   ${hd('排行榜','top','更多')}${c.slice(0,3).map(p=>row(p.coverImgUrl,p.name,p.updateFrequency||'').replace('class="it"','class="it ch"')).join('')}`))return;
   on('.td',(e,i)=>playList(d,i));on('.rc',(e,i)=>page(playlist(r[i])));on('.ch',(e,i)=>page(playlist(c[i])));goBind()}
@@ -3575,7 +3577,10 @@ async function home(set){
   if(home.kw)await run();
   else{const h=(await api('/search/hot/detail')).data.slice(0,10);if(my!==nmv)return;$n('#rs').innerHTML='<p class="mut">热搜</p>'+h.map(x=>`<button class="it hot"><div><b>${esc(x.searchWord)}</b></div></button>`).join('');on('.hot',(e,i)=>{$n('#kw').value=h[i].searchWord;return run()})}}
  if(cur==2){const L=all().map((x,i)=>({x,i})).filter(o=>!o.x.nid);
-  fill(`<h4>本地</h4><button class="btn" id="imp">导入音乐</button>`+(L.map(o=>row('',o.x.n,o.x.ar).replace('class="it"','class="it lc"')).join('')||'<p class="mut">还没有本地歌曲，点上面导入。</p>')+(S.hist.length?'<div class="sec"><h5>最近播放</h5></div>'+[...new Set(S.hist.map(h=>h.n))].slice(0,10).map(n=>row('',n,'').replace('class="it"','class="it rh"')).join(''):''));
+  fill(`<h4>本地</h4><button class="btn" id="imp">导入音乐</button><div class="sec"><h5>收藏与歌单</h5><button id="mk">＋ 新建</button></div>`+row('','本机收藏',(A.fav||[]).length+' 首').replace('class="it"','class="it fv"')+(A.pls||[]).map(l=>row('',l.name,l.songs.length+' 首').replace('class="it"','class="it lp"')).join('')+(L.map(o=>row('',o.x.n,o.x.ar).replace('class="it"','class="it lc"')).join('')||'<p class="mut">还没有本地歌曲，点上面导入。</p>')+(S.hist.length?'<div class="sec"><h5>最近播放</h5></div>'+[...new Set(S.hist.map(h=>h.n))].slice(0,10).map(n=>row('',n,'').replace('class="it"','class="it rh"')).join(''):''));
+   on('.fv',()=>{A.fav=A.fav||[];openSaved('本机收藏',A.fav)});
+   on('.lp',(e,i)=>{const l=A.pls[i];openSaved(l.name,l.songs,()=>A.pls.splice(i,1))});
+   on('#mk',()=>ask('新歌单名称','',name=>{A.pls=[...(A.pls||[]),{name,songs:[]}];keep();draw()}));
    on('.rh',e=>{const k=all().findIndex(x=>x.n===e.querySelector('b').textContent);k<0?toast('这首歌已不在曲库里'):play(k)});
   on('#imp',()=>window.__imp&&window.__imp());on('.lc',(e,i)=>play(L[i].i))}
  if(cur==3){const l=(await api('/user/playlist',{uid:A.uid,limit:200})).playlist;
@@ -3619,7 +3624,22 @@ function twice(b,fn){if(b.dataset.sure)return fn().catch(e=>toast(e.message));b.
 const collection=(path,x)=>async set=>{const d=await api(path,{id:x.id}),l=d.hotSongs||d.songs||[];if(set(`<h4>${esc(x.name)}</h4>${songsHTML(l)}`))bindSongs(l)};
 const MODE=['顺序播放','随机播放','单曲循环'];
 const upNext=[];let stopAfter=false;
-function step2(d){const n=all().length;if(d>0&&upNext.length){const x=upNext.shift();let k=all().findIndex(y=>y.nid===x.nid);if(k<0){S.lib.push(x);save();k=all().length-1}return play(k)}if(!n)return;let i=(S.cur+d+n)%n;if(A.mode==1&&n>1)do i=Math.random()*n|0;while(i==S.cur);play(i)}
+const findSong=x=>all().findIndex(y=>x.nid?y.nid===x.nid:!y.nid&&y.n===x.n&&y.ar===x.ar);
+const snap=x=>x.nid?{n:x.n,ar:x.ar,nid:x.nid,cv:x.cv,alid:x.alid,arid:x.arid,mv:x.mv,url:x.url}:{n:x.n,ar:x.ar};
+const same=(a,b)=>a.nid?a.nid===b.nid:!b.nid&&a.n===b.n&&a.ar===b.ar;
+const isFavSong=x=>(A.fav||[]).some(y=>same(y,x));
+function favSong(x){A.fav=isFavSong(x)?A.fav.filter(y=>!same(y,x)):[snap(x),...(A.fav||[])];keep();toast(isFavSong(x)?'已收藏到本机':'已取消收藏')}
+function addTo(x){const add=pl=>{if(pl.songs.some(y=>same(y,x)))return toast('歌单里已经有了');pl.songs.push(snap(x));keep();toast('已加到 '+pl.name)};
+ sheet('<h4>加到本地歌单</h4>'+(A.pls||[]).map(l=>`<button class="it pk"><div><b>${esc(l.name)}</b></div></button>`).join('')+'<button class="btn" id="np">新建歌单</button>',o=>{
+  o.querySelectorAll('.pk').forEach((b,i)=>b.onclick=()=>{o.remove();add(A.pls[i])});
+  o.querySelector('#np').onclick=()=>{o.remove();ask('新歌单名称','',name=>{const pl={name,songs:[]};A.pls=[...(A.pls||[]),pl];add(pl)})}})}
+/* 按歌单顺序播放：当前这首立刻放，其余排进下一首 */
+function playSaved(list,i){const x=list[i];let k=findSong(x);if(k<0){if(!x.nid)return toast('这首本地歌曲已不在曲库里');S.lib.push({...x});save();k=all().length-1}
+ upNext.length=0;upNext.push(...list.slice(i+1).filter(y=>y.nid||findSong(y)>=0).map(y=>({...y})));play(k)}
+function openSaved(title,songs,drop){sheet(`<h4>${esc(title)}</h4>`+(songs.map(x=>`<div class="it pk"><div><b>${esc(x.n)}</b><span>${esc(x.ar||'')}</span></div><button class="d" aria-label="移除">✕</button></div>`).join('')||'<p class="mut">还没有歌曲。在播放页点“更多”可以添加。</p>')+(drop?'<button class="btn g" id="dl">删除歌单</button>':''),o=>{
+  o.querySelectorAll('.pk').forEach((el,i)=>{el.onclick=()=>{o.remove();playSaved(songs,i)};el.querySelector('.d').onclick=e=>{e.stopPropagation();songs.splice(i,1);keep();o.remove();draw();openSaved(title,songs,drop)}});
+  const d=o.querySelector('#dl');if(d)d.onclick=()=>{if(!d.dataset.sure){d.dataset.sure=1;d.textContent='再点一次删除';return}o.remove();drop();keep();draw()}})}
+function step2(d){const n=all().length;if(d>0&&upNext.length){const x=upNext.shift();let k=findSong(x);if(k<0){S.lib.push(x);save();k=all().length-1}return play(k)}if(!n)return;let i=(S.cur+d+n)%n;if(A.mode==1&&n>1)do i=Math.random()*n|0;while(i==S.cur);play(i)}
 au.onended=()=>{if(stopAfter){stopAfter=false;stop();sync();return}if(A.mode==2&&!upNext.length){au.currentTime=0;au.play()}else step2(1)};
 const mini=document.createElement('div');mini.id='nmb';
 mini.innerHTML='<div class="t"></div><button class="mp" aria-label="播放或暂停"></button><button class="mn" aria-label="下一首"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6l8 6-8 6zM17.5 6v12"/></svg></button>';
@@ -3628,6 +3648,7 @@ mini.querySelector('.mp').onclick=()=>{tog();setTimeout(sync,100)};
 mini.querySelector('.mn').onclick=()=>step2(1);
 const tb=document.createElement('div');tb.id='nmt';tb.innerHTML=['发现','搜索','本地','我的'].map(t=>`<button>${t}</button>`).join('');
 tb.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{home.tab=i;draw()});
+window.addEventListener('nm-imported',()=>{if(box&&box.isConnected&&back[back.length-1]===home&&home.tab==2)draw()});
 const fmt=t=>(t/60|0)+':'+String(t%60|0).padStart(2,'0');
 let shown='';
 function sync(){const s=curS(),playing=!au.paused;mini.hidden=back[back.length-1]===player||!s.url;
@@ -3668,6 +3689,7 @@ async function player(set){
  const more=[['音质',()=>pick('音质（下一首起生效）',['标准','极高','无损'],i=>{A.level=['standard','exhigh','lossless'][i];keep();S.lib.forEach(x=>x.got=0)})],
   ['定时停止',()=>pick('定时停止',['15 分钟后','30 分钟后','60 分钟后','播完这首','取消定时'],i=>{clearTimeout(player.t);stopAfter=i===3;if(i<3)player.t=setTimeout(()=>{stop();sync()},[15,30,60][i]*6e4)})]];
  more.push(['倍速播放',()=>pick('倍速播放',['0.75 倍','正常','1.25 倍','1.5 倍'],i=>{au.defaultPlaybackRate=au.playbackRate=[.75,1,1.25,1.5][i]})]);
+if(s!==NONE){more.push([isFavSong(s)?'取消本机收藏':'收藏到本机',()=>{favSong(s);draw()}]);more.push(['加到本地歌单',()=>addTo(s)])}
 if(s.alid)more.push(['查看专辑',()=>page(collection('/album',{id:s.alid,name:'专辑'}))]);
  if(s.mv)more.push(['播放 MV',async()=>{const u=(await api('/mv/url',{id:s.mv})).data.url;if(!u)throw new Error('这个 MV 暂时不能播放');au.pause();sheet(`<video controls autoplay playsinline style="width:100%" src="${esc(https(u))}"></video>`,()=>{})}]);
  if(s.arid)on('#who',()=>page(collection('/artists',{id:s.arid,name:s.ar})));
@@ -4515,6 +4537,11 @@ html.dz-lock #app{visibility:hidden}
 #nmt button:nth-child(2).on{outline:2px solid var(--ink);outline-offset:3px}
 #nmb{background:var(--mc);border:0;box-shadow:0 8px 28px rgba(0,0,0,.12);backdrop-filter:none;-webkit-backdrop-filter:none}
 #nmb.up{bottom:calc(78px + var(--sab))}
+/* 避开聊天页同名的 .rc / .mp 样式 */
+#nm .rc{display:block;width:108px;min-width:0;height:auto;border-radius:0;background:none;gap:0}
+#nm .rc span{margin-top:6px;white-space:nowrap}
+#nmb .mp,#nmb .mn{margin:0;border:0;box-shadow:none;padding:0;width:42px;height:42px;display:grid;place-items:center;flex:none}
+#nm .td img{width:42px;height:42px;border-radius:10px;object-fit:cover;background:var(--pg);flex:none}
 #nm .kws{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}#nm .kws button{min-height:32px;padding:0 14px;border-radius:16px;background:var(--mc);box-shadow:var(--ms);font-size:13px}
 </style>
 <script>
