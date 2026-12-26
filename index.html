@@ -2132,6 +2132,39 @@ async function trManual(m,w,c){
  const cs2=Object.assign({},c,{mode:'',pr:Object.assign({},c.pr,{[w]:'Translate the user’s message into '+tgt+'. Output only the translation, no extra words.'})});
  const r=String(await chatCall([{id:0,me:1,t:m.t,ts:Date.now()}],cs2,w)||'').replace(/[〖〗]/g,'').trim();
  if(!r)throw new Error('没有返回结果');return r}
+/* ===== 全局翻译：点“译”翻当前画面，再点还原；长按选语言 ===== */
+{const b=document.createElement('button');b.id='gtr';b.type='button';b.textContent='译';b.setAttribute('aria-label','翻译当前页面，长按设置');q('#app').appendChild(b);
+const cache=new Map();let busy=false;
+const clean=()=>{document.querySelectorAll('.gtr-t').forEach(e=>e.remove());b.classList.remove('on')};
+const pick=()=>{const m=new Map(),w=document.createTreeWalker(q('#app'),NodeFilter.SHOW_TEXT);let n;
+ while((n=w.nextNode())){const el=n.parentElement,t=n.nodeValue.trim();
+  if(!t||!/\p{L}/u.test(t)||!el||el.closest('script,style,svg,textarea,select,option,#gtr,.gtr-t')||trSkip(t))continue;
+  const g=document.createRange();g.selectNodeContents(n);const r=g.getBoundingClientRect();if(!r.width||r.bottom<0||r.top>innerHeight)continue;
+  const top=document.elementFromPoint(Math.min(innerWidth-1,Math.max(0,r.left+Math.min(r.width/2,20))),Math.min(innerHeight-1,Math.max(0,r.top+Math.min(r.height/2,10))));
+  if(!top||!(el.contains(top)||top.contains(el)))continue;
+  m.set(el,((m.get(el)||'')+' '+t).trim());if(m.size>=40)break}
+ return[...m]};
+const viaAI=async list=>{const c=chS(),w=c.who,sys='Translate each string of the user’s JSON array into '+LNE[TT()]+'. Output only a JSON array of the same length, in the same order.';
+ const r=String(await chatCall([{id:0,me:1,t:JSON.stringify(list),ts:Date.now()}],Object.assign({},c,{mode:'',pr:Object.assign({},c.pr,{[w]:sys})}),w)||'');
+ const a=JSON.parse(r.slice(r.indexOf('['),r.lastIndexOf(']')+1));if(a.length!==list.length)throw new Error('翻译结果不完整，请再点一次');return a.map(String)};
+const run=async()=>{if(busy)return;if(b.classList.contains('on'))return clean();
+ if(S.tre==='off')return toast('翻译接口已关闭，请先在翻译设置里开启');
+ const items=pick();if(!items.length)return toast('这一页没有需要翻译的内容');
+ busy=true;b.classList.add('busy');const key=t=>TT()+'|'+t;
+ try{const need=[...new Set(items.map(x=>x[1]).filter(t=>!cache.has(key(t))))];
+  if(need.length){if(trExt()){for(let i=0;i<need.length;i+=4)await Promise.all(need.slice(i,i+4).map(async t=>cache.set(key(t),await trText(t))))}
+   else(await viaAI(need)).forEach((r,i)=>cache.set(key(need[i]),r))}
+  items.forEach(([el,t])=>{const r=cache.get(key(t));if(!el.isConnected||!r||r.trim()===t)return;const s=document.createElement('span');s.className='gtr-t';s.textContent=r;el.appendChild(s)});
+  b.classList.add('on')}
+ catch(e){toast('翻译失败：'+(e.message==='local'?'请先设置聊天接口或翻译接口':e.message))}
+ finally{busy=false;b.classList.remove('busy')}};
+const menu=()=>{clean();sheet('<h4>翻译成</h4>'+Object.entries(LNG).map(([k,v])=>`<button class="btn g" data-l="${k}">${v}${TT()===k?' ✓':''}</button>`).join('')+'<button class="btn" id="gtrx">本次隐藏翻译按钮</button>',o=>{
+ o.querySelectorAll('[data-l]').forEach(x=>x.onclick=()=>{S.trto=x.dataset.l;save();o.remove()});o.querySelector('#gtrx').onclick=()=>{b.remove();o.remove()}})};
+let tm,sy=0,sb=0,moved=false,held=false;
+b.onpointerdown=e=>{moved=held=false;sy=e.clientY;sb=parseFloat(getComputedStyle(b).bottom);b.setPointerCapture(e.pointerId);tm=setTimeout(()=>{held=true;menu()},600)};
+b.onpointermove=e=>{if(!b.hasPointerCapture(e.pointerId))return;const d=sy-e.clientY;if(Math.abs(d)>6){moved=true;clearTimeout(tm);b.style.bottom=Math.max(20,Math.min(innerHeight-80,sb+d))+'px'}};
+b.onpointerup=b.onpointercancel=()=>clearTimeout(tm);
+b.onclick=e=>{e.stopPropagation();if(!moved&&!held)run()}}
 const trSet=()=>{const id=TRE[S.tre]?S.tre:'ai',e=TRE[id],c=(S.trc||{})[id]||{};return `<div class='sec'>翻译接口</div><div class='card'><div class='ar'><label>接口</label><select id='tre'>${Object.entries(TRE).map(([k,v])=>`<option value='${k}' ${k==id?'selected':''}>${v[0]}</option>`).join('')}</select></div><div class='ar'><label>翻译成</label><select id='trto'><option value=''${S.trto&&LNG[S.trto]?'':' selected'}>跟随界面语言</option>${Object.entries(LNG).map(([k,v])=>`<option value='${k}'${S.trto==k?' selected':''}>${v}</option>`).join('')}</select></div><div id='trf'>${e[3]?`<div class='ar'><label>密钥</label><input id='trk' value='${esc(c.k||'')}' placeholder='${e[1]||'无需填写'}'></div><div class='ar'><label>接口/代理地址</label><input id='tru' value='${esc(c.u||'')}' placeholder='${e[2]}'></div><button class='btn g' id='trt'>测试翻译</button>`:''}</div></div>`};
 document.addEventListener('change',e=>{const t=e.target;if(t.id==='tre'){S.tre=t.value;save();const d=document.createElement('div');d.innerHTML=trSet();t.closest('.card').querySelector('#trf').replaceWith(d.querySelector('#trf'))}else if(t.id==='trto'){S.trto=t.value;save()}else if(t.id==='trk'||t.id==='tru'){const a=S.trc=S.trc||{},c=a[S.tre]=a[S.tre]||{};c[t.id==='trk'?'k':'u']=t.value.trim();save()}},true);
 document.addEventListener('click',e=>{if(e.target.id==='trt')trText('おはよう、今日もいい天気だね').then(r=>toast('成功：'+r)).catch(x=>toast('失败：'+x.message))},true);
@@ -2258,9 +2291,9 @@ function offP(who){const c=S.offc||{},cw=String((S.offcw||{})[who]||'').trim(),f
  if(cw)t+='\n额外要求（'+who+'）：'+offSub(cw,who);
  return t}
 function persOf(who,cs){if(S.anchorOff||isG(who))return '';const p=String((cs.pr&&cs.pr[who])||'').trim();return /^(你是记忆整理器|Translate )/.test(p)||p.includes('【通话中')?'':p}
-function persKey(p){return p.split(/\n+|(?<=。)/).map(x=>x.trim()).filter(x=>/性格|说话|语气|口头禅|称呼|叫我|关系|禁|不会|不许|绝不|从不|习惯|讨厌/.test(x)).join(' / ').slice(0,500)}
+function persKey(p){return p.split(/\n+|(?<=。)/).map(x=>x.trim()).filter(x=>/职业|職業|工作|身份|身分|职位|職位|年龄|年齡|說話|語氣|口頭禪|稱呼|關係|不會|不許|絕不|從不|習慣|討厭|性格|说话|语气|口头禅|称呼|叫我|关系|禁|不会|不许|绝不|从不|习惯|讨厌/.test(x)).join(' / ').slice(0,500)}
 function anchorP(who,cs){const p=persOf(who,cs);if(!p)return '';const k=persKey(p)||p.slice(0,240);
- return '\n\n【扮演准则】你就是“'+who+'”本人，不是在描述或协助扮演这个角色。\n人设要点：'+k+'\n1. 动笔前先在心里判断：以TA的性格、经历和当下关系阶段，听到这句话会有什么情绪、想达到什么目的，再决定说什么。不要写出这个判断过程。\n2. 性格要落在用词、句长、语气和选择上，不要自己报性格标签，不要每条都秀口头禅或设定。\n3. TA可以拒绝、反驳、吃醋、敷衍、转移话题；不必总是体贴、总结或反问。\n4. 只知道TA该知道的事，记不清或不懂就按TA的方式回应，不编造共同经历。\n5. 人设里的说话示范只学语气，不照抄。内置通用规则与人设冲突时以人设为准。'}
+ return '\n\n【扮演准则】你就是“'+who+'”本人，不是在描述或协助扮演这个角色。\n人设要点：'+k+'\n1. 动笔前先在心里判断：以TA的性格、经历和当下关系阶段，听到这句话会有什么情绪、想达到什么目的，再决定说什么。不要写出这个判断过程。\n2. 性格要落在用词、句长、语气和选择上，不要自己报性格标签，不要每条都秀口头禅或设定。\n3. TA可以拒绝、反驳、吃醋、敷衍、转移话题；不必总是体贴、总结或反问。\n4. 只知道TA该知道的事，记不清或不懂就按TA的方式回应，不编造共同经历。职业、身份、经历一律以人设原文为准，不得另编一个。\n5. 人设里的说话示范只学语气，不照抄。内置通用规则与人设冲突时以人设为准。'}
 function lenRule(){const c=S.offc||{},a=+c.min||0,b=+c.max||0,mn=a&&b?Math.min(a,b):a,mx=a&&b?Math.max(a,b):b;if(!mn&&!mx)return '';
  const mid=mn&&mx?Math.round((mn+mx)/2):mn?Math.round(mn*1.15):Math.round(mx*.85),n=Math.max(1,Math.round(mid/150));
  return '本次正文字数必须'+(mn&&mx?'在 '+mn+'–'+mx+' 字之间':mn?'不少于 '+mn+' 字':'不超过 '+mx+' 字')+'（不含 HTML 和翻译），按约 '+n+' 段、每段约 '+Math.round(mid/n)+' 字来写。之前回复的长短不作参考。'}
@@ -3479,7 +3512,20 @@ const keep=()=>{try{localStorage.setItem(AK,JSON.stringify(A))}catch(e){}};
 const base=()=>(((S.cfg||{}).netease||{}).base||'').replace(/\/$/,'');
 const https=u=>(u||'').replace(/^http:/,'https:');
 /* cookie 放在 POST 正文里，不进网址 */
+/* 读取类接口先用上次的结果，后台再更新；有改动操作就清掉缓存 */
+let C={},cgen=0;try{C=JSON.parse(localStorage.getItem('nm_cache'))||{}}catch(e){}
+const CREAD=/^\/(recommend\/(songs|resource)|toplist|user\/playlist|playlist\/(detail|track\/all)|top\/playlist|album|artists|record\/recent\/song)$/;
+const CWRITE=/create|update|subscribe|tracks|delete|^\/like$|logout|login\//;
+const csave=()=>{try{const k=Object.keys(C);k.slice(0,Math.max(0,k.length-30)).forEach(x=>delete C[x]);localStorage.setItem('nm_cache',JSON.stringify(C))}catch(e){C={};try{localStorage.removeItem('nm_cache')}catch(_){}}};
+const cwipe=()=>{cgen++;C={};csave()};
 async function api(path,p={}){
+ if(CWRITE.test(path)&&path!=='/login/status'){cwipe();const d=await netReq(path,p);cwipe();return d}
+ if(!CREAD.test(path))return netReq(path,p);
+ const key=[base(),A.uid,path,JSON.stringify(p),path.startsWith('/recommend')?new Date(Date.now()-216e5).toDateString():''].join('|');
+ const g=cgen,load=netReq(path,p).then(d=>{if(g===cgen){delete C[key];C[key]=d;csave()}return d});
+ if(C[key]){load.catch(()=>{});return JSON.parse(JSON.stringify(C[key]))}
+ return load}
+async function netReq(path,p={}){
  const body=new URLSearchParams({...p,randomCNIP:'true'});if(A.cookie)body.set('cookie',A.cookie);
  const r=await fetch(base()+path+'?timestamp='+Date.now(),{method:'POST',body});
  const d=await r.json().catch(()=>({}));
@@ -3492,8 +3538,8 @@ const on=(sel,fn)=>box.querySelectorAll(sel).forEach((e,i)=>e.onclick=()=>Promis
 function page(fn){back.push(fn);history.pushState({nm:1},'');draw()}
 addEventListener('popstate',()=>{const ov=[...document.querySelectorAll('.ov')].pop();if(ov){ov.remove();if(box)history.pushState({nm:1},'');return}if(!box)return;back.pop();back.length?draw():close()});
 async function draw(){const my=++nmv,fn=back[back.length-1];
- box.innerHTML='<p class="mut">加载中…</p>';
- const set=h=>{if(my!==nmv)return false;box.innerHTML=`<div class="nh"><button id="nb" aria-label="返回">${back.length>1?'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>':'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'}</button><button id="ns" aria-label="设置" ${fn===setup||fn===toolbox?'hidden':''}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h10M18 8h2M4 16h2M10 16h10M16 6v4M8 14v4"/></svg></button></div>`+h;
+ box.classList.add('busy');
+ const set=h=>{if(my!==nmv)return false;box.classList.remove('busy');box.innerHTML=`<div class="nh"><button id="nb" aria-label="返回">${back.length>1?'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>':'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'}</button><button id="ns" aria-label="设置" ${fn===setup||fn===toolbox?'hidden':''}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h10M18 8h2M4 16h2M10 16h10M16 6v4M8 14v4"/></svg></button></div>`+h;
   on('#nb',()=>history.back());on('#ns',()=>page(setup));sync();return true};
  try{await fn(set)}catch(e){if(set(`<p class="mut">没有加载成功：${esc(e.message)}。检查 API 地址，或重新登录。</p><button class="btn" id="rt">重试</button>`))on('#rt',draw)}}
 function close(){nmv++;box.remove();mini.remove();tb.remove();box=null;back=[]}
@@ -3545,7 +3591,7 @@ play=function(i){
   }catch(e){s.got=Date.now()}play0(i)})()};
 
 const who=()=>chS().who||'Ta',av=()=>`<span class="pair"><i>我</i><i>${esc([...who()][0])}</i></span>`;
-const sub=(title,load,kind)=>async function f(set){if(!set(`<h4>${title}</h4><div id="bd"><p class="mut">加载中…</p></div>`))return;const my=nmv,bd=$n('#bd'),fill=h=>my===nmv&&(bd.innerHTML=h,true);
+const sub=(title,load,kind)=>async function f(set){if(!set(`<h4>${title}</h4><div id="bd"><div class="sk"></div></div>`))return;const my=nmv,bd=$n('#bd'),fill=h=>my===nmv&&(bd.innerHTML=h,true);
  if(kind=='role')return roleTab(fill,bd);const l=await load();
  if(kind=='list'){if(!fill(l.map(p=>row(p.coverImgUrl||p.picUrl,p.name,(p.trackCount||0)+' 首').replace('class="it"','class="it pl2"')).join('')))return;on('.pl2',(e,i)=>page(playlist(l[i])))}else if(fill(songsHTML(l)))bindSongs(l)};
 const daily=async()=>(await api('/recommend/songs')).data.dailySongs,tops=async()=>(await api('/toplist')).list;
@@ -3554,7 +3600,7 @@ const goBind=()=>on('[data-go]',e=>page(GO[e.dataset.go]()));
 const hd=(t,go,m)=>`<div class="sec"><h5>${t}</h5>${go?`<button data-go="${go}">${m}</button>`:''}</div>`;
 async function home(set){
  const cur=home.tab||0;
- if(!set(`<div id="bd"><p class="mut">加载中…</p></div>`))return;
+ if(!set(`<div id="bd"><div class="sk"></div></div>`))return;
  const my=nmv,bd=$n('#bd'),fill=h=>my===nmv&&(bd.innerHTML=h,true);
  if(cur==0){const h=new Date().getHours(),t=new Date(),wd=(t.getDay()+6)%7;
   const [d,r,c]=(await Promise.allSettled([daily(),api('/recommend/resource').then(x=>x.recommend),tops()])).map(x=>x.value||[]);
@@ -4537,6 +4583,14 @@ html.dz-lock #app{visibility:hidden}
 #nmt button:nth-child(2).on{outline:2px solid var(--ink);outline-offset:3px}
 #nmb{background:var(--mc);border:0;box-shadow:0 8px 28px rgba(0,0,0,.12);backdrop-filter:none;-webkit-backdrop-filter:none}
 #nmb.up{bottom:calc(78px + var(--sab))}
+#gtr{position:absolute;right:8px;bottom:calc(150px + env(safe-area-inset-bottom,0px));z-index:90;width:38px;height:38px;border-radius:50%;background:var(--bg);color:var(--ink);border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.18);font-size:15px;touch-action:none;opacity:.85}
+#gtr.on{background:var(--ink);color:var(--bg)}#gtr.busy{animation:nmbusy 1s infinite}
+.gtr-t{display:block;white-space:pre-wrap;font-size:.86em;font-style:normal;font-weight:400;opacity:.7;margin-top:2px}
+/* 只有超过 0.4 秒才显示的进度提示 */
+#nm.busy::after,#nm .sk{content:'';display:block;height:2px;border-radius:2px;background:var(--ink);opacity:0;animation:nmbusy 1.2s .4s ease-in-out infinite}
+#nm.busy::after{position:fixed;left:30%;right:30%;top:calc(8px + var(--sab));z-index:60}
+#nm .sk{margin:24px 30%}
+@keyframes nmbusy{50%{opacity:.35}}
 /* 避开聊天页同名的 .rc / .mp 样式 */
 #nm .rc{display:block;width:108px;min-width:0;height:auto;border-radius:0;background:none;gap:0}
 #nm .rc span{margin-top:6px;white-space:nowrap}
