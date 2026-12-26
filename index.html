@@ -3615,11 +3615,11 @@ const who=()=>chS().who||'Ta',av=()=>`<span class="pair"><i>我</i><i>${esc([...
 /* 和角色一起听：统计、TA 点过的歌、播放记录 */
 function roleTab(fill){const H=S.hist||[],D=(S.dj||[]).filter(x=>x.w===who()),day=t=>{const d=new Date(t);return (d.getMonth()+1)+'月'+d.getDate()+'日 '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
   const cnt={};H.forEach(x=>cnt[x.n]=(cnt[x.n]||0)+1);const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
-  const item=(name,info)=>row('',name,info).replace('class="it"',`class="it disc rh" data-n="${esc(name)}"`);
+  const item=(name,info)=>row('',name,info).replace('class="it"',`class="it wzico wzh" data-n="${esc(name)}"`);
   if(!fill(`<div class="rhero">${av()}<b>和${esc(who())}一起听</b><div><span><b>${S.plays||0}</b>次播放</span><span><b>${Object.keys(cnt).length}</b>首最近歌曲</span><span><b>${D.length}</b>次点歌</span></div>${top?`<small>最近最常听：${esc(top[0])}</small>`:''}</div>
   <div class="sec"><h5>TA 点过的歌</h5></div>${D.map(x=>item(x.q,day(x.t))).join('')||'<p class="mut">还没有记录。聊天时 TA 给你点歌后会出现在这里（需要先登录网易云）。</p>'}
   <div class="sec"><h5>最近一起听过</h5></div>${H.map(x=>item(x.n,day(x.t))).join('')||'<p class="mut">还没有播放记录，先放一首吧。</p>'}`))return;
-  on('.rh',e=>{const n=e.dataset.n,k=all().findIndex(x=>x.n===n||n.startsWith(x.n+' '));if(k<0)return toast('曲库里没有这首了，可以去搜索');play(k)})}
+  on('.wzh',e=>{const n=e.dataset.n,k=all().findIndex(x=>x.n===n||n.startsWith(x.n+' '));if(k<0)return toast('曲库里没有这首了，可以去搜索');play(k)})}
 const sub=(title,load,kind)=>async function f(set){if(!set(`<h4>${title}</h4><div id="bd"><div class="sk"></div></div>`))return;const my=nmv,bd=$n('#bd'),fill=h=>my===nmv&&(bd.innerHTML=h,true);
  if(kind=='role')return roleTab(fill,bd);const l=await load();
  if(kind=='list'){if(!fill(l.map(p=>row(p.coverImgUrl||p.picUrl,p.name,(p.trackCount||0)+' 首').replace('class="it"','class="it pl2"')).join('')))return;on('.pl2',(e,i)=>page(playlist(l[i])))}else if(fill(songsHTML(l)))bindSongs(l)};
@@ -3652,7 +3652,7 @@ async function home(set){
   if(home.kw)await run();
   else{const h=(await api('/search/hot/detail')).data.slice(0,10);if(my!==nmv)return;$n('#rs').innerHTML='<p class="mut">热搜</p>'+h.map(x=>`<button class="it hot"><div><b>${esc(x.searchWord)}</b></div></button>`).join('');on('.hot',(e,i)=>{$n('#kw').value=h[i].searchWord;return run()})}}
  if(cur==2){const L=all().map((x,i)=>({x,i})).filter(o=>!o.x.nid);
-  fill(`<h4>本地</h4><button class="btn" id="imp">导入音乐</button><div class="sec"><h5>收藏与歌单</h5><button id="mk">＋ 新建</button></div>`+row('','本机收藏',(A.fav||[]).length+' 首').replace('class="it"','class="it fvr disc"')+(A.pls||[]).map(l=>row('',l.name,l.songs.length+' 首').replace('class="it"','class="it lp disc"')).join('')+(L.map(o=>row('',o.x.n,o.x.ar).replace('class="it"','class="it lc disc"')).join('')||'<p class="mut">还没有本地歌曲，点上面导入。</p>')+(S.hist.length?'<div class="sec"><h5>最近播放</h5></div>'+[...new Set(S.hist.map(h=>h.n))].slice(0,10).map(n=>row('',n,'').replace('class="it"','class="it rh"')).join(''):''));
+  fill(`<h4>本地</h4><button class="btn" id="imp">导入音乐</button><div class="sec"><h5>收藏与歌单</h5><button id="mk">＋ 新建</button></div>`+row('','本机收藏',(A.fav||[]).length+' 首').replace('class="it"','class="it fvr wzico"')+(A.pls||[]).map(l=>row('',l.name,l.songs.length+' 首').replace('class="it"','class="it lp wzico"')).join('')+(L.map(o=>row('',o.x.n,o.x.ar).replace('class="it"','class="it lc wzico"')).join('')||'<p class="mut">还没有本地歌曲，点上面导入。</p>')+(S.hist.length?'<div class="sec"><h5>最近播放</h5></div>'+[...new Set(S.hist.map(h=>h.n))].slice(0,10).map(n=>row('',n,'').replace('class="it"','class="it rh"')).join(''):''));
    on('.fvr',()=>{A.fav=A.fav||[];openSaved('本机收藏',A.fav)});
    on('.lp',(e,i)=>{const l=A.pls[i];openSaved(l.name,l.songs,()=>A.pls.splice(i,1))});
    on('#mk',()=>ask('新歌单名称','',name=>{A.pls=[...(A.pls||[]),{name,songs:[]}];keep();draw()}));
@@ -4808,9 +4808,9 @@ window.bakPanel=()=>{const it=(m,t,s)=>'<button class="it" data-m="'+m+'"><div><
 <style>.tri{display:block;margin-top:6px;font-size:.9em;opacity:.72;white-space:pre-wrap}.tri.line,.tri.shot{border-top:1px solid color-mix(in srgb,currentColor 25%,transparent);padding-top:6px}.tri i{display:block;font-style:normal;font-size:11px;opacity:.75;margin-bottom:2px}</style>
 <style>#app:has(#nm #pw) #gtr{display:none!important}</style>
 <style>
-#nm .it.disc::before{content:'♪';flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:20px;background:color-mix(in srgb,var(--ink) 8%,transparent)}
+#nm .it.wzico::before{content:'♪';flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:20px;background:color-mix(in srgb,var(--ink) 8%,transparent)}
 #nm .it.fvr::before{content:'♥'}#nm .it.lp::before{content:'≡'}
-#nm .it.disc>div{flex:1;min-width:0;text-align:left}
+#nm .it.wzico>div{flex:1;min-width:0;text-align:left}
 #nm :is(.it,.together,.quad button,.td){transition:transform .15s}#nm :is(.it,.together,.quad button,.td):active{transform:scale(.97)}
 #nm .rhero{display:flex;flex-direction:column;align-items:center;gap:12px;margin:10px 0;padding:22px 14px;border-radius:24px;background:var(--mc);box-shadow:var(--ms)}
 #nm .rhero>div{display:grid;grid-template-columns:repeat(3,1fr);width:100%;text-align:center;font-size:11px;color:var(--sub)}
